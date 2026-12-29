@@ -76,7 +76,7 @@
     <section id="heroSection" class="w-full py-10 sm:py-20 transition-all duration-500">
       <div class="text-center mb-6">
         <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white" data-i18n="heroTitle">Κατέβασε κάθε podcast εύκολα</h1>
-        <p class="text-sm text-slate-400 mt-1.5" data-i18n="heroSub">Επικόλλησε RSS / XML URL, link από Apple Podcasts ή όνομα εκπομπής</p>
+        <p class="text-sm text-slate-400 mt-1.5" data-i18n="heroSub">Επικόλλησε RSS / XML URL, link από Apple Podcasts / Spotify ή όνομα εκπομπής</p>
       </div>
 
       <form id="feedForm" class="flex flex-col sm:flex-row gap-2.5 max-w-2xl mx-auto">
@@ -85,7 +85,7 @@
           type="text"
           autocomplete="off"
           data-i18n-placeholder="placeholderUrl"
-          placeholder="Επικόλλησε URL RSS/XML, Apple Podcasts link ή όνομα podcast..."
+          placeholder="Επικόλλησε URL RSS/XML, Apple Podcasts / Spotify link ή όνομα podcast..."
           class="flex-1 px-4 py-3.5 rounded-2xl bg-slate-900 border border-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none text-sm text-white placeholder-slate-500 shadow-lg shadow-black/20 transition"
         />
         <button
@@ -264,22 +264,40 @@
 
   <!-- FOOTER -->
   <footer class="w-full border-t border-slate-800/80 mt-auto">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 text-center space-y-2.5 text-xs text-slate-400">
-      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-7 text-center text-xs text-slate-400">
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
         <button id="btnFooterHow" type="button" class="hover:text-indigo-400 transition cursor-pointer" data-i18n="footerHow">Πώς δουλεύει</button>
         <span class="text-slate-700">·</span>
         <button id="btnFooterTerms" type="button" class="hover:text-indigo-400 transition cursor-pointer" data-i18n="footerTerms">Όροι Χρήσης</button>
         <span class="text-slate-700">·</span>
         <button id="btnFooterPrivacy" type="button" class="hover:text-indigo-400 transition cursor-pointer" data-i18n="footerPrivacy">Πολιτική Απορρήτου</button>
       </div>
-      <div class="text-slate-400">
+      <div class="text-slate-400 mt-5">
         © <span id="currentYear"></span> · <span class="text-slate-200 font-medium">PodDeck</span> · Made with ❤️ in Switzerland, CH
       </div>
-      <div class="text-[11px] text-slate-500">
+      <div class="text-[11px] text-slate-500 mt-2">
         Powered by: <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-indigo-400 font-medium underline underline-offset-2 transition">HUB | Sales &amp; Consulting</a>
       </div>
     </div>
   </footer>
+
+  <!-- DISCLAIMER ACCEPTANCE MODAL (before first download/export) -->
+  <div id="disclaimerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <h3 class="text-base font-bold text-white" data-i18n="disclaimerTitle">Σημαντική Ενημέρωση &amp; Αποδοχή Όρων</h3>
+        <button id="btnCloseDisclaimerModal" type="button" class="text-slate-400 hover:text-white text-xl leading-none px-1 cursor-pointer">&times;</button>
+      </div>
+      <div class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2.5" data-i18n-html="disclaimerBody">
+        <p>Η εφαρμογή <strong>PodDeck</strong> διαβάζει αποκλειστικά δημόσια διαθέσιμα RSS feeds και προορίζεται αυστηρά για <strong>προσωπική χρήση και offline ακρόαση</strong>.</p>
+        <p>Όλα τα πνευματικά δικαιώματα (ήχος, τίτλοι, εξώφυλλα) ανήκουν στους αντίστοιχους δημιουργούς. Η εφαρμογή δεν φιλοξενεί ούτε διανέμει αρχεία ήχου.</p>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-800">
+        <button id="btnCancelDisclaimer" type="button" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm font-medium rounded-xl transition cursor-pointer" data-i18n="disclaimerCancel">Ακύρωση</button>
+        <button id="btnAcceptDisclaimer" type="button" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-lg shadow-indigo-600/25 transition cursor-pointer" data-i18n="disclaimerAccept">ΑΠΟΔΟΧΗ</button>
+      </div>
+    </div>
+  </div>
 
   <!-- INFO MODAL (How it works / Terms / Privacy) -->
   <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
@@ -328,6 +346,7 @@
     const STORAGE_KEY_DONE = "universal_podcast_dl_done_v1";
     const STORAGE_KEY_URL  = "universal_podcast_dl_url_v1";
     const STORAGE_KEY_LANG = "universal_podcast_dl_lang_v1";
+    const STORAGE_KEY_TERMS_ACCEPTED = "poddeck_terms_accepted_v1";
 
     // Cloudflare Worker URL (CORS Proxy)
     const WORKER_PROXY_URL = "https://podcast-cors-proxy.hub-sales-consulting.workers.dev";
@@ -369,6 +388,11 @@
         footerTerms: "Όροι Χρήσης",
         footerPrivacy: "Πολιτική Απορρήτου",
         modalClose: "Κλείσιμο",
+        disclaimerTitle: "Σημαντική Ενημέρωση & Αποδοχή Όρων",
+        disclaimerBody: `<p>Η εφαρμογή <strong>PodDeck</strong> διαβάζει αποκλειστικά δημόσια διαθέσιμα RSS feeds και προορίζεται αυστηρά για <strong>προσωπική χρήση και offline ακρόαση</strong>.</p>
+                         <p>Όλα τα πνευματικά δικαιώματα (ήχος, τίτλοι, εξώφυλλα) ανήκουν στους αντίστοιχους δημιουργούς. Η εφαρμογή δεν φιλοξενεί ούτε διανέμει αρχεία ήχου.</p>`,
+        disclaimerAccept: "ΑΠΟΔΟΧΗ",
+        disclaimerCancel: "Ακύρωση",
         modalTitle: "Αποτυχία λήψης στον browser (CORS)",
         modalDesc: "Οι περισσότεροι servers podcasts μπλοκάρουν την απευθείας λήψη MP3 μέσα από browser. Για 100% σίγουρη λήψη χωρίς CORS block, ακολούθησε τα παρακάτω βήματα:",
         modalSteps: `<li>Πάτησε το κουμπί <strong class="text-indigo-300">«PowerShell (.ps1)»</strong> παρακάτω.</li><li>Κάνε <strong>δεξί κλικ</strong> στο αρχείο <code>download_podcast_episodes.ps1</code>.</li><li>Επίλεξε <strong>«Εκτέλεση με PowerShell»</strong> (ή <em>Run with PowerShell</em>).</li>`,
@@ -393,12 +417,17 @@
                     <li><strong>URLs (.txt):</strong> Λίστα links για download managers όπως Motrix, JDownloader ή aria2c.</li>
                   </ul>`,
         termsTitle: "Όροι Χρήσης",
-        termsBody: `<p>Η εφαρμογή <strong>PodDeck</strong> διαβάζει αποκλειστικά δημόσια διαθέσιμα RSS feeds και προορίζεται αυστηρά για <strong>προσωπική χρήση και offline ακρόαση</strong>.</p>
-                    <p>Όλα τα πνευματικά δικαιώματα (ήχος, τίτλοι, εξώφυλλα) ανήκουν στους αντίστοιχους δημιουργούς. Η εφαρμογή δεν φιλοξενεί ούτε διανέμει αρχεία ήχου.</p>
-                    <p>Η υπηρεσία παρέχεται «ως έχει» (as-is) χωρίς εγγύηση διαθεσιμότητας τρίτων servers.</p>`,
+        termsBody: `<p><strong>1. Φύση &amp; Σκοπός της Υπηρεσίας</strong><br/>Η εφαρμογή <strong>PodDeck</strong>, η οποία παρέχεται από την <em>HUB | Sales &amp; Consulting</em>, αποτελεί ένα τεχνικό εργαλείο που διαβάζει αποκλειστικά δημόσια διαθέσιμα RSS/Atom feeds. Προορίζεται αυστηρά για <strong>προσωπική, μη εμπορική χρήση και offline ακρόαση</strong>.</p>
+                    <p><strong>2. Πνευματικά Δικαιώματα (Copyright)</strong><br/>Όλα τα πνευματικά δικαιώματα (ηχητικά αρχεία, τίτλοι, περιγραφές, εξώφυλλα) ανήκουν αποκλειστικά στους αντίστοιχους δημιουργούς και εκδότες. Το PodDeck <strong>δεν φιλοξενεί, δεν αποθηκεύει, δεν τροποποιεί και δεν αναδιανέμει</strong> αρχεία ήχου.</p>
+                    <p><strong>3. Ευθύνη Χρήστη</strong><br/>Ο χρήστης φέρει την αποκλειστική ευθύνη να διασφαλίζει ότι η χρήση και η λήψη οποιουδήποτε περιεχομένου συμμορφώνεται με την ισχύουσα νομοθεσία και τους όρους χρήσης του εκάστοτε δημιουργού ή πλατφόρμας.</p>
+                    <p><strong>4. Περιορισμός Ευθύνης</strong><br/>Η εφαρμογή παρέχεται «ως έχει» (<em>as is</em>) χωρίς καμία ρητή ή σιωπηρή εγγύηση ως προς τη διαθεσιμότητα, την ακρίβεια ή τη συνέχεια λειτουργίας τρίτων RSS feeds, servers ή δικτυακών υπηρεσιών.</p>
+                    <p><strong>5. Εφαρμοστέο Δίκαιο</strong><br/>Οι παρόντες όροι διέπονται από το Ελβετικό Δίκαιο (Switzerland, CH).</p>`,
         privacyTitle: "Πολιτική Απορρήτου",
-        privacyBody: `<p>Το <strong>PodDeck</strong> δεν χρησιμοποιεί cookies, trackers ή εργαλεία analytics.</p>
-                      <p>Οι προτιμήσεις σας (γλώσσα, τελευταίο feed και ιστορικό ολοκληρωμένων λήψεων) αποθηκεύονται <strong>αποκλειστικά τοπικά</strong> στον browser σας (<code>localStorage</code>) και δεν αποστέλλονται σε κανέναν διακομιστή μας.</p>`
+        privacyBody: `<p><strong>1. Μηδενική Συλλογή Προσωπικών Δεδομένων</strong><br/>Το <strong>PodDeck</strong> σέβεται απόλυτα την ιδιωτικότητά σας. Δεν απαιτεί δημιουργία λογαριασμού και <strong>δεν χρησιμοποιεί cookies παρακολούθησης, trackers ή εργαλεία analytics</strong>.</p>
+                      <p><strong>2. Τοπική Αποθήκευση (Local Storage)</strong><br/>Οι προτιμήσεις σας (επιλεγμένη γλώσσα, τελευταίο RSS feed, αποδοχή όρων και ιστορικό ολοκληρωμένων λήψεων) αποθηκεύονται <strong>αποκλειστικά τοπικά</strong> στον browser σας (<code>localStorage</code>) και δεν μεταδίδονται σε κανέναν διακομιστή μας.</p>
+                      <p><strong>3. Τεχνική Διαμεσολάβηση (CORS Proxy)</strong><br/>Για την παράκαμψη των τεχνικών περιορισμών CORS των browsers, τα αιτήματα προς δημόσια RSS feeds και αρχεία ήχου διέρχονται μέσω Cloudflare Worker proxy. Η διαμεσολάβηση αυτή πραγματοποιείται αποκλειστικά για την τεχνική εκτέλεση του αιτήματος και δεν τηρείται ιστορικό περιεχομένου ή προσωπικό προφίλ χρηστών.</p>
+                      <p><strong>4. Υπηρεσίες Τρίτων</strong><br/>Κατά την αναζήτηση podcast ή την ανάγνωση links από Spotify / Apple Podcasts, ο browser σας επικοινωνεί απευθείας με τα αντίστοιχα δημόσια APIs, τα οποία διέπονται από τις δικές τους πολιτικές απορρήτου.</p>
+                      <p><strong>5. Επικοινωνία</strong><br/>Για οποιαδήποτε ερώτηση σχετικά με τους Όρους ή το Απόρρητο, μπορείτε να επισκεφθείτε τη σελίδα <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="text-indigo-400 underline">www.hubsales.ch</a>.</p>`
       },
       en: {
         subtitle: "Universal RSS Audio Downloader",
@@ -436,6 +465,11 @@
         footerTerms: "Terms of Use",
         footerPrivacy: "Privacy Policy",
         modalClose: "Close",
+        disclaimerTitle: "Important Notice & Acceptance of Terms",
+        disclaimerBody: `<p><strong>PodDeck</strong> exclusively reads publicly available RSS feeds and is intended strictly for <strong>personal use and offline listening</strong>.</p>
+                         <p>All copyrights (audio, titles, artwork) belong to their respective creators. This application does not host or redistribute audio files.</p>`,
+        disclaimerAccept: "ACCEPT",
+        disclaimerCancel: "Cancel",
         modalTitle: "Browser download failed (CORS)",
         modalDesc: "Most podcast servers block direct MP3 downloads inside a browser. For 100% reliable downloads without CORS blocks, follow these steps:",
         modalSteps: `<li>Click <strong class="text-indigo-300">“PowerShell (.ps1)”</strong> below.</li><li><strong>Right-click</strong> <code>download_podcast_episodes.ps1</code>.</li><li>Choose <strong>“Run with PowerShell”</strong>.</li>`,
@@ -460,12 +494,17 @@
                     <li><strong>URLs (.txt):</strong> Plain link list for download managers like Motrix, JDownloader, or aria2c.</li>
                   </ul>`,
         termsTitle: "Terms of Use",
-        termsBody: `<p><strong>PodDeck</strong> only reads publicly available RSS feeds and is intended strictly for <strong>personal use and offline listening</strong>.</p>
-                    <p>All copyrights (audio, titles, artwork) belong to their respective creators. This app does not host or redistribute any audio files.</p>
-                    <p>Provided “as is” without any warranty regarding the availability of third-party feeds or servers.</p>`,
+        termsBody: `<p><strong>1. Nature &amp; Purpose of the Service</strong><br/><strong>PodDeck</strong>, provided by <em>HUB | Sales &amp; Consulting</em>, is a technical utility that reads publicly available RSS/Atom feeds. It is intended strictly for <strong>personal, non-commercial use and offline listening</strong>.</p>
+                    <p><strong>2. Intellectual Property (Copyright)</strong><br/>All copyrights (audio files, titles, descriptions, artwork) belong solely to their respective creators and publishers. PodDeck <strong>does not host, store, modify, or redistribute</strong> audio files.</p>
+                    <p><strong>3. User Responsibility</strong><br/>Users are solely responsible for ensuring that their use and downloading of any content complies with applicable laws and the terms of service of the respective creator or platform.</p>
+                    <p><strong>4. Limitation of Liability</strong><br/>The application is provided “as is” without any express or implied warranty regarding the availability, accuracy, or continuity of third-party RSS feeds, servers, or network services.</p>
+                    <p><strong>5. Governing Law</strong><br/>These terms are governed by the laws of Switzerland (CH).</p>`,
         privacyTitle: "Privacy Policy",
-        privacyBody: `<p><strong>PodDeck</strong> does not use cookies, trackers, or analytics.</p>
-                      <p>Your preferences (language, last feed, and completed download history) are stored <strong>locally only</strong> in your browser (<code>localStorage</code>).</p>`
+        privacyBody: `<p><strong>1. Zero Personal Data Collection</strong><br/><strong>PodDeck</strong> respects your privacy. It requires no user account and <strong>uses no tracking cookies, trackers, or analytics tools</strong>.</p>
+                      <p><strong>2. Local Storage</strong><br/>Your preferences (language, last RSS feed, terms acceptance, and completed download history) are stored <strong>locally only</strong> in your browser (<code>localStorage</code>) and are never sent to our servers.</p>
+                      <p><strong>3. Technical Proxy (CORS Proxy)</strong><br/>To bypass browser CORS restrictions, requests to public RSS feeds and audio files are routed through a Cloudflare Worker proxy solely for technical fulfillment without storing user profiles or content logs.</p>
+                      <p><strong>4. Third-Party Services</strong><br/>When searching podcasts or resolving Spotify / Apple Podcasts links, your browser communicates directly with their public APIs, governed by their respective privacy policies.</p>
+                      <p><strong>5. Contact</strong><br/>For any questions regarding these Terms or Privacy Policy, please visit <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="text-indigo-400 underline">www.hubsales.ch</a>.</p>`
       }
     };
 
@@ -477,6 +516,7 @@
     let isRunning = false, isPaused = false, shouldStop = false;
     let dirHandle = null;
     let currentFeedTitle = "podcast";
+    let pendingActionAfterAccept = null;
 
     // DOM Refs
     const $ = (id) => document.getElementById(id);
@@ -486,9 +526,33 @@
     const statusBannerText = $("statusBannerText");
     const episodesList = $("episodesList");
     const infoModal = $("infoModal");
+    const disclaimerModal = $("disclaimerModal");
     const failureModal = $("failureModal");
 
     $("currentYear").textContent = new Date().getFullYear();
+
+    // Disclaimer acceptance gate
+    function requireTermsAcceptance(actionFn) {
+      if (localStorage.getItem(STORAGE_KEY_TERMS_ACCEPTED) === "1") {
+        actionFn();
+        return;
+      }
+      pendingActionAfterAccept = actionFn;
+      disclaimerModal.classList.remove("hidden");
+    }
+    function closeDisclaimerModal() {
+      disclaimerModal.classList.add("hidden");
+      pendingActionAfterAccept = null;
+    }
+    $("btnCloseDisclaimerModal").addEventListener("click", closeDisclaimerModal);
+    $("btnCancelDisclaimer").addEventListener("click", closeDisclaimerModal);
+    disclaimerModal.addEventListener("click", (e) => { if (e.target === disclaimerModal) closeDisclaimerModal(); });
+    $("btnAcceptDisclaimer").addEventListener("click", () => {
+      localStorage.setItem(STORAGE_KEY_TERMS_ACCEPTED, "1");
+      const fn = pendingActionAfterAccept;
+      closeDisclaimerModal();
+      if (fn) fn();
+    });
 
     // Language switch
     function applyLanguage(lang) {
@@ -856,7 +920,6 @@
         $("folderLabel").textContent = dirHandle.name;
         $("folderLabel").classList.remove("hidden");
       } catch (err) {
-        // Ignore only when user cancels the dialog
         if (err?.name !== "AbortError") {
           showBanner(`Folder error: ${err?.message || err}`, "error");
         }
@@ -950,8 +1013,10 @@
     }
 
     $("btnStart").addEventListener("click", () => {
-      const list = episodes.filter(ep => selectedIds.has(ep.id));
-      runQueue(list);
+      requireTermsAcceptance(() => {
+        const list = episodes.filter(ep => selectedIds.has(ep.id));
+        runQueue(list);
+      });
     });
     $("btnRetryFailed").addEventListener("click", () => {
       const list = episodes.filter(ep => episodeStatus.get(ep.id) === "failed");
@@ -1001,9 +1066,9 @@
       downloadTextFile("podcast_urls.txt", getSelectedOrAll().map(ep => ep.audioUrl).join("\n"));
     }
 
-    $("btnExportPs1").addEventListener("click", exportPowerShellScript);
-    $("btnExportPy").addEventListener("click", exportPythonScript);
-    $("btnExportTxt").addEventListener("click", exportUrlsTxt);
+    $("btnExportPs1").addEventListener("click", () => requireTermsAcceptance(exportPowerShellScript));
+    $("btnExportPy").addEventListener("click", () => requireTermsAcceptance(exportPythonScript));
+    $("btnExportTxt").addEventListener("click", () => requireTermsAcceptance(exportUrlsTxt));
 
     // Modals
     function openInfoModal(title, htmlBody) {
