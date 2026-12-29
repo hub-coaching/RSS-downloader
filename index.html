@@ -95,7 +95,7 @@
     <section id="heroSection" class="w-full py-10 sm:py-20 transition-all duration-500">
       <div class="text-center mb-6">
         <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white" data-i18n="heroTitle">Κατέβασε κάθε podcast εύκολα</h1>
-        <p class="text-sm text-slate-400 mt-1.5" data-i18n="heroSub">Επικόλλησε RSS / XML URL, link από Apple Podcasts / Spotify ή όνομα εκπομπής</p>
+        <p class="text-sm text-slate-400 mt-1.5" data-i18n="heroSub">Επικόλλησε RSS / XML, Apple Podcasts, Spotify, Pocket Casts, Overcast ή όνομα εκπομπής</p>
       </div>
 
       <form id="feedForm" class="flex flex-col sm:flex-row gap-2.5 max-w-2xl mx-auto">
@@ -104,7 +104,7 @@
           type="text"
           autocomplete="off"
           data-i18n-placeholder="placeholderUrl"
-          placeholder="Επικόλλησε URL RSS/XML, Apple Podcasts / Spotify link ή όνομα podcast..."
+          placeholder="Επικόλλησε RSS/XML, Apple, Spotify, Pocket Casts, Overcast ή όνομα..."
           class="flex-1 px-4 py-3.5 rounded-2xl bg-slate-900 border border-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none text-sm text-white placeholder-slate-500 shadow-lg shadow-black/20 transition"
         />
         <button
@@ -374,8 +374,8 @@
       el: {
         subtitle: "Universal RSS Audio Downloader",
         heroTitle: "Κατέβασε κάθε podcast εύκολα",
-        heroSub: "Επικόλλησε RSS / XML URL, link από Apple Podcasts / Spotify ή όνομα εκπομπής",
-        placeholderUrl: "Επικόλλησε URL RSS/XML, Apple Podcasts / Spotify link ή όνομα podcast...",
+        heroSub: "Επικόλλησε RSS / XML, Apple Podcasts, Spotify, Pocket Casts, Overcast ή όνομα εκπομπής",
+        placeholderUrl: "Επικόλλησε RSS/XML, Apple, Spotify, Pocket Casts, Overcast ή όνομα...",
         loadFeed: "Φόρτωση Feed",
         manualXmlLink: "Έχετε ήδη αρχείο XML;",
         manualXmlTitle: "Επικόλληση ή φόρτωση τοπικού αρχείου XML",
@@ -430,7 +430,7 @@
         howTitle: "Πώς δουλεύει το PodDeck",
         howBody: `<p>Το <strong>PodDeck</strong> υποστηρίζει <strong>RSS 2.0 & Atom</strong> feeds και πολλαπλές μεθόδους φόρτωσης & λήψης:</p>
                   <ul class="list-disc list-inside space-y-1">
-                    <li><strong>Αναζήτηση / URL:</strong> Δώσε απευθείας RSS link, Apple Podcasts / Spotify URL ή απλώς το όνομα του podcast.</li>
+                    <li><strong>Αναζήτηση / URL:</strong> Δώσε απευθείας RSS link, Apple Podcasts, Spotify, Pocket Casts, Overcast URL ή απλώς το όνομα του podcast.</li>
                     <li><strong>Browser Download:</strong> Απευθείας λήψη στον υπολογιστή σου μέσω ασφαλούς Cloudflare Worker proxy.</li>
                     <li><strong>PowerShell (.ps1) / Python (.py):</strong> Εξαγωγή script για 100% αξιόπιστη μαζική λήψη εκτός browser.</li>
                     <li><strong>URLs (.txt):</strong> Λίστα links για download managers όπως Motrix, JDownloader ή aria2c.</li>
@@ -445,14 +445,14 @@
         privacyBody: `<p><strong>1. Μηδενική Συλλογή Προσωπικών Δεδομένων</strong><br/>Το <strong>PodDeck</strong> σέβεται απόλυτα την ιδιωτικότητά σας. Δεν απαιτεί δημιουργία λογαριασμού και <strong>δεν χρησιμοποιεί cookies παρακολούθησης, trackers ή εργαλεία analytics</strong>.</p>
                       <p><strong>2. Τοπική Αποθήκευση (Local Storage)</strong><br/>Οι προτιμήσεις σας (επιλεγμένη γλώσσα, τελευταίο RSS feed, αποδοχή όρων και ιστορικό ολοκληρωμένων λήψεων) αποθηκεύονται <strong>αποκλειστικά τοπικά</strong> στον browser σας (<code>localStorage</code>) και δεν μεταδίδονται σε κανέναν διακομιστή μας.</p>
                       <p><strong>3. Τεχνική Διαμεσολάβηση (CORS Proxy)</strong><br/>Για την παράκαμψη των τεχνικών περιορισμών CORS των browsers, τα αιτήματα προς δημόσια RSS feeds και αρχεία ήχου διέρχονται μέσω Cloudflare Worker proxy. Η διαμεσολάβηση αυτή πραγματοποιείται αποκλειστικά για την τεχνική εκτέλεση του αιτήματος και δεν τηρείται ιστορικό περιεχομένου ή προσωπικό προφίλ χρηστών.</p>
-                      <p><strong>4. Υπηρεσίες Τρίτων</strong><br/>Κατά την αναζήτηση podcast ή την ανάγνωση links από Spotify / Apple Podcasts, ο browser σας επικοινωνεί απευθείας με τα αντίστοιχα δημόσια APIs, τα οποία διέπονται από τις δικές τους πολιτικές απορρήτου.</p>
+                      <p><strong>4. Υπηρεσίες Τρίτων</strong><br/>Κατά την αναζήτηση podcast ή την ανάγνωση links από Spotify / Apple Podcasts / Pocket Casts / Overcast, ο browser σας επικοινωνεί απευθείας με τα αντίστοιχα δημόσια APIs ή σελίδες, τα οποία διέπονται από τις δικές τους πολιτικές απορρήτου.</p>
                       <p><strong>5. Επικοινωνία</strong><br/>Για οποιαδήποτε ερώτηση σχετικά με τους Όρους ή το Απόρρητο, μπορείτε να επισκεφθείτε τη σελίδα <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="text-indigo-400 underline">www.hubsales.ch</a>.</p>`
       },
       en: {
         subtitle: "Universal RSS Audio Downloader",
         heroTitle: "Download any podcast effortlessly",
-        heroSub: "Paste an RSS / XML URL, Apple Podcasts / Spotify link, or podcast name",
-        placeholderUrl: "Paste RSS/XML URL, Apple Podcasts / Spotify link or podcast name...",
+        heroSub: "Paste RSS / XML, Apple Podcasts, Spotify, Pocket Casts, Overcast link or podcast name",
+        placeholderUrl: "Paste RSS/XML, Apple, Spotify, Pocket Casts, Overcast or name...",
         loadFeed: "Load Feed",
         manualXmlLink: "Already have an XML file?",
         manualXmlTitle: "Paste or upload a local XML file",
@@ -507,7 +507,7 @@
         howTitle: "How PodDeck Works",
         howBody: `<p><strong>PodDeck</strong> supports <strong>RSS 2.0 & Atom</strong> feeds with multiple loading & download methods:</p>
                   <ul class="list-disc list-inside space-y-1">
-                    <li><strong>Search / URL:</strong> Paste a direct RSS URL, Apple Podcasts / Spotify link, or simply search by name.</li>
+                    <li><strong>Search / URL:</strong> Paste a direct RSS URL, Apple Podcasts, Spotify, Pocket Casts, Overcast link, or simply search by name.</li>
                     <li><strong>Browser Download:</strong> Direct download to your folder via a secure Cloudflare Worker proxy.</li>
                     <li><strong>PowerShell (.ps1) / Python (.py):</strong> Export a ready-to-run script for reliable batch downloads.</li>
                     <li><strong>URLs (.txt):</strong> Plain link list for download managers like Motrix, JDownloader, or aria2c.</li>
@@ -522,7 +522,7 @@
         privacyBody: `<p><strong>1. Zero Personal Data Collection</strong><br/><strong>PodDeck</strong> respects your privacy. It requires no user account and <strong>uses no tracking cookies, trackers, or analytics tools</strong>.</p>
                       <p><strong>2. Local Storage</strong><br/>Your preferences (language, last RSS feed, terms acceptance, and completed download history) are stored <strong>locally only</strong> in your browser (<code>localStorage</code>) and are never sent to our servers.</p>
                       <p><strong>3. Technical Proxy (CORS Proxy)</strong><br/>To bypass browser CORS restrictions, requests to public RSS feeds and audio files are routed through a Cloudflare Worker proxy solely for technical fulfillment without storing user profiles or content logs.</p>
-                      <p><strong>4. Third-Party Services</strong><br/>When searching podcasts or resolving Spotify / Apple Podcasts links, your browser communicates directly with their public APIs, governed by their respective privacy policies.</p>
+                      <p><strong>4. Third-Party Services</strong><br/>When searching podcasts or resolving Spotify / Apple Podcasts / Pocket Casts / Overcast links, your browser communicates directly with their public APIs or pages, governed by their respective privacy policies.</p>
                       <p><strong>5. Contact</strong><br/>For any questions regarding these Terms or Privacy Policy, please visit <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="text-indigo-400 underline">www.hubsales.ch</a>.</p>`
       }
     };
@@ -694,7 +694,7 @@
       throw lastErr || new Error("Network/CORS error");
     }
 
-    // Form submit: URL, Apple Podcasts link, Spotify link, or search term
+    // Form submit: URL, Apple Podcasts, Spotify, Pocket Casts, Overcast, or search term
     feedForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const input = feedUrlInput.value.trim();
@@ -703,16 +703,49 @@
 
       const appleMatch = input.match(/podcasts\.apple\.com\/.*\/id(\d+)/i);
       const spotifyMatch = input.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?show\/([a-zA-Z0-9]+)/i);
+      const isPocketCasts = /(?:pca\.st|pocketcasts\.com)\//i.test(input);
+      const isOvercast = /overcast\.fm\//i.test(input);
+
       if (appleMatch) {
         await lookupApplePodcast(appleMatch[1]);
       } else if (spotifyMatch) {
         await lookupSpotifyPodcast(input);
+      } else if (isPocketCasts || isOvercast) {
+        await resolvePodcastPage(input);
       } else if (/^https?:\/\//i.test(input)) {
         await loadFeedFromUrl(input);
       } else {
         await searchPodcastsByName(input);
       }
     });
+
+    // Resolve Pocket Casts / Overcast pages for RSS link or title
+    async function resolvePodcastPage(pageUrl) {
+      showBanner(I18N[currentLang].searching, "info");
+      try {
+        const res = await fetchWithProxy(pageUrl);
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+
+        // Try direct RSS <link rel="alternate" type="application/rss+xml">
+        const rssLink = doc.querySelector('link[type="application/rss+xml"], link[type="application/atom+xml"]');
+        if (rssLink?.getAttribute("href")) {
+          const feedUrl = rssLink.getAttribute("href");
+          feedUrlInput.value = feedUrl;
+          await loadFeedFromUrl(feedUrl);
+          return;
+        }
+
+        // Fallback: extract podcast title and search via iTunes API
+        let title = doc.querySelector('meta[property="og:title"]')?.getAttribute("content") || doc.title || "";
+        title = title.replace(/\s*[—|-]\s*(Overcast|Pocket Casts).*$/i, "").trim();
+        if (!title) throw new Error("Could not extract RSS feed or title from page.");
+        feedUrlInput.value = title;
+        await searchPodcastsByName(title);
+      } catch (err) {
+        showBanner(`Link error: ${err.message || err}`, "error");
+      }
+    }
 
     async function lookupSpotifyPodcast(spotifyUrl) {
       showBanner(I18N[currentLang].searching, "info");
