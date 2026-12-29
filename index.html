@@ -1,1153 +1,560 @@
-<!DOCTYPE html>
-<html lang="el">
+<!doctype html>
+<html lang="el" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TonDepot+ | Κατέβασμα Podcast & RSS Audio Downloader</title>
-  <meta name="description" content="TonDepot+ (tondepot.hubsales.ch) – Κατέβασε επεισόδια podcast από RSS/XML feeds, Apple Podcasts, Spotify, Pocket Casts και Overcast για offline ακρόαση." />
+  <title>TonDepot+ | Universal RSS Audio & Podcast Downloader</title>
+  <meta name="description" content="TonDepot+ – Γρήγορη και ιδιωτική λήψη podcast και audio επεισοδίων από δημόσια RSS 2.0 / Atom feeds, Apple Podcasts, Spotify & Pocket Casts. Χωρίς cookies ή trackers." />
+  <meta name="keywords" content="podcast downloader, RSS audio downloader, MP3 podcast batch download, TonDepot+, HUB Sales & Consulting" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://tondepot.hubsales.ch/" />
+  <meta property="og:title" content="TonDepot+ | Universal RSS Audio & Podcast Downloader" />
+  <meta property="og:description" content="Διάβασε δημόσια RSS feeds και κατέβασε επεισόδια podcast μαζικά με ασφάλεια και ιδιωτικότητα." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="TonDepot+ | Κατέβασμα Podcast & RSS Audio Downloader" />
-  <meta property="og:description" content="Εργαλείο μαζικής λήψης επεισοδίων podcast από δημόσια RSS feeds για προσωπική offline ακρόαση." />
   <meta property="og:url" content="https://tondepot.hubsales.ch/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f43f5e'/%3E%3Cstop offset='100%25' stop-color='%23dc2626'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' d='M16 20a28 28 0 0 1 28 28M16 32a16 16 0 0 1 16 16'/%3E%3Ccircle cx='19' cy='45' r='4.5' fill='%23fff'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' d='M48 26v22m0 0-8-8m8 8 8-8'/%3E%3C/svg%3E" />
+
+  <!-- Inline SVG Favicon: RSS Wave + Download Arrow -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f43f5e'/%3E%3Cstop offset='100%25' stop-color='%23be123c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='18' cy='46' r='4.5' fill='%23ffffff'/%3E%3Cpath d='M16 32a16 16 0 0 1 16 16' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M16 20a28 28 0 0 1 28 28' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' opacity='0.85'/%3E%3Cpath d='M44 16v18m0 0l-6-6m6 6l6-6' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
-    }
-    /* Smooth Apple-style Accordion */
-    .accordion-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease;
-      opacity: 0;
-    }
-    .accordion-item.is-open .accordion-content {
-      grid-template-rows: 1fr;
-      opacity: 1;
-    }
-    .accordion-inner {
-      overflow: hidden;
-    }
-    .accordion-chevron {
-      transition: transform 0.25s ease;
-    }
-    .accordion-item.is-open .accordion-chevron {
-      transform: rotate(180deg);
-    }
-    /* Staggered reveal */
-    .reveal-section {
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    }
-    .reveal-section.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    /* Apple-inspired Tactile Buttons */
-    .apple-btn {
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .apple-btn:hover:not(:disabled) {
-      transform: translateY(-0.5px);
-    }
-    .apple-btn:active:not(:disabled) {
-      transform: scale(0.96);
-    }
-    .apple-btn-primary {
-      background: linear-gradient(180deg, #ff453a 0%, #e02e24 100%);
-      box-shadow: 0 6px 20px -4px rgba(239, 68, 68, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-    }
-    .apple-btn-primary:hover:not(:disabled) {
-      background: linear-gradient(180deg, #ff5b52 0%, #ea352b 100%);
-    }
-    .apple-btn-glass {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-    .apple-btn-glass:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.13);
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-    /* Superscript plus with breathing room */
-    .brand-plus {
-      display: inline-block;
-      margin-left: 0.18em;
-      font-size: 0.72em;
-      font-weight: 800;
-      line-height: 1;
-      vertical-align: super;
-      transform: translateY(-0.18em);
-    }
-    /* Subtle pulse on folder button until a directory is selected */
-    @keyframes folderPulse {
-      0%, 100% {
-        box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-        border-color: rgba(251, 113, 133, 0.85);
-      }
-      50% {
-        box-shadow: 0 0 0 7px rgba(244, 63, 94, 0), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-        border-color: rgba(244, 63, 94, 0.35);
-      }
-    }
-    .folder-pulse {
-      animation: folderPulse 1.4s ease-in-out infinite;
-      background: rgba(244, 63, 94, 0.16) !important;
-      color: #fecdd3 !important;
-    }
-    /* Subtle Dark Custom Scrollbar (Global + Popups) */
-    * {
-      scrollbar-width: thin;
-      scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
-    }
-    *::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    *::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    *::-webkit-scrollbar-thumb {
-      background-color: rgba(100, 116, 139, 0.45);
-      border-radius: 9999px;
-    }
-    *::-webkit-scrollbar-thumb:hover {
-      background-color: rgba(248, 113, 113, 0.65);
-    }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 antialiased selection:bg-rose-500/30 selection:text-rose-100">
 
-  <!-- HEADER -->
-  <header class="w-full border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-30">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#" id="logoReset" class="flex items-center gap-3 group">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center shadow-lg shadow-rose-500/25 group-hover:scale-105 transition">
-          <!-- RSS feed waves + download arrow icon -->
-          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 6a12 12 0 0 1 12 12" />
-            <path d="M4 11a7 7 0 0 1 7 7" />
-            <circle cx="5.5" cy="18.5" r="1.5" fill="currentColor" stroke="none" />
-            <path d="M19 9v10" />
-            <path d="m15.5 15.5 3.5 3.5 3.5-3.5" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#090b10] text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-rose-500/30 selection:text-rose-200">
+
+  <!-- Background Glow -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full bg-rose-600/10 blur-[120px]"></div>
+    <div class="absolute bottom-0 right-0 w-[420px] h-[320px] rounded-full bg-indigo-600/5 blur-[100px]"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="w-full border-b border-slate-800/80 bg-[#0c0f16]/80 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 to-rose-700 flex items-center justify-center shadow-lg shadow-rose-900/30 shrink-0">
+          <!-- Custom SVG: RSS Flow + Download Arrow -->
+          <svg class="w-6 h-6 text-white" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="18" cy="46" r="4.5" fill="currentColor" />
+            <path d="M16 32a16 16 0 0 1 16 16" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M16 20a28 28 0 0 1 28 28" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" opacity="0.85" />
+            <path d="M44 16v18m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </div>
-        <div class="leading-tight">
-          <div class="text-base font-bold tracking-tight text-white">
-            <span>TonDepot</span><span class="text-rose-500 brand-plus">+</span>
-          </div>
-          <div class="text-[11px] text-slate-400 font-medium" data-i18n="subtitle">Universal RSS Audio Downloader</div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white flex items-center gap-1">
+            TonDepot<span class="text-rose-500">+</span>
+          </h1>
+          <p class="text-xs text-slate-400" data-i18n="subtitle">Universal RSS Audio Downloader</p>
         </div>
-      </a>
+      </div>
 
-      <!-- Minimal Language Switch EN | EL -->
-      <div class="inline-flex items-center rounded-full bg-white/[0.06] border border-white/10 p-0.5 text-xs font-semibold backdrop-blur-md">
-        <button id="langBtnEn" type="button" class="apple-btn px-2.5 py-1 rounded-full cursor-pointer text-slate-400 hover:text-white">EN</button>
-        <button id="langBtnEl" type="button" class="apple-btn apple-btn-primary px-2.5 py-1 rounded-full cursor-pointer text-white">EL</button>
+      <!-- Language Toggle -->
+      <div class="flex items-center rounded-xl bg-slate-900 border border-slate-800 p-1">
+        <button id="langEnBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors text-slate-400 hover:text-white">EN</button>
+        <button id="langElBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors bg-rose-600 text-white shadow">EL</button>
       </div>
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col gap-5">
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
 
-    <!-- HERO / MINIMAL SEARCH (Google Style) -->
-    <section id="heroSection" class="w-full py-10 sm:py-20 transition-all duration-500">
-      <div class="text-center mb-6">
-        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white" data-i18n="heroTitle">Όσα αξίζει να ακούς, μένουν μαζί σου.</h1>
-        <p class="text-sm text-slate-400 mt-1.5" data-i18n="heroSub">Επικόλλησε RSS / XML, Apple Podcasts, Spotify, Pocket Casts, Overcast ή όνομα εκπομπής</p>
-      </div>
-
-      <form id="feedForm" class="flex flex-col sm:flex-row gap-2.5 max-w-2xl mx-auto">
+    <!-- Input Card -->
+    <section class="rounded-2xl bg-[#111520] border border-slate-800/90 p-5 sm:p-6 shadow-xl">
+      <label for="feedInput" class="block text-sm font-semibold text-slate-200 mb-2" data-i18n="inputLabel">
+        RSS Feed URL, Apple Podcasts link ή όνομα podcast
+      </label>
+      <div class="flex flex-col sm:flex-row gap-3">
         <input
-          id="feedUrlInput"
+          id="feedInput"
           type="text"
-          autocomplete="off"
-          data-i18n-placeholder="placeholderUrl"
-          placeholder="Επικόλλησε RSS/XML, Apple, Spotify, Pocket Casts, Overcast ή όνομα..."
-          class="flex-1 px-4 py-3.5 rounded-full bg-slate-900/90 border border-white/10 focus:border-rose-500/80 focus:ring-2 focus:ring-rose-500/20 outline-none text-sm text-white placeholder-slate-500 shadow-lg shadow-black/20 transition"
+          placeholder="π.χ. https://feeds.simplecast.com/... ή όνομα podcast"
+          class="flex-1 w-full rounded-xl bg-slate-950/90 border border-slate-700/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-rose-500/50 focus:border-rose-500 transition"
         />
         <button
-          id="btnLoadFeed"
-          type="submit"
-          class="apple-btn apple-btn-primary px-6 py-3.5 rounded-full text-white text-sm font-semibold cursor-pointer whitespace-nowrap"
-          data-i18n="loadFeed"
-        >Φόρτωση Feed</button>
-      </form>
-
-      <div class="text-center mt-4">
-        <button id="btnToggleManualXml" type="button" class="text-xs text-slate-400 hover:text-rose-400 underline underline-offset-4 transition cursor-pointer" data-i18n="manualXmlLink">
-          Έχετε ήδη αρχείο XML;
+          id="loadFeedBtn"
+          type="button"
+          class="px-6 py-3 rounded-xl bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-500 hover:to-rose-600 active:scale-[0.99] text-white text-sm font-semibold shadow-lg shadow-rose-900/30 transition whitespace-nowrap"
+          data-i18n="loadBtn"
+        >
+          Φόρτωση Feed
         </button>
       </div>
-
-      <!-- Manual XML Drawer -->
-      <div id="manualXmlBox" class="hidden max-w-2xl mx-auto mt-4 p-4 rounded-2xl bg-slate-900/90 border border-white/10 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-medium text-slate-300" data-i18n="manualXmlTitle">Επικόλληση ή φόρτωση τοπικού αρχείου XML</span>
-          <label class="text-xs text-rose-400 hover:text-rose-300 font-medium cursor-pointer">
-            <span data-i18n="uploadXml">Επιλογή αρχείου (.xml)</span>
-            <input id="xmlFileInput" type="file" accept=".xml,.rss,.txt" class="hidden" />
-          </label>
-        </div>
-        <textarea
-          id="manualXmlTextarea"
-          rows="5"
-          placeholder="<?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>..."
-          class="w-full p-3 rounded-xl bg-slate-950 border border-white/10 focus:border-rose-500 outline-none text-xs font-mono text-slate-200 placeholder-slate-600"
-        ></textarea>
-        <div class="flex justify-end gap-2">
-          <button id="btnParseManualXml" type="button" class="apple-btn apple-btn-primary px-4 py-2 rounded-full text-white text-xs font-semibold cursor-pointer" data-i18n="parseXml">Ανάλυση XML</button>
-        </div>
-      </div>
-
-      <!-- Podcast Search Results Picker (when user types a name) -->
-      <div id="searchResultsBox" class="hidden max-w-2xl mx-auto mt-4 p-3 rounded-2xl bg-slate-900 border border-white/10 space-y-2">
-        <div class="text-xs font-medium text-slate-400 px-2" data-i18n="searchResultsTitle">Επίλεξε podcast από τα αποτελέσματα:</div>
-        <div id="searchResultsList" class="divide-y divide-slate-800/80 max-h-64 overflow-y-auto"></div>
-      </div>
-
-      <!-- Status / Toast Banner -->
-      <div id="statusBanner" class="hidden max-w-2xl mx-auto mt-4 px-4 py-3 rounded-2xl border text-xs sm:text-sm flex items-center justify-between gap-3">
-        <span id="statusBannerText"></span>
-        <button id="btnCloseBanner" type="button" class="opacity-70 hover:opacity-100 text-lg leading-none cursor-pointer">&times;</button>
-      </div>
+      <div id="statusEl" class="mt-3 text-xs text-slate-400 min-h-[1rem]"></div>
     </section>
 
-    <!-- FEED HEADER INFO (shows after load) -->
-    <section id="feedMetaCard" class="hidden reveal-section rounded-2xl bg-slate-900/70 border border-white/10 p-4 flex items-center gap-4">
-      <img id="feedArtwork" src="https://placehold.co/64x64/1e293b/f43f5e?text=RSS" onerror="this.src='https://placehold.co/64x64/1e293b/f43f5e?text=RSS'" alt="Artwork" class="w-14 h-14 rounded-xl object-cover border border-white/10 shrink-0 bg-slate-800" />
-      <div class="min-w-0 flex-1">
-        <h2 id="feedTitle" class="text-sm sm:text-base font-bold text-white truncate"></h2>
-        <p id="feedDesc" class="text-xs text-slate-400 line-clamp-2 mt-0.5"></p>
-      </div>
-    </section>
-
-    <!-- ACCORDION 1: STATS -->
-    <section id="accStats" class="hidden reveal-section accordion-item rounded-2xl bg-slate-900/70 border border-white/10 overflow-hidden">
-      <button type="button" data-accordion-toggle="accStats" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-white/[0.03] transition cursor-pointer">
-        <span class="text-xs sm:text-sm font-semibold text-slate-200" data-i18n="accStatsTitle">1. Σύνοψη Επεισοδίων</span>
-        <svg class="accordion-chevron w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
-      </button>
-      <div class="accordion-content">
-        <div class="accordion-inner px-5 pb-5 pt-1">
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="rounded-xl bg-slate-950/70 border border-white/10 p-3.5">
-              <div class="text-[11px] text-slate-400" data-i18n="statTotal">Σύνολο Επεισοδίων</div>
-              <div id="statTotal" class="text-2xl font-bold text-white mt-1">0</div>
-            </div>
-            <div class="rounded-xl bg-slate-950/70 border border-white/10 p-3.5">
-              <div class="text-[11px] text-slate-400" data-i18n="statSelected">Επιλεγμένα</div>
-              <div id="statSelected" class="text-2xl font-bold text-rose-400 mt-1">0</div>
-            </div>
-            <div class="rounded-xl bg-slate-950/70 border border-white/10 p-3.5">
-              <div class="text-[11px] text-slate-400" data-i18n="statDone">Ολοκληρωμένα</div>
-              <div id="statDone" class="text-2xl font-bold text-emerald-400 mt-1">0</div>
-            </div>
-            <div class="rounded-xl bg-slate-950/70 border border-white/10 p-3.5">
-              <div class="text-[11px] text-slate-400" data-i18n="statFailed">Αποτυχημένα</div>
-              <div id="statFailed" class="text-2xl font-bold text-rose-400 mt-1">0</div>
-            </div>
-          </div>
+    <!-- 1. Summary Section -->
+    <section class="rounded-2xl bg-[#111520] border border-slate-800/90 p-5 sm:p-6 shadow-xl">
+      <h2 class="text-sm font-bold text-slate-200 mb-4 flex items-center gap-2" data-i18n="summaryTitle">
+        <span class="w-1.5 h-4 rounded-full bg-rose-500"></span>
+        1. Σύνοψη Επεισοδίων
+      </h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div class="rounded-xl bg-slate-950/70 border border-slate-800/80 p-4">
+          <div class="text-xs text-slate-400" data-i18n="statTotal">Σύνολο Επεισοδίων</div>
+          <div id="statTotal" class="mt-1 text-2xl font-extrabold text-white">0</div>
+        </div>
+        <div class="rounded-xl bg-slate-950/70 border border-slate-800/80 p-4">
+          <div class="text-xs text-slate-400" data-i18n="statSelected">Επιλεγμένα</div>
+          <div id="statSelected" class="mt-1 text-2xl font-extrabold text-rose-400">0</div>
+        </div>
+        <div class="rounded-xl bg-slate-950/70 border border-slate-800/80 p-4">
+          <div class="text-xs text-slate-400" data-i18n="statCompleted">Ολοκληρωμένα</div>
+          <div id="statCompleted" class="mt-1 text-2xl font-extrabold text-emerald-400">0</div>
+        </div>
+        <div class="rounded-xl bg-slate-950/70 border border-slate-800/80 p-4">
+          <div class="text-xs text-slate-400" data-i18n="statFailed">Αποτυχημένα</div>
+          <div id="statFailed" class="mt-1 text-2xl font-extrabold text-amber-400">0</div>
         </div>
       </div>
     </section>
 
-    <!-- ACCORDION 2: DOWNLOAD OPTIONS -->
-    <section id="accControls" class="hidden reveal-section accordion-item rounded-2xl bg-slate-900/70 border border-white/10 overflow-hidden">
-      <button type="button" data-accordion-toggle="accControls" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-white/[0.03] transition cursor-pointer">
-        <span class="text-xs sm:text-sm font-semibold text-slate-200" data-i18n="accControlsTitle">2. Επιλογές Λήψης & Εξαγωγής</span>
-        <svg class="accordion-chevron w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
-      </button>
-      <div class="accordion-content">
-        <div class="accordion-inner px-5 pb-5 pt-1 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <button id="btnStart" type="button" disabled class="apple-btn apple-btn-primary px-4 py-2 rounded-full disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold cursor-pointer" data-i18n="start">&#9654; Έναρξη</button>
-              <button id="btnPause" type="button" disabled class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full disabled:opacity-40 text-slate-200 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="pause">&#10074;&#10074; Παύση</button>
-              <button id="btnResume" type="button" disabled class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full disabled:opacity-40 text-slate-200 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="resume">&#9654; Συνέχεια</button>
-              <button id="btnStop" type="button" disabled class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full disabled:opacity-40 text-rose-300 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="stop">&#9632; Διακοπή</button>
-              <button id="btnRetryFailed" type="button" disabled class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full disabled:opacity-40 text-slate-200 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="retryFailed">&#8635; Επανάληψη αποτυχημένων</button>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button id="btnExportPs1" type="button" class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full text-rose-300 text-xs font-semibold cursor-pointer">&#11015; PowerShell (.ps1)</button>
-              <button id="btnExportPy" type="button" class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full text-slate-200 text-xs font-semibold cursor-pointer">&#11015; Python (.py)</button>
-              <button id="btnExportTxt" type="button" class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full text-slate-300 text-xs font-medium cursor-pointer">&#11015; URLs (.txt)</button>
-            </div>
-          </div>
+    <!-- 2. Download & Export Controls -->
+    <section class="rounded-2xl bg-[#111520] border border-slate-800/90 p-5 sm:p-6 shadow-xl space-y-4">
+      <h2 class="text-sm font-bold text-slate-200 flex items-center gap-2" data-i18n="controlsTitle">
+        <span class="w-1.5 h-4 rounded-full bg-rose-500"></span>
+        2. Επιλογές Λήψης & Εξαγωγής
+      </h2>
 
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs text-slate-300">
-            <label class="inline-flex items-center gap-2 cursor-pointer">
-              <input id="chkSkipDone" type="checkbox" checked class="w-4 h-4 rounded accent-rose-500 cursor-pointer" />
-              <span data-i18n="skipDone">Παράλειψη ολοκληρωμένων</span>
-            </label>
-            <label class="inline-flex items-center gap-2 cursor-pointer">
-              <input id="chkNumberFiles" type="checkbox" checked class="w-4 h-4 rounded accent-rose-500 cursor-pointer" />
-              <span data-i18n="numberFiles">Αρίθμηση αρχείων</span>
-            </label>
-            <button id="btnPickFolder" type="button" class="apple-btn apple-btn-glass folder-pulse px-3.5 py-1.5 rounded-full text-slate-200 cursor-pointer" data-i18n="pickFolder">&#128193; Επιλογή φακέλου</button>
-            <span id="folderLabel" class="text-emerald-400 font-medium hidden"></span>
-            <label class="inline-flex items-center gap-2">
-              <span data-i18n="delayLabel">Καθυστέρηση:</span>
-              <select id="selDelay" class="bg-slate-950 border border-white/10 rounded-full px-3 py-1 text-xs text-slate-200 outline-none">
-                <option value="0">0s</option>
-                <option value="1000">1s</option>
-                <option value="3000" selected>3s</option>
-                <option value="5000">5s</option>
-              </select>
-            </label>
-          </div>
+      <!-- Playback / Download Actions -->
+      <div class="flex flex-wrap gap-2.5">
+        <button id="startBtn" type="button" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition flex items-center gap-1.5">
+          <span>▶</span> <span data-i18n="startBtn">Έναρξη</span>
+        </button>
+        <button id="pauseBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition disabled:opacity-40" disabled data-i18n="pauseBtn">⏸ Παύση</button>
+        <button id="resumeBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition disabled:opacity-40" disabled data-i18n="resumeBtn">▶ Συνέχεια</button>
+        <button id="stopBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition disabled:opacity-40" disabled data-i18n="stopBtn">■ Διακοπή</button>
+        <button id="retryBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition disabled:opacity-40" disabled data-i18n="retryBtn">↻ Επανάληψη αποτυχημένων</button>
+      </div>
 
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-xs text-slate-400">
-              <span id="progressText" data-i18n="ready">Έτοιμο.</span>
-              <span id="progressPct">0%</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-slate-950 overflow-hidden border border-white/10">
-              <div id="progressBar" class="h-full bg-gradient-to-r from-rose-500 to-red-400 w-0 transition-all duration-300"></div>
-            </div>
-          </div>
+      <!-- Exporters -->
+      <div class="flex flex-wrap gap-2.5">
+        <button id="exportPs1Btn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 text-xs font-medium transition">↓ PowerShell (.ps1)</button>
+        <button id="exportPyBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 text-xs font-medium transition">↓ Python (.py)</button>
+        <button id="exportTxtBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 text-xs font-medium transition">↓ URLs (.txt)</button>
+      </div>
+
+      <!-- Options Row -->
+      <div class="flex flex-wrap items-center gap-4 pt-1 text-xs text-slate-300">
+        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+          <input id="skipCompleted" type="checkbox" checked class="w-4 h-4 rounded border-slate-600 bg-slate-900 text-rose-600 focus:ring-rose-500/40" />
+          <span data-i18n="skipCompleted">Παράλειψη ολοκληρωμένων</span>
+        </label>
+        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+          <input id="prefixIndex" type="checkbox" checked class="w-4 h-4 rounded border-slate-600 bg-slate-900 text-rose-600 focus:ring-rose-500/40" />
+          <span data-i18n="prefixIndex">Αρίθμηση αρχείων</span>
+        </label>
+        <button id="pickFolderBtn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-200 font-medium transition flex items-center gap-1.5">
+          <span>📁</span> <span id="folderLabel" data-i18n="pickFolder">Επιλογή φακέλου</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <span class="text-slate-400" data-i18n="delayLabel">Καθυστέρηση:</span>
+          <select id="delaySelect" class="rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-rose-500">
+            <option value="0">0s</option>
+            <option value="1000">1s</option>
+            <option value="3000" selected>3s</option>
+            <option value="5000">5s</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="space-y-1.5 pt-2">
+        <div class="flex justify-between text-xs text-slate-400">
+          <span id="progressText">Έτοιμο.</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-950 overflow-hidden border border-slate-800">
+          <div id="progressBar" class="h-full w-0 bg-gradient-to-r from-rose-600 to-rose-400 transition-all duration-300"></div>
         </div>
       </div>
     </section>
 
-    <!-- ACCORDION 3: EPISODES LIST -->
-    <section id="accEpisodes" class="hidden reveal-section accordion-item rounded-2xl bg-slate-900/70 border border-white/10 overflow-hidden">
-      <button type="button" data-accordion-toggle="accEpisodes" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-white/[0.03] transition cursor-pointer">
-        <span class="text-xs sm:text-sm font-semibold text-slate-200" data-i18n="accEpisodesTitle">3. Λίστα Επεισοδίων</span>
-        <svg class="accordion-chevron w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
-      </button>
-      <div class="accordion-content">
-        <div class="accordion-inner px-5 pb-5 pt-1 space-y-3">
-          <div class="flex flex-col sm:flex-row gap-2.5">
-            <input
-              id="searchEpisodesInput"
-              type="text"
-              data-i18n-placeholder="placeholderSearch"
-              placeholder="Αναζήτηση επεισοδίου..."
-              class="flex-1 px-4 py-2 rounded-full bg-slate-950 border border-white/10 focus:border-rose-500 outline-none text-xs sm:text-sm text-white placeholder-slate-500"
-            />
-            <div class="flex flex-wrap gap-2">
-              <button id="btnSelectAll" type="button" class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full text-slate-200 text-xs font-medium cursor-pointer" data-i18n="selectAll">Επιλογή όλων</button>
-              <button id="btnDeselectAll" type="button" class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full text-slate-200 text-xs font-medium cursor-pointer" data-i18n="deselectAll">Αποεπιλογή όλων</button>
-              <button id="btnClearHistory" type="button" class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full text-rose-300 text-xs font-medium cursor-pointer" data-i18n="clearHistory">Μηδενισμός ιστορικού</button>
-            </div>
-          </div>
+    <!-- 3. Episodes List -->
+    <section class="rounded-2xl bg-[#111520] border border-slate-800/90 p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h2 class="text-sm font-bold text-slate-200 flex items-center gap-2" data-i18n="listTitle">
+          <span class="w-1.5 h-4 rounded-full bg-rose-500"></span>
+          3. Λίστα Επεισοδίων
+        </h2>
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Αναζήτηση επεισοδίου..."
+            class="rounded-xl bg-slate-950 border border-slate-700/80 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-rose-500"
+          />
+          <button id="selectAllBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-medium transition" data-i18n="selectAll">Επιλογή όλων</button>
+          <button id="deselectAllBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-medium transition" data-i18n="deselectAll">Αποεπιλογή όλων</button>
+          <button id="clearHistoryBtn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-xs text-rose-300 font-medium transition" data-i18n="clearHistory">Μηδενισμός ιστορικού</button>
+        </div>
+      </div>
 
-          <div id="episodesList" class="divide-y divide-slate-800/80 max-h-[520px] overflow-y-auto rounded-xl border border-white/10 bg-slate-950/50"></div>
+      <div id="episodesList" class="divide-y divide-slate-800/80 max-h-[540px] overflow-y-auto pr-1">
+        <div class="py-12 text-center text-sm text-slate-500" data-i18n="emptyState">
+          Φόρτωσε ένα RSS feed για να δεις τα επεισόδια εδώ.
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- FOOTER -->
-  <footer class="w-full border-t border-slate-800/80 mt-auto">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 text-center text-xs text-slate-400">
-      <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2.5">
-        <button id="btnFooterHow" type="button" class="hover:text-rose-400 transition cursor-pointer" data-i18n="footerHow">Πώς δουλεύει</button>
-        <span class="text-slate-600 select-none">·</span>
-        <button id="btnFooterTerms" type="button" class="hover:text-rose-400 transition cursor-pointer" data-i18n="footerTerms">Όροι Χρήσης</button>
-        <span class="text-slate-600 select-none">·</span>
-        <button id="btnFooterPrivacy" type="button" class="hover:text-rose-400 transition cursor-pointer" data-i18n="footerPrivacy">Πολιτική Απορρήτου</button>
+  <!-- Footer -->
+  <footer class="w-full border-t border-slate-800/70 bg-[#0b0e14]/80 mt-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-center">
+      <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs text-slate-400">
+        <button type="button" onclick="openInfoModal('how')" class="hover:text-rose-400 transition" data-i18n="footerHow">Πώς δουλεύει</button>
+        <button type="button" onclick="openInfoModal('terms')" class="hover:text-rose-400 transition" data-i18n="footerTerms">Όροι Χρήσης</button>
+        <button type="button" onclick="openInfoModal('privacy')" class="hover:text-rose-400 transition" data-i18n="footerPrivacy">Πολιτική Απορρήτου</button>
       </div>
-      <div class="text-slate-300 mt-8">
-        © <span id="currentYear"></span> · <span class="text-white font-semibold">TonDepot<span class="text-rose-500 brand-plus">+</span></span>
+      <div class="mt-8 text-xs text-slate-400 font-medium">
+        © 2026 · TonDepot<span class="text-rose-500">+</span>
       </div>
-      <div class="text-slate-400 mt-3.5">
-        Made with ❤️ in Switzerland, CH
+      <div class="mt-3.5 text-xs text-slate-500">
+        Made with <span class="text-rose-500">❤️</span> in Switzerland, CH
       </div>
-      <div class="text-[11px] text-slate-500 mt-4">
-        Powered by: <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-rose-400 font-medium underline underline-offset-2 transition">HUB | Sales &amp; Consulting</a>
+      <div class="mt-4 text-[11px] text-slate-500">
+        Powered by: <span class="text-slate-300 font-semibold">HUB | Sales &amp; Consulting</span>
       </div>
     </div>
   </footer>
 
-  <!-- DISCLAIMER ACCEPTANCE MODAL (before first download/export, NO X button) -->
-  <div id="disclaimerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="bg-slate-900 border border-white/10 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-start justify-between gap-3">
-        <h3 class="text-base font-bold text-white" data-i18n="disclaimerTitle">Σημαντική Ενημέρωση &amp; Αποδοχή Όρων</h3>
+  <!-- Info Modal -->
+  <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-[#121622] border border-slate-700/80 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modalTitle" class="text-base font-bold text-white"></h3>
+        <button type="button" onclick="closeInfoModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-sm">✕</button>
       </div>
-      <div class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2.5" data-i18n-html="disclaimerBody">
-        <p>Η εφαρμογή <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> διαβάζει αποκλειστικά δημόσια διαθέσιμα RSS feeds και προορίζεται αυστηρά για <strong>προσωπική χρήση και offline ακρόαση</strong>.</p>
-        <p>Όλα τα πνευματικά δικαιώματα (ήχος, τίτλοι, εξώφυλλα) ανήκουν στους αντίστοιχους δημιουργούς. Η εφαρμογή δεν φιλοξενεί ούτε διανέμει αρχεία ήχου.</p>
-      </div>
-      <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-800">
-        <button id="btnCancelDisclaimer" type="button" class="apple-btn apple-btn-glass px-4 py-2 rounded-full text-slate-300 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="disclaimerCancel">ΑΚΥΡΟ</button>
-        <button id="btnAcceptDisclaimer" type="button" class="apple-btn apple-btn-primary px-5 py-2 rounded-full text-white text-xs sm:text-sm font-semibold cursor-pointer" data-i18n="disclaimerAccept">ΑΠΟΔΟΧΗ</button>
+      <div id="modalBody" class="text-sm text-slate-300 leading-relaxed space-y-2"></div>
+      <div class="flex justify-end pt-2">
+        <button type="button" onclick="closeInfoModal()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition">OK</button>
       </div>
     </div>
   </div>
 
-  <!-- FOLDER REQUIRED MODAL (before starting download) -->
-  <div id="folderModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="bg-slate-900 border border-white/10 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-start justify-between gap-3">
-        <h3 class="text-base font-bold text-white" data-i18n="folderModalTitle">Επιλογή φακέλου λήψης</h3>
-        <button id="btnCloseFolderModal" type="button" class="text-slate-400 hover:text-white text-xl leading-none px-1 cursor-pointer">&times;</button>
-      </div>
-      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="folderModalBody">
-        Δεν έχεις επιλέξει ακόμα φάκελο αποθήκευσης. Επίλεξε φάκελο για να συνεχίσεις στην αποδοχή όρων και στην έναρξη της λήψης.
-      </p>
-      <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-800">
-        <button id="btnCancelFolderModal" type="button" class="apple-btn apple-btn-glass px-4 py-2 rounded-full text-slate-300 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="disclaimerCancel">Ακύρωση</button>
-        <button id="btnConfirmPickFolder" type="button" class="apple-btn apple-btn-primary px-5 py-2 rounded-full text-white text-xs sm:text-sm font-semibold cursor-pointer" data-i18n="pickFolder">📁 Επιλογή φακέλου</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- INFO MODAL (How it works / Terms / Privacy) -->
-  <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="bg-slate-900 border border-white/10 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-start justify-between gap-3">
-        <h3 id="infoModalTitle" class="text-base font-bold text-white"></h3>
-        <button id="btnCloseInfoModal" type="button" class="text-slate-400 hover:text-white text-xl leading-none px-1 cursor-pointer">&times;</button>
-      </div>
-      <div id="infoModalBody" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2.5 max-h-[60vh] overflow-y-auto pr-2"></div>
-      <div class="flex justify-end pt-2 border-t border-slate-800">
-        <button id="btnDismissInfoModal" type="button" class="apple-btn apple-btn-glass px-4 py-2 rounded-full text-slate-200 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="modalClose">Κλείσιμο</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- FAILURE / CORS MODAL -->
-  <div id="failureModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="bg-slate-900 border border-white/10 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <h3 class="text-base font-bold text-white" data-i18n="modalTitle">Αποτυχία λήψης στον browser (CORS)</h3>
-          <p id="failureModalSubtitle" class="text-xs text-rose-300 mt-1"></p>
-        </div>
-        <button id="btnCloseFailureModal" type="button" class="text-slate-400 hover:text-white text-xl leading-none px-1 cursor-pointer">&times;</button>
-      </div>
-      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="modalDesc">
-        Οι περισσότεροι servers podcasts μπλοκάρουν την απευθείας λήψη MP3 μέσα από browser. Για 100% σίγουρη λήψη χωρίς CORS block, ακολούθησε τα παρακάτω βήματα:
-      </p>
-      <ol class="list-decimal list-inside text-xs sm:text-sm text-slate-300 space-y-1.5" data-i18n-html="modalSteps">
-        <li>Πάτησε το κουμπί <strong class="text-rose-300">«PowerShell (.ps1)»</strong> παρακάτω.</li>
-        <li>Κάνε <strong>δεξί κλικ</strong> στο αρχείο <code>download_podcast_episodes.ps1</code>.</li>
-        <li>Επίλεξε <strong>«Εκτέλεση με PowerShell»</strong> (ή <em>Run with PowerShell</em>).</li>
-      </ol>
-      <div class="flex flex-wrap items-center gap-2 pt-1">
-        <button id="btnModalExportPs1" type="button" class="apple-btn apple-btn-primary px-4 py-2 rounded-full text-white text-xs sm:text-sm font-semibold cursor-pointer">&#11015; PowerShell (.ps1)</button>
-        <button id="btnModalExportPy" type="button" class="apple-btn apple-btn-glass px-4 py-2 rounded-full text-slate-200 text-xs sm:text-sm font-semibold cursor-pointer">&#11015; Python (.py)</button>
-        <button id="btnModalExportTxt" type="button" class="apple-btn apple-btn-glass px-4 py-2 rounded-full text-slate-300 text-xs sm:text-sm font-medium cursor-pointer">&#11015; URLs (.txt)</button>
-      </div>
-      <div class="flex justify-end pt-2 border-t border-slate-800">
-        <button id="btnModalDismiss" type="button" class="apple-btn apple-btn-glass px-4 py-2 rounded-full text-slate-400 hover:text-white text-xs sm:text-sm font-medium cursor-pointer" data-i18n="modalClose">Κλείσιμο</button>
-      </div>
-    </div>
-  </div>
+  <!-- Toast Bubble Container (κάτω δεξιά) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 pointer-events-none max-w-sm w-[calc(100%-2.5rem)] sm:w-auto"></div>
 
   <script>
-    const STORAGE_KEY_DONE = "tondepot_dl_done_v1";
-    const STORAGE_KEY_URL  = "tondepot_dl_url_v1";
-    const STORAGE_KEY_LANG = "tondepot_dl_lang_v1";
-    const STORAGE_KEY_TERMS_ACCEPTED = "tondepot_terms_accepted_v1";
-
-    // Cloudflare Worker URL (CORS Proxy)
+    // Σύνδεση με το Cloudflare Worker CORS Proxy
     const WORKER_PROXY_URL = "https://tondepot-cors-proxy.hub-sales-consulting.workers.dev";
 
     const I18N = {
       el: {
         subtitle: "Universal RSS Audio Downloader",
-        heroTitle: "Όσα αξίζει να ακούς, μένουν μαζί σου.",
-        heroSub: "Επικόλλησε RSS / XML, Apple Podcasts, Spotify, Pocket Casts, Overcast ή όνομα εκπομπής",
-        placeholderUrl: "Επικόλλησε RSS/XML, Apple, Spotify, Pocket Casts, Overcast ή όνομα...",
-        loadFeed: "Φόρτωση Feed",
-        manualXmlLink: "Έχετε ήδη αρχείο XML;",
-        manualXmlTitle: "Επικόλληση ή φόρτωση τοπικού αρχείου XML",
-        uploadXml: "Επιλογή αρχείου (.xml)",
-        parseXml: "Ανάλυση XML",
-        searchResultsTitle: "Επίλεξε podcast από τα αποτελέσματα:",
-        accStatsTitle: "1. Σύνοψη Επεισοδίων",
-        accControlsTitle: "2. Επιλογές Λήψης & Εξαγωγής",
-        accEpisodesTitle: "3. Λίστα Επεισοδίων",
+        inputLabel: "RSS Feed URL, Apple Podcasts link ή όνομα podcast",
+        loadBtn: "Φόρτωση Feed",
+        summaryTitle: "1. Σύνοψη Επεισοδίων",
         statTotal: "Σύνολο Επεισοδίων",
         statSelected: "Επιλεγμένα",
-        statDone: "Ολοκληρωμένα",
+        statCompleted: "Ολοκληρωμένα",
         statFailed: "Αποτυχημένα",
-        start: "▶ Έναρξη",
-        pause: "❚❚ Παύση",
-        resume: "▶ Συνέχεια",
-        stop: "■ Διακοπή",
-        retryFailed: "↻ Επανάληψη αποτυχημένων",
-        skipDone: "Παράλειψη ολοκληρωμένων",
-        numberFiles: "Αρίθμηση αρχείων",
-        pickFolder: "📁 Επιλογή φακέλου",
+        controlsTitle: "2. Επιλογές Λήψης & Εξαγωγής",
+        startBtn: "Έναρξη",
+        pauseBtn: "⏸ Παύση",
+        resumeBtn: "▶ Συνέχεια",
+        stopBtn: "■ Διακοπή",
+        retryBtn: "↻ Επανάληψη αποτυχημένων",
+        skipCompleted: "Παράλειψη ολοκληρωμένων",
+        prefixIndex: "Αρίθμηση αρχείων",
+        pickFolder: "Επιλογή φακέλου",
         delayLabel: "Καθυστέρηση:",
-        ready: "Έτοιμο.",
-        placeholderSearch: "Αναζήτηση επεισοδίου...",
+        listTitle: "3. Λίστα Επεισοδίων",
         selectAll: "Επιλογή όλων",
         deselectAll: "Αποεπιλογή όλων",
         clearHistory: "Μηδενισμός ιστορικού",
+        emptyState: "Φόρτωσε ένα RSS feed για να δεις τα επεισόδια εδώ.",
         footerHow: "Πώς δουλεύει",
         footerTerms: "Όροι Χρήσης",
         footerPrivacy: "Πολιτική Απορρήτου",
-        modalClose: "Κλείσιμο",
-        disclaimerTitle: "Σημαντική Ενημέρωση & Αποδοχή Όρων",
-        disclaimerBody: `<p>Η εφαρμογή <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> διαβάζει αποκλειστικά δημόσια διαθέσιμα RSS feeds και προορίζεται αυστηρά για <strong>προσωπική χρήση και offline ακρόαση</strong>.</p>
-                         <p>Όλα τα πνευματικά δικαιώματα (ήχος, τίτλοι, εξώφυλλα) ανήκουν στους αντίστοιχους δημιουργούς. Η εφαρμογή δεν φιλοξενεί ούτε διανέμει αρχεία ήχου.</p>`,
-        disclaimerAccept: "ΑΠΟΔΟΧΗ",
-        disclaimerCancel: "ΑΚΥΡΟ",
-        folderModalTitle: "Επιλογή φακέλου λήψης",
-        folderModalBody: "Δεν έχεις επιλέξει ακόμα φάκελο αποθήκευσης. Επίλεξε φάκελο για να συνεχίσεις στην αποδοχή όρων και στην έναρξη της λήψης.",
-        folderBrowserUnsupported: "Η επιλογή φακέλου δεν υποστηρίζεται σε αυτόν τον browser (χρησιμοποίησε Chrome/Edge ή εξαγωγή script).",
-        modalTitle: "Αποτυχία λήψης στον browser (CORS)",
-        modalDesc: "Οι περισσότεροι servers podcasts μπλοκάρουν την απευθείας λήψη MP3 μέσα από browser. Για 100% σίγουρη λήψη χωρίς CORS block, ακολούθησε τα παρακάτω βήματα:",
-        modalSteps: `<li>Πάτησε το κουμπί <strong class="text-rose-300">«PowerShell (.ps1)»</strong> παρακάτω.</li><li>Κάνε <strong>δεξί κλικ</strong> στο αρχείο <code>download_podcast_episodes.ps1</code>.</li><li>Επίλεξε <strong>«Εκτέλεση με PowerShell»</strong> (ή <em>Run with PowerShell</em>).</li>`,
-        stPending: "Σε αναμονή",
-        stDownloading: "Λήψη...",
-        stDone: "Ολοκληρώθηκε",
-        stFailed: "Αποτυχία",
-        stSkipped: "Παραλείφθηκε",
-        loading: "Φόρτωση feed...",
-        searching: "Αναζήτηση podcast...",
-        noEpisodes: "Δεν βρέθηκαν επεισόδια ήχου σε αυτό το feed.",
-        noSelection: "Επίλεξε τουλάχιστον ένα επεισόδιο.",
-        stoppedMsg: "Η ουρά λήψεων διακόπηκε.",
-        doneAllMsg: "Ολοκληρώθηκε!",
-        historyCleared: "Το ιστορικό λήψεων μηδενίστηκε.",
-        howTitle: "Πώς δουλεύει το TonDepot+",
-        howBody: `<p>Το <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> υποστηρίζει <strong>RSS 2.0 & Atom</strong> feeds και πολλαπλές μεθόδους φόρτωσης & λήψης:</p>
-                  <ul class="list-disc list-inside space-y-1">
-                    <li><strong>Αναζήτηση / URL:</strong> Δώσε απευθείας RSS link, Apple Podcasts, Spotify, Pocket Casts, Overcast URL ή απλώς το όνομα του podcast.</li>
-                    <li><strong>Browser Download:</strong> Απευθείας λήψη στον υπολογιστή σου μέσω ασφαλούς Cloudflare Worker proxy.</li>
-                    <li><strong>PowerShell (.ps1) / Python (.py):</strong> Εξαγωγή script για 100% αξιόπιστη μαζική λήψη εκτός browser.</li>
-                    <li><strong>URLs (.txt):</strong> Λίστα links για download managers όπως Motrix, JDownloader ή aria2c.</li>
-                  </ul>`,
-        termsTitle: "Όροι Χρήσης",
-        termsBody: `<p><strong>1. Φύση &amp; Σκοπός της Υπηρεσίας</strong><br/>Η εφαρμογή <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong>, η οποία παρέχεται από την <em>HUB | Sales &amp; Consulting</em>, αποτελεί ένα τεχνικό εργαλείο που διαβάζει αποκλειστικά δημόσια διαθέσιμα RSS/Atom feeds. Προορίζεται αυστηρά για <strong>προσωπική, μη εμπορική χρήση και offline ακρόαση</strong>.</p>
-                    <p><strong>2. Πνευματικά Δικαιώματα (Copyright)</strong><br/>Όλα τα πνευματικά δικαιώματα (ηχητικά αρχεία, τίτλοι, περιγραφές, εξώφυλλα) ανήκουν αποκλειστικά στους αντίστοιχους δημιουργούς και εκδότες. Το TonDepot+ <strong>δεν φιλοξενεί, δεν αποθηκεύει, δεν τροποποιεί και δεν αναδιανέμει</strong> αρχεία ήχου.</p>
-                    <p><strong>3. Ευθύνη Χρήστη</strong><br/>Ο χρήστης φέρει την αποκλειστική ευθύνη να διασφαλίζει ότι η χρήση και η λήψη οποιουδήποτε περιεχομένου συμμορφώνεται με την ισχύουσα νομοθεσία και τους όρους χρήσης του εκάστοτε δημιουργού ή πλατφόρμας.</p>
-                    <p><strong>4. Περιορισμός Ευθύνης</strong><br/>Η εφαρμογή παρέχεται «ως έχει» (<em>as is</em>) χωρίς καμία ρητή ή σιωπηρή εγγύηση ως προς τη διαθεσιμότητα, την ακρίβεια ή τη συνέχεια λειτουργίας τρίτων RSS feeds, servers ή δικτυακών υπηρεσιών.</p>
-                    <p><strong>5. Εφαρμοστέο Δίκαιο</strong><br/>Οι παρόντες όροι διέπονται από το Ελβετικό Δίκαιο (Switzerland, CH).</p>`,
-        privacyTitle: "Πολιτική Απορρήτου",
-        privacyBody: `<p><strong>1. Μηδενική Συλλογή Προσωπικών Δεδομένων</strong><br/>Το <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> σέβεται απόλυτα την ιδιωτικότητά σας. Δεν απαιτεί δημιουργία λογαριασμού και <strong>δεν χρησιμοποιεί cookies παρακολούθησης, trackers ή εργαλεία analytics</strong>.</p>
-                      <p><strong>2. Τοπική Αποθήκευση (Local Storage)</strong><br/>Οι προτιμήσεις σας (επιλεγμένη γλώσσα, τελευταίο RSS feed, αποδοχή όρων και ιστορικό ολοκληρωμένων λήψεων) αποθηκεύονται <strong>αποκλειστικά τοπικά</strong> στον browser σας (<code>localStorage</code>) και δεν μεταδίδονται σε κανέναν διακομιστή μας.</p>
-                      <p><strong>3. Τεχνική Διαμεσολάβηση (CORS Proxy)</strong><br/>Για την παράκαμψη των τεχνικών περιορισμών CORS των browsers, τα αιτήματα προς δημόσια RSS feeds και αρχεία ήχου διέρχονται μέσω Cloudflare Worker proxy. Η διαμεσολάβηση αυτή πραγματοποιείται αποκλειστικά για την τεχνική εκτέλεση του αιτήματος και δεν τηρείται ιστορικό περιεχομένου ή προσωπικό προφίλ χρηστών.</p>
-                      <p><strong>4. Υπηρεσίες Τρίτων</strong><br/>Κατά την αναζήτηση podcast ή την ανάγνωση links από Spotify / Apple Podcasts / Pocket Casts / Overcast, ο browser σας επικοινωνεί απευθείας με τα αντίστοιχα δημόσια APIs ή σελίδες, τα οποία διέπονται από τις δικές τους πολιτικές απορρήτου.</p>
-                      <p><strong>5. Επικοινωνία</strong><br/>Για οποιαδήποτε ερώτηση σχετικά με τους Όρους ή το Απόρρητο, μπορείτε να επισκεφθείτε τη σελίδα <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="text-rose-400 underline">www.hubsales.ch</a>.</p>`
       },
       en: {
         subtitle: "Universal RSS Audio Downloader",
-        heroTitle: "What's worth hearing stays with you.",
-        heroSub: "Paste RSS / XML, Apple Podcasts, Spotify, Pocket Casts, Overcast link or podcast name",
-        placeholderUrl: "Paste RSS/XML, Apple, Spotify, Pocket Casts, Overcast or name...",
-        loadFeed: "Load Feed",
-        manualXmlLink: "Already have an XML file?",
-        manualXmlTitle: "Paste or upload a local XML file",
-        uploadXml: "Choose file (.xml)",
-        parseXml: "Parse XML",
-        searchResultsTitle: "Pick a podcast from the results:",
-        accStatsTitle: "1. Episodes Summary",
-        accControlsTitle: "2. Download & Export Options",
-        accEpisodesTitle: "3. Episodes List",
+        inputLabel: "RSS Feed URL, Apple Podcasts link, or podcast name",
+        loadBtn: "Load Feed",
+        summaryTitle: "1. Episodes Summary",
         statTotal: "Total Episodes",
         statSelected: "Selected",
-        statDone: "Completed",
+        statCompleted: "Completed",
         statFailed: "Failed",
-        start: "▶ Start",
-        pause: "❚❚ Pause",
-        resume: "▶ Resume",
-        stop: "■ Stop",
-        retryFailed: "↻ Retry failed",
-        skipDone: "Skip completed",
-        numberFiles: "Number files",
-        pickFolder: "📁 Choose folder",
+        controlsTitle: "2. Download & Export Options",
+        startBtn: "Start",
+        pauseBtn: "⏸ Pause",
+        resumeBtn: "▶ Resume",
+        stopBtn: "■ Stop",
+        retryBtn: "↻ Retry Failed",
+        skipCompleted: "Skip completed",
+        prefixIndex: "Number files",
+        pickFolder: "Choose folder",
         delayLabel: "Delay:",
-        ready: "Ready.",
-        placeholderSearch: "Search episode...",
+        listTitle: "3. Episodes List",
         selectAll: "Select all",
         deselectAll: "Deselect all",
         clearHistory: "Clear history",
+        emptyState: "Load an RSS feed to view episodes here.",
         footerHow: "How it works",
         footerTerms: "Terms of Use",
         footerPrivacy: "Privacy Policy",
-        modalClose: "Close",
-        disclaimerTitle: "Important Notice & Acceptance of Terms",
-        disclaimerBody: `<p><strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> exclusively reads publicly available RSS feeds and is intended strictly for <strong>personal use and offline listening</strong>.</p>
-                         <p>All copyrights (audio, titles, artwork) belong to their respective creators. This application does not host or redistribute audio files.</p>`,
-        disclaimerAccept: "ACCEPT",
-        disclaimerCancel: "Cancel",
-        folderModalTitle: "Choose download folder",
-        folderModalBody: "No download folder has been selected yet. Choose a folder to continue to the terms acceptance and start downloading.",
-        folderBrowserUnsupported: "Folder picking is not supported in this browser (use Chrome/Edge or export a script).",
-        modalTitle: "Browser download failed (CORS)",
-        modalDesc: "Most podcast servers block direct MP3 downloads inside a browser. For 100% reliable downloads without CORS blocks, follow these steps:",
-        modalSteps: `<li>Click <strong class="text-rose-300">“PowerShell (.ps1)”</strong> below.</li><li><strong>Right-click</strong> <code>download_podcast_episodes.ps1</code>.</li><li>Choose <strong>“Run with PowerShell”</strong>.</li>`,
-        stPending: "Pending",
-        stDownloading: "Downloading...",
-        stDone: "Completed",
-        stFailed: "Failed",
-        stSkipped: "Skipped",
-        loading: "Loading feed...",
-        searching: "Searching podcasts...",
-        noEpisodes: "No audio episodes found in this feed.",
-        noSelection: "Select at least one episode.",
-        stoppedMsg: "Download queue stopped.",
-        doneAllMsg: "Finished!",
-        historyCleared: "Download history cleared.",
-        howTitle: "How TonDepot+ Works",
-        howBody: `<p><strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> supports <strong>RSS 2.0 & Atom</strong> feeds with multiple loading & download methods:</p>
-                  <ul class="list-disc list-inside space-y-1">
-                    <li><strong>Search / URL:</strong> Paste a direct RSS URL, Apple Podcasts, Spotify, Pocket Casts, Overcast link, or simply search by name.</li>
-                    <li><strong>Browser Download:</strong> Direct download to your folder via a secure Cloudflare Worker proxy.</li>
-                    <li><strong>PowerShell (.ps1) / Python (.py):</strong> Export a ready-to-run script for reliable batch downloads.</li>
-                    <li><strong>URLs (.txt):</strong> Plain link list for download managers like Motrix, JDownloader, or aria2c.</li>
-                  </ul>`,
-        termsTitle: "Terms of Use",
-        termsBody: `<p><strong>1. Nature &amp; Purpose of the Service</strong><br/><strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong>, provided by <em>HUB | Sales &amp; Consulting</em>, is a technical utility that reads publicly available RSS/Atom feeds. It is intended strictly for <strong>personal, non-commercial use and offline listening</strong>.</p>
-                    <p><strong>2. Intellectual Property (Copyright)</strong><br/>All copyrights (audio files, titles, descriptions, artwork) belong solely to their respective creators and publishers. TonDepot+ <strong>does not host, store, modify, or redistribute</strong> audio files.</p>
-                    <p><strong>3. User Responsibility</strong><br/>Users are solely responsible for ensuring that their use and downloading of any content complies with applicable laws and the terms of service of the respective creator or platform.</p>
-                    <p><strong>4. Limitation of Liability</strong><br/>The application is provided “as is” without any express or implied warranty regarding the availability, accuracy, or continuity of third-party RSS feeds, servers, or network services.</p>
-                    <p><strong>5. Governing Law</strong><br/>These terms are governed by the laws of Switzerland (CH).</p>`,
-        privacyTitle: "Privacy Policy",
-        privacyBody: `<p><strong>1. Zero Personal Data Collection</strong><br/><strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> respects your privacy. It requires no user account and <strong>uses no tracking cookies, trackers, or analytics tools</strong>.</p>
-                      <p><strong>2. Local Storage</strong><br/>Your preferences (language, last RSS feed, terms acceptance, and completed download history) are stored <strong>locally only</strong> in your browser (<code>localStorage</code>) and are never sent to our servers.</p>
-                      <p><strong>3. Technical Proxy (CORS Proxy)</strong><br/>To bypass browser CORS restrictions, requests to public RSS feeds and audio files are routed through a Cloudflare Worker proxy solely for technical fulfillment without storing user profiles or content logs.</p>
-                      <p><strong>4. Third-Party Services</strong><br/>When searching podcasts or resolving Spotify / Apple Podcasts / Pocket Casts / Overcast links, your browser communicates directly with their public APIs or pages, governed by their respective privacy policies.</p>
-                      <p><strong>5. Contact</strong><br/>For any questions regarding these Terms or Privacy Policy, please visit <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="text-rose-400 underline">www.hubsales.ch</a>.</p>`
       }
     };
 
-    let currentLang = localStorage.getItem(STORAGE_KEY_LANG) || "el";
+    let currentLang = localStorage.getItem("tondepot_lang") || "el";
     let episodes = [];
-    let selectedIds = new Set();
-    let doneIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_DONE) || "[]"));
-    let episodeStatus = new Map();
-    let isRunning = false, isPaused = false, shouldStop = false;
+    let completedSet = new Set(JSON.parse(localStorage.getItem("tondepot_completed") || "[]"));
+    let failedSet = new Set();
     let dirHandle = null;
-    let currentFeedTitle = "TonDepot";
-    let pendingActionAfterAccept = null;
+    let isDownloading = false;
+    let isPaused = false;
+    let stopRequested = false;
 
-    // DOM Refs
-    const $ = (id) => document.getElementById(id);
-    const feedForm = $("feedForm");
-    const feedUrlInput = $("feedUrlInput");
-    const statusBanner = $("statusBanner");
-    const statusBannerText = $("statusBannerText");
-    const episodesList = $("episodesList");
-    const infoModal = $("infoModal");
-    const disclaimerModal = $("disclaimerModal");
-    const folderModal = $("folderModal");
-    const failureModal = $("failureModal");
+    const feedInput = document.getElementById("feedInput");
+    const loadFeedBtn = document.getElementById("loadFeedBtn");
+    const statusEl = document.getElementById("statusEl");
+    const episodesList = document.getElementById("episodesList");
+    const searchInput = document.getElementById("searchInput");
+    const progressBar = document.getElementById("progressBar");
+    const progressText = document.getElementById("progressText");
+    const progressPercent = document.getElementById("progressPercent");
 
-    $("currentYear").textContent = new Date().getFullYear();
+    // Toast Bubble notification helper
+    function showToast(message, type = "info", duration = 3500) {
+      const container = document.getElementById("toastContainer");
+      if (!container) return;
 
-    function syncFolderState() {
-      const hasFolder = Boolean(dirHandle);
-      const pickBtn = $("btnPickFolder");
-      if (hasFolder) {
-        pickBtn.classList.remove("folder-pulse");
-        $("folderLabel").textContent = dirHandle.name;
-        $("folderLabel").classList.remove("hidden");
-      } else {
-        pickBtn.classList.add("folder-pulse");
-        $("folderLabel").classList.add("hidden");
-      }
-      if (!isRunning) {
-        $("btnStart").disabled = !hasFolder;
-      }
-    }
-
-    async function pickDownloadFolder() {
-      if (!window.showDirectoryPicker) {
-        showBanner(I18N[currentLang].folderBrowserUnsupported, "warn");
-        return null;
-      }
-      try {
-        const handle = await window.showDirectoryPicker({ mode: "readwrite" });
-        dirHandle = handle;
-        syncFolderState();
-        return dirHandle;
-      } catch (err) {
-        if (err?.name !== "AbortError") {
-          showBanner(`Folder error: ${err?.message || err}`, "error");
-        }
-        return null;
-      }
-    }
-
-    function openFolderModal(onFolderReady) {
-      pendingActionAfterAccept = onFolderReady || null;
-      folderModal.classList.remove("hidden");
-    }
-    function closeFolderModal() {
-      folderModal.classList.add("hidden");
-    }
-    $("btnCloseFolderModal").addEventListener("click", () => {
-      closeFolderModal();
-      pendingActionAfterAccept = null;
-    });
-    $("btnCancelFolderModal").addEventListener("click", () => {
-      closeFolderModal();
-      pendingActionAfterAccept = null;
-    });
-    folderModal.addEventListener("click", (e) => {
-      if (e.target === folderModal) {
-        closeFolderModal();
-        pendingActionAfterAccept = null;
-      }
-    });
-    $("btnConfirmPickFolder").addEventListener("click", async () => {
-      const nextAction = pendingActionAfterAccept;
-      const handle = await pickDownloadFolder();
-      if (!handle) return;
-      closeFolderModal();
-      if (nextAction) nextAction();
-    });
-
-    function requireTermsAcceptance(actionFn) {
-      pendingActionAfterAccept = actionFn;
-      disclaimerModal.classList.remove("hidden");
-    }
-    function closeDisclaimerModal() {
-      disclaimerModal.classList.add("hidden");
-      pendingActionAfterAccept = null;
-    }
-    $("btnCancelDisclaimer").addEventListener("click", closeDisclaimerModal);
-    $("btnAcceptDisclaimer").addEventListener("click", () => {
-      localStorage.setItem(STORAGE_KEY_TERMS_ACCEPTED, "1");
-      const fn = pendingActionAfterAccept;
-      closeDisclaimerModal();
-      if (fn) fn();
-    });
-
-    function applyLanguage(lang) {
-      currentLang = lang;
-      localStorage.setItem(STORAGE_KEY_LANG, lang);
-      document.documentElement.lang = lang;
-      const t = I18N[lang];
-
-      $("langBtnEl").className = `apple-btn px-2.5 py-1 rounded-full cursor-pointer ${lang === "el" ? "apple-btn-primary text-white" : "text-slate-400 hover:text-white"}`;
-      $("langBtnEn").className = `apple-btn px-2.5 py-1 rounded-full cursor-pointer ${lang === "en" ? "apple-btn-primary text-white" : "text-slate-400 hover:text-white"}`;
-
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (t[key]) el.textContent = t[key];
-      });
-      document.querySelectorAll("[data-i18n-html]").forEach(el => {
-        const key = el.getAttribute("data-i18n-html");
-        if (t[key]) el.innerHTML = t[key];
-      });
-      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
-        const key = el.getAttribute("data-i18n-placeholder");
-        if (t[key]) el.placeholder = t[key];
-      });
-      renderEpisodes();
-    }
-
-    $("langBtnEl").addEventListener("click", () => applyLanguage("el"));
-    $("langBtnEn").addEventListener("click", () => applyLanguage("en"));
-
-    function showBanner(msg, type = "info") {
       const styles = {
-        info: "bg-slate-900 border-white/10 text-slate-200",
-        success: "bg-emerald-950/60 border-emerald-700/60 text-emerald-200",
-        warn: "bg-amber-950/60 border-amber-700/60 text-amber-200",
-        error: "bg-rose-950/60 border-rose-700/60 text-rose-200",
+        error: "border-rose-500/50 bg-rose-950/95 text-rose-100",
+        success: "border-emerald-500/50 bg-emerald-950/95 text-emerald-100",
+        warning: "border-amber-500/50 bg-amber-950/95 text-amber-100",
+        info: "border-slate-600/80 bg-slate-900/95 text-slate-100",
       };
-      statusBanner.className = `max-w-2xl mx-auto mt-4 px-4 py-3 rounded-2xl border text-xs sm:text-sm flex items-center justify-between gap-3 ${styles[type] || styles.info}`;
-      statusBannerText.textContent = msg;
-    }
-    $("btnCloseBanner").addEventListener("click", () => statusBanner.classList.add("hidden"));
 
-    document.querySelectorAll("[data-accordion-toggle]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const target = $(btn.getAttribute("data-accordion-toggle"));
-        target?.classList.toggle("is-open");
+      const toast = document.createElement("div");
+      toast.className = `pointer-events-auto rounded-xl border px-4 py-3 text-sm font-medium shadow-2xl backdrop-blur-md transition-all duration-300 opacity-0 translate-y-2 ${styles[type] || styles.info}`;
+      toast.textContent = message;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove("opacity-0", "translate-y-2");
       });
-    });
 
-    function revealWorkspaceSequentially() {
-      $("heroSection").classList.remove("py-10", "sm:py-20");
-      $("heroSection").classList.add("py-2", "sm:py-4");
-
-      const steps = ["feedMetaCard", "accStats", "accControls", "accEpisodes"];
-      steps.forEach((id, idx) => {
-        const el = $(id);
-        el.classList.remove("hidden");
-        setTimeout(() => {
-          el.classList.add("is-visible");
-          if (el.classList.contains("accordion-item")) {
-            el.classList.add("is-open");
-          }
-        }, idx * 140);
-      });
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, duration);
     }
 
-    $("logoReset").addEventListener("click", (e) => {
-      e.preventDefault();
-      ["feedMetaCard", "accStats", "accControls", "accEpisodes"].forEach(id => {
-        const el = $(id);
-        el.classList.add("hidden");
-        el.classList.remove("is-visible", "is-open");
-      });
-      $("heroSection").classList.add("py-10", "sm:py-20");
-      $("heroSection").classList.remove("py-2", "sm:py-4");
-      statusBanner.classList.add("hidden");
-    });
-
-    $("btnToggleManualXml").addEventListener("click", () => {
-      $("manualXmlBox").classList.toggle("hidden");
-    });
-    $("xmlFileInput").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        $("manualXmlTextarea").value = reader.result;
-        parseAndLoadXml(reader.result);
-      };
-      reader.readAsText(file);
-    });
-    $("btnParseManualXml").addEventListener("click", () => {
-      const raw = $("manualXmlTextarea").value.trim();
-      if (raw) parseAndLoadXml(raw);
-    });
-
-    async function fetchWithProxy(url) {
-      const candidates = [];
-      if (WORKER_PROXY_URL) {
-        candidates.push(`${WORKER_PROXY_URL.replace(/\/$/, "")}/?url=${encodeURIComponent(url)}`);
-      }
-      candidates.push(url);
-      candidates.push(`https://corsproxy.io/?${encodeURIComponent(url)}`);
-
-      let lastErr = null;
-      for (const target of candidates) {
-        try {
-          const res = await fetch(target);
-          if (res.ok) return res;
-          lastErr = new Error(`HTTP ${res.status}`);
-        } catch (err) {
-          lastErr = err;
-        }
-      }
-      throw lastErr || new Error("Network/CORS error");
+    function showStatus(msg, type = "info") {
+      if (statusEl) statusEl.textContent = msg;
+      if (msg && msg.trim()) showToast(msg, type);
     }
 
-    feedForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const input = feedUrlInput.value.trim();
-      if (!input) return;
-      $("searchResultsBox").classList.add("hidden");
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("tondepot_lang", lang);
+      document.documentElement.lang = lang;
 
-      const appleMatch = input.match(/podcasts\.apple\.com\/.*\/id(\d+)/i);
-      const spotifyMatch = input.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?show\/([a-zA-Z0-9]+)/i);
-      const isPocketCasts = /(?:pca\.st|pocketcasts\.com)\//i.test(input);
-      const isOvercast = /overcast\.fm\//i.test(input);
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
 
-      if (appleMatch) {
-        await lookupApplePodcast(appleMatch[1]);
-      } else if (spotifyMatch) {
-        await lookupSpotifyPodcast(input);
-      } else if (isPocketCasts || isOvercast) {
-        await resolvePodcastPage(input);
-      } else if (/^https?:\/\//i.test(input)) {
-        await loadFeedFromUrl(input);
+      const enBtn = document.getElementById("langEnBtn");
+      const elBtn = document.getElementById("langElBtn");
+      if (lang === "el") {
+        elBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors bg-rose-600 text-white shadow";
+        enBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors text-slate-400 hover:text-white";
       } else {
-        await searchPodcastsByName(input);
-      }
-    });
-
-    async function resolvePodcastPage(pageUrl) {
-      showBanner(I18N[currentLang].searching, "info");
-      try {
-        const res = await fetchWithProxy(pageUrl);
-        const html = await res.text();
-        const doc = new DOMParser().parseFromString(html, "text/html");
-
-        const rssLink = doc.querySelector('link[type="application/rss+xml"], link[type="application/atom+xml"]');
-        if (rssLink?.getAttribute("href")) {
-          const feedUrl = rssLink.getAttribute("href");
-          feedUrlInput.value = feedUrl;
-          await loadFeedFromUrl(feedUrl);
-          return;
-        }
-
-        let title = doc.querySelector('meta[property="og:title"]')?.getAttribute("content") || doc.title || "";
-        title = title.replace(/\s*[—|-]\s*(Overcast|Pocket Casts).*$/i, "").trim();
-        if (!title) throw new Error("Could not extract RSS feed or title from page.");
-        feedUrlInput.value = title;
-        await searchPodcastsByName(title);
-      } catch (err) {
-        showBanner(`Link error: ${err.message || err}`, "error");
+        enBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors bg-rose-600 text-white shadow";
+        elBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors text-slate-400 hover:text-white";
       }
     }
 
-    async function lookupSpotifyPodcast(spotifyUrl) {
-      showBanner(I18N[currentLang].searching, "info");
-      try {
-        const res = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(spotifyUrl)}`);
-        if (!res.ok) throw new Error("Could not read Spotify link");
-        const data = await res.json();
-        const title = (data?.title || "").trim();
-        if (!title) throw new Error("Podcast title not found on Spotify");
-        feedUrlInput.value = title;
-        await searchPodcastsByName(title);
-      } catch (err) {
-        showBanner(`Spotify error: ${err.message || err}`, "error");
-      }
-    }
+    document.getElementById("langEnBtn").addEventListener("click", () => setLanguage("en"));
+    document.getElementById("langElBtn").addEventListener("click", () => setLanguage("el"));
 
-    async function lookupApplePodcast(id) {
-      showBanner(I18N[currentLang].loading, "info");
-      try {
-        const res = await fetch(`https://itunes.apple.com/lookup?id=${encodeURIComponent(id)}&entity=podcast`);
-        const data = await res.json();
-        const feedUrl = data?.results?.[0]?.feedUrl;
-        if (!feedUrl) throw new Error("Feed URL not found");
-        feedUrlInput.value = feedUrl;
-        await loadFeedFromUrl(feedUrl);
-      } catch (err) {
-        showBanner(String(err.message || err), "error");
-      }
-    }
-
-    async function searchPodcastsByName(term) {
-      showBanner(I18N[currentLang].searching, "info");
-      try {
-        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=podcast&limit=8`);
-        const data = await res.json();
-        const list = $("searchResultsList");
-        list.innerHTML = "";
-        if (!data.results?.length) {
-          showBanner("No podcasts found.", "warn");
-          return;
-        }
-        statusBanner.classList.add("hidden");
-        data.results.forEach(item => {
-          if (!item.feedUrl) return;
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "w-full flex items-center gap-3 p-2.5 hover:bg-slate-800/70 transition text-left cursor-pointer";
-          btn.innerHTML = `
-            <img src="${item.artworkUrl60 || 'https://placehold.co/48x48/1e293b/f43f5e?text=RSS'}" class="w-10 h-10 rounded-lg object-cover shrink-0 bg-slate-800" />
-            <div class="min-w-0 flex-1">
-              <div class="text-xs sm:text-sm font-semibold text-white truncate">${escapeHtml(item.collectionName || "")}</div>
-              <div class="text-[11px] text-slate-400 truncate">${escapeHtml(item.artistName || "")}</div>
-            </div>
-          `;
-          btn.addEventListener("click", () => {
-            feedUrlInput.value = item.feedUrl;
-            $("searchResultsBox").classList.add("hidden");
-            loadFeedFromUrl(item.feedUrl);
-          });
-          list.appendChild(btn);
-        });
-        $("searchResultsBox").classList.remove("hidden");
-      } catch (err) {
-        showBanner(String(err.message || err), "error");
-      }
-    }
-
-    async function loadFeedFromUrl(url) {
-      showBanner(I18N[currentLang].loading, "info");
-      try {
-        const res = await fetchWithProxy(url);
-        const xmlText = await res.text();
-        localStorage.setItem(STORAGE_KEY_URL, url);
-        parseAndLoadXml(xmlText);
-      } catch (err) {
-        showBanner(`Feed error: ${err.message || err}`, "error");
-      }
-    }
-
-    function parseAndLoadXml(xmlText) {
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(xmlText, "text/xml");
-      const channel = doc.querySelector("channel") || doc.querySelector("feed");
-      if (!channel) {
-        showBanner("Invalid RSS/Atom XML.", "error");
-        return;
-      }
-
-      currentFeedTitle = channel.querySelector("title")?.textContent?.trim() || "Podcast";
-      const desc = (channel.querySelector("description, subtitle")?.textContent || "").replace(/<[^>]+>/g, "").trim();
-      const img = channel.querySelector("image url")?.textContent?.trim() ||
-                  channel.querySelector("image")?.getAttribute("href") ||
-                  "https://placehold.co/64x64/1e293b/f43f5e?text=RSS";
-
-      $("feedTitle").textContent = currentFeedTitle;
-      $("feedDesc").textContent = desc;
-      $("feedArtwork").src = img;
-
-      const items = Array.from(doc.querySelectorAll("item, entry"));
-      episodes = [];
-      episodeStatus.clear();
-      selectedIds.clear();
-
-      items.forEach((item, i) => {
-        const enc = item.querySelector("enclosure");
-        const linkEnc = item.querySelector('link[rel="enclosure"]');
-        const audioUrl = enc?.getAttribute("url") || linkEnc?.getAttribute("href") || "";
-        if (!audioUrl) return;
-        const title = item.querySelector("title")?.textContent?.trim() || `Episode ${i + 1}`;
-        const pubDate = item.querySelector("pubDate, published, updated")?.textContent?.trim() || "";
-        const id = audioUrl;
-        episodes.push({ id, index: i + 1, title, audioUrl, pubDate });
-        episodeStatus.set(id, doneIds.has(id) ? "done" : "pending");
-      });
-
-      if (!episodes.length) {
-        showBanner(I18N[currentLang].noEpisodes, "warn");
-        return;
-      }
-
-      statusBanner.classList.add("hidden");
-      $("manualXmlBox").classList.add("hidden");
-      updateStats();
-      syncFolderState();
-      renderEpisodes();
-      revealWorkspaceSequentially();
-    }
-
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    function buildProxyUrl(targetUrl) {
+      return `${WORKER_PROXY_URL}?url=${encodeURIComponent(targetUrl)}`;
     }
 
     function sanitizeFilename(name) {
-      return name.replace(/[\\/:*?"<>|]+/g, "_").replace(/\s+/g, " ").trim().slice(0, 120);
-    }
-
-    function getFilename(ep) {
-      const prefix = $("chkNumberFiles").checked ? `${String(ep.index).padStart(3, "0")} - ` : "";
-      const extMatch = ep.audioUrl.split("?")[0].match(/\.(mp3|m4a|wav|ogg|aac)$/i);
-      const ext = extMatch ? extMatch[0] : ".mp3";
-      return `${prefix}${sanitizeFilename(ep.title)}${ext}`;
+      return name.replace(/[<>:"/\\|?*\x00-\x1F]/g, "").replace(/\s+/g, " ").trim().slice(0, 120) || "episode";
     }
 
     function updateStats() {
-      $("statTotal").textContent = episodes.length;
-      $("statSelected").textContent = selectedIds.size;
-      let done = 0, failed = 0;
-      episodes.forEach(ep => {
-        const st = episodeStatus.get(ep.id);
-        if (st === "done") done++;
-        if (st === "failed") failed++;
-      });
-      $("statDone").textContent = done;
-      $("statFailed").textContent = failed;
-      $("btnRetryFailed").disabled = failed === 0 || isRunning;
+      document.getElementById("statTotal").textContent = episodes.length;
+      document.getElementById("statSelected").textContent = episodes.filter((e) => e.selected).length;
+      document.getElementById("statCompleted").textContent = episodes.filter((e) => completedSet.has(e.url)).length;
+      document.getElementById("statFailed").textContent = failedSet.size;
+      document.getElementById("retryBtn").disabled = failedSet.size === 0 || isDownloading;
     }
 
     function renderEpisodes() {
-      const q = $("searchEpisodesInput").value.trim().toLowerCase();
-      const t = I18N[currentLang];
-      const badgeMap = {
-        pending: ["bg-slate-800 text-slate-300", t.stPending],
-        downloading: ["bg-rose-600/30 text-rose-300", t.stDownloading],
-        done: ["bg-emerald-600/20 text-emerald-300", t.stDone],
-        failed: ["bg-rose-600/20 text-rose-300", t.stFailed],
-        skipped: ["bg-amber-600/20 text-amber-300", t.stSkipped],
-      };
+      const query = (searchInput.value || "").toLowerCase().trim();
+      const filtered = episodes.filter((ep) => ep.title.toLowerCase().includes(query));
 
-      episodesList.innerHTML = "";
-      episodes
-        .filter(ep => !q || ep.title.toLowerCase().includes(q))
-        .forEach(ep => {
-          const st = episodeStatus.get(ep.id) || "pending";
-          const [bCls, bText] = badgeMap[st] || badgeMap.pending;
-          const row = document.createElement("div");
-          row.className = "flex items-center gap-3 px-3.5 py-2.5 hover:bg-slate-900/80 transition";
-          row.innerHTML = `
-            <input type="checkbox" ${selectedIds.has(ep.id) ? "checked" : ""} class="w-4 h-4 rounded accent-rose-500 cursor-pointer shrink-0" />
-            <div class="min-w-0 flex-1">
-              <div class="text-xs sm:text-sm font-medium text-slate-100 truncate">
-                <span class="text-slate-500 mr-1">#${ep.index}</span>${escapeHtml(ep.title)}
-              </div>
-              <div class="text-[11px] text-slate-500 truncate">${escapeHtml(ep.pubDate)}</div>
-            </div>
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium shrink-0 ${bCls}">${bText}</span>
-          `;
-          const chk = row.querySelector("input");
-          chk.addEventListener("change", () => {
-            if (chk.checked) selectedIds.add(ep.id);
-            else selectedIds.delete(ep.id);
-            updateStats();
-          });
-          episodesList.appendChild(row);
-        });
-    }
-
-    $("searchEpisodesInput").addEventListener("input", renderEpisodes);
-    $("btnSelectAll").addEventListener("click", () => {
-      episodes.forEach(ep => selectedIds.add(ep.id));
-      updateStats();
-      renderEpisodes();
-    });
-    $("btnDeselectAll").addEventListener("click", () => {
-      selectedIds.clear();
-      updateStats();
-      renderEpisodes();
-    });
-    $("btnClearHistory").addEventListener("click", () => {
-      doneIds.clear();
-      localStorage.removeItem(STORAGE_KEY_DONE);
-      episodes.forEach(ep => episodeStatus.set(ep.id, "pending"));
-      updateStats();
-      renderEpisodes();
-      showBanner(I18N[currentLang].historyCleared, "info");
-    });
-
-    $("btnPickFolder").addEventListener("click", async () => {
-      await pickDownloadFolder();
-    });
-
-    async function runQueue(list) {
-      if (!list.length) {
-        showBanner(I18N[currentLang].noSelection, "warn");
+      if (episodes.length === 0) {
+        episodesList.innerHTML = `<div class="py-12 text-center text-sm text-slate-500">${I18N[currentLang].emptyState}</div>`;
+        updateStats();
         return;
       }
-      isRunning = true; isPaused = false; shouldStop = false;
-      $("btnStart").disabled = true;
-      $("btnPause").disabled = false;
-      $("btnStop").disabled = false;
-      $("btnResume").disabled = true;
 
-      let failedCount = 0;
-      let lastErrorMsg = "";
-      const delayMs = parseInt($("selDelay").value || "0", 10);
+      episodesList.innerHTML = filtered.map((ep) => {
+        const isDone = completedSet.has(ep.url);
+        const isFail = failedSet.has(ep.url);
+        let badge = `<span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 text-[11px] font-medium whitespace-nowrap">Σε αναμονή</span>`;
+        if (isDone) badge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-medium whitespace-nowrap">Ολοκληρώθηκε</span>`;
+        if (isFail) badge = `<span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-medium whitespace-nowrap">Απέτυχε</span>`;
 
-      for (let i = 0; i < list.length; i++) {
-        if (shouldStop) break;
-        while (isPaused && !shouldStop) {
-          await new Promise(r => setTimeout(r, 200));
+        return `
+          <div class="py-3 flex items-center gap-3 hover:bg-slate-900/40 px-2 rounded-xl transition">
+            <input type="checkbox" ${ep.selected ? "checked" : ""} data-idx="${ep.index}" class="ep-check w-4 h-4 rounded border-slate-600 bg-slate-900 text-rose-600 focus:ring-rose-500/40 cursor-pointer shrink-0" />
+            <div class="min-w-0 flex-1">
+              <div class="text-sm font-medium text-slate-200 truncate">
+                <span class="text-slate-500 mr-1.5">#${ep.index}</span>${ep.title}
+              </div>
+              <div class="text-xs text-slate-500 mt-0.5">${ep.pubDate || ""}</div>
+            </div>
+            ${badge}
+          </div>
+        `;
+      }).join("");
+
+      episodesList.querySelectorAll(".ep-check").forEach((cb) => {
+        cb.addEventListener("change", (e) => {
+          const idx = Number(e.target.dataset.idx);
+          const ep = episodes.find((x) => x.index === idx);
+          if (ep) ep.selected = e.target.checked;
+          updateStats();
+        });
+      });
+
+      updateStats();
+    }
+
+    async function loadFeed() {
+      const input = feedInput.value.trim();
+      if (!input) {
+        showStatus(currentLang === "el" ? "Εισήγαγε ένα RSS URL ή όνομα podcast." : "Enter an RSS URL or podcast name.", "warning");
+        return;
+      }
+
+      loadFeedBtn.disabled = true;
+      showStatus(currentLang === "el" ? "Φόρτωση feed..." : "Loading feed...", "info");
+
+      try {
+        let feedUrl = input;
+        if (!/^https?:\/\//i.test(input)) {
+          const searchRes = await fetch(`https://itunes.apple.com/search?media=podcast&limit=1&term=${encodeURIComponent(input)}`);
+          const searchData = await searchRes.json();
+          if (!searchData.results || !searchData.results[0] || !searchData.results[0].feedUrl) {
+            throw new Error(currentLang === "el" ? "Δεν βρέθηκε podcast με αυτό το όνομα." : "No podcast found with that name.");
+          }
+          feedUrl = searchData.results[0].feedUrl;
         }
-        if (shouldStop) break;
 
-        const ep = list[i];
-        if ($("chkSkipDone").checked && doneIds.has(ep.id)) {
-          episodeStatus.set(ep.id, "skipped");
-          renderEpisodes();
-          continue;
+        const res = await fetch(buildProxyUrl(feedUrl));
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const xmlText = await res.text();
+        const parser = new DOMParser();
+        const xml = parser.parseFromString(xmlText, "text/xml");
+
+        const items = Array.from(xml.querySelectorAll("item"));
+        episodes = items.map((item, i) => {
+          const title = item.querySelector("title")?.textContent?.trim() || `Episode ${i + 1}`;
+          const enclosure = item.querySelector("enclosure");
+          const url = enclosure?.getAttribute("url") || "";
+          const pubDate = item.querySelector("pubDate")?.textContent?.trim() || "";
+          return { index: i + 1, title, url, pubDate, selected: false };
+        }).filter((ep) => Boolean(ep.url));
+
+        if (episodes.length === 0) {
+          throw new Error(currentLang === "el" ? "Δεν βρέθηκαν audio επεισόδια στο feed." : "No audio episodes found in feed.");
         }
 
-        episodeStatus.set(ep.id, "downloading");
-        $("progressText").textContent = `(${i + 1}/${list.length}) ${ep.title}`;
-        $("progressPct").textContent = `${Math.round(((i) / list.length) * 100)}%`;
-        $("progressBar").style.width = `${Math.round(((i) / list.length) * 100)}%`;
+        failedSet.clear();
         renderEpisodes();
+        showStatus(
+          currentLang === "el" ? `Φορτώθηκαν ${episodes.length} επεισόδια!` : `Loaded ${episodes.length} episodes!`,
+          "success"
+        );
+      } catch (err) {
+        showStatus(`Σφάλμα: ${err.message}`, "error");
+      } finally {
+        loadFeedBtn.disabled = false;
+      }
+    }
+
+    async function pickFolder() {
+      if (!window.showDirectoryPicker) {
+        showStatus("Ο browser σου δεν υποστηρίζει άμεση επιλογή φακέλου. Θα γίνονται κανονικές λήψεις.", "warning");
+        return;
+      }
+      try {
+        dirHandle = await window.showDirectoryPicker({ mode: "readwrite" });
+        document.getElementById("folderLabel").textContent = dirHandle.name;
+        showStatus(`Επιλέχθηκε φάκελος: ${dirHandle.name}`, "success");
+      } catch {
+        showStatus("Ακυρώθηκε η επιλογή φακέλου.", "info");
+      }
+    }
+
+    async function downloadEpisodes(onlyFailed = false) {
+      let queue = episodes.filter((ep) => (onlyFailed ? failedSet.has(ep.url) : ep.selected));
+      if (document.getElementById("skipCompleted").checked && !onlyFailed) {
+        queue = queue.filter((ep) => !completedSet.has(ep.url));
+      }
+
+      if (queue.length === 0) {
+        showStatus(currentLang === "el" ? "Επίλεξε τουλάχιστον ένα επεισόδιο." : "Select at least one episode.", "warning");
+        return;
+      }
+
+      isDownloading = true;
+      isPaused = false;
+      stopRequested = false;
+      document.getElementById("pauseBtn").disabled = false;
+      document.getElementById("stopBtn").disabled = false;
+      document.getElementById("startBtn").disabled = true;
+
+      const delayMs = parseInt(document.getElementById("delaySelect").value || "0", 10);
+      const usePrefix = document.getElementById("prefixIndex").checked;
+
+      for (let i = 0; i < queue.length; i++) {
+        while (isPaused && !stopRequested) {
+          await new Promise((r) => setTimeout(r, 250));
+        }
+        if (stopRequested) break;
+
+        const ep = queue[i];
+        const pct = Math.round(((i) / queue.length) * 100);
+        progressBar.style.width = `${pct}%`;
+        progressPercent.textContent = `${pct}%`;
+        progressText.textContent = `(${i + 1}/${queue.length}) ${ep.title}`;
 
         try {
-          const res = await fetchWithProxy(ep.audioUrl);
+          const res = await fetch(buildProxyUrl(ep.url));
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const blob = await res.blob();
-          const filename = getFilename(ep);
+          const ext = (ep.url.split("?")[0].match(/\.(mp3|m4a|wav|ogg|aac)$/i) || [".mp3"])[0];
+          const base = usePrefix ? `${String(ep.index).padStart(3, "0")} - ${ep.title}` : ep.title;
+          const filename = `${sanitizeFilename(base)}${ext}`;
+
           if (dirHandle) {
-            const fh = await dirHandle.getFileHandle(filename, { create: true });
-            const writable = await fh.createWritable();
+            const fileHandle = await dirHandle.getFileHandle(filename, { create: true });
+            const writable = await fileHandle.createWritable();
             await writable.write(blob);
             await writable.close();
           } else {
@@ -1155,154 +562,131 @@
             a.href = URL.createObjectURL(blob);
             a.download = filename;
             a.click();
-            setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+            setTimeout(() => URL.revokeObjectURL(a.href), 2000);
           }
-          episodeStatus.set(ep.id, "done");
-          doneIds.add(ep.id);
-          localStorage.setItem(STORAGE_KEY_DONE, JSON.stringify(Array.from(doneIds)));
-        } catch (err) {
-          episodeStatus.set(ep.id, "failed");
-          failedCount++;
-          lastErrorMsg = err?.message || String(err);
-          console.error(`Failed to download "${ep.title}":`, err);
+
+          completedSet.add(ep.url);
+          failedSet.delete(ep.url);
+          localStorage.setItem("tondepot_completed", JSON.stringify([...completedSet]));
+        } catch {
+          failedSet.add(ep.url);
         }
 
-        updateStats();
         renderEpisodes();
-        const pct = Math.round(((i + 1) / list.length) * 100);
-        $("progressPct").textContent = `${pct}%`;
-        $("progressBar").style.width = `${pct}%`;
-
-        if (delayMs > 0 && i < list.length - 1 && !shouldStop) {
-          await new Promise(r => setTimeout(r, delayMs));
+        if (delayMs > 0 && i < queue.length - 1 && !stopRequested) {
+          await new Promise((r) => setTimeout(r, delayMs));
         }
       }
 
-      isRunning = false;
-      syncFolderState();
-      $("btnPause").disabled = true;
-      $("btnResume").disabled = true;
-      $("btnStop").disabled = true;
-      $("progressText").textContent = shouldStop ? I18N[currentLang].stoppedMsg : I18N[currentLang].doneAllMsg;
-      if (shouldStop) showBanner(I18N[currentLang].stoppedMsg, "warn");
-      if (failedCount > 0) {
-        openFailureModal(`${failedCount} failed${lastErrorMsg ? ` (${lastErrorMsg})` : ""}`);
-      }
+      isDownloading = false;
+      progressBar.style.width = "100%";
+      progressPercent.textContent = "100%";
+      progressText.textContent = stopRequested ? "Διακόπηκε." : "Ολοκληρώθηκε.";
+      document.getElementById("pauseBtn").disabled = true;
+      document.getElementById("resumeBtn").disabled = true;
+      document.getElementById("stopBtn").disabled = true;
+      document.getElementById("startBtn").disabled = false;
       updateStats();
+      showStatus(stopRequested ? "Η λήψη διακόπηκε." : "Η διαδικασία ολοκληρώθηκε!", stopRequested ? "warning" : "success");
     }
 
-    $("accControls").addEventListener("click", (e) => {
-      if (dirHandle) return;
-      const targetBtn = e.target.closest("button");
-      if (!targetBtn || targetBtn.id === "btnPickFolder") return;
-      e.preventDefault();
-      e.stopPropagation();
-      openFolderModal(() => {
-        if (targetBtn.id === "btnStart") {
-          const list = episodes.filter(ep => selectedIds.has(ep.id));
-          if (!list.length) {
-            showBanner(I18N[currentLang].noSelection, "warn");
-            return;
-          }
-          requireTermsAcceptance(() => runQueue(list));
-        }
-      });
-    }, true);
-
-    $("btnStart").addEventListener("click", () => {
-      const proceedToDisclaimerAndStart = () => {
-        const list = episodes.filter(ep => selectedIds.has(ep.id));
-        if (!list.length) {
-          showBanner(I18N[currentLang].noSelection, "warn");
-          return;
-        }
-        requireTermsAcceptance(() => runQueue(list));
-      };
-
-      if (window.showDirectoryPicker && !dirHandle) {
-        openFolderModal(proceedToDisclaimerAndStart);
-        return;
-      }
-      proceedToDisclaimerAndStart();
-    });
-    $("btnRetryFailed").addEventListener("click", () => {
-      const list = episodes.filter(ep => episodeStatus.get(ep.id) === "failed");
-      runQueue(list);
-    });
-    $("btnPause").addEventListener("click", () => {
-      isPaused = true;
-      $("btnPause").disabled = true;
-      $("btnResume").disabled = false;
-    });
-    $("btnResume").addEventListener("click", () => {
-      isPaused = false;
-      $("btnPause").disabled = false;
-      $("btnResume").disabled = true;
-    });
-    $("btnStop").addEventListener("click", () => { shouldStop = true; });
-
-    function downloadTextFile(filename, content) {
-      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    function exportFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = filename;
       a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 3000);
-    }
-    function getSelectedOrAll() {
-      const sel = episodes.filter(ep => selectedIds.has(ep.id));
-      return sel.length ? sel : episodes;
-    }
-    function exportPowerShellScript() {
-      const list = getSelectedOrAll();
-      const lines = [
-        `$out = Join-Path (Get-Location) "${sanitizeFilename(currentFeedTitle)}"`,
-        `New-Item -ItemType Directory -Force -Path $out | Out-Null`,
-        ...list.map(ep => `Invoke-WebRequest -Uri "${ep.audioUrl}" -OutFile (Join-Path $out "${getFilename(ep)}")`)
-      ];
-      downloadTextFile("download_podcast_episodes.ps1", lines.join("\r\n"));
-    }
-    function exportPythonScript() {
-      const list = getSelectedOrAll();
-      const items = list.map(ep => `    ("${ep.audioUrl}", "${getFilename(ep)}"),`).join("\n");
-      const py = `import os, urllib.request\nfolder = "${sanitizeFilename(currentFeedTitle)}"\nos.makedirs(folder, exist_ok=True)\nitems = [\n${items}\n]\nfor url, name in items:\n    print("Downloading:", name)\n    urllib.request.urlretrieve(url, os.path.join(folder, name))\n`;
-      downloadTextFile("download_podcast_episodes.py", py);
-    }
-    function exportUrlsTxt() {
-      downloadTextFile("podcast_urls.txt", getSelectedOrAll().map(ep => ep.audioUrl).join("\n"));
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      showStatus(`Εξήχθη το αρχείο ${filename}`, "success");
     }
 
-    $("btnExportPs1").addEventListener("click", () => requireTermsAcceptance(exportPowerShellScript));
-    $("btnExportPy").addEventListener("click", () => requireTermsAcceptance(exportPythonScript));
-    $("btnExportTxt").addEventListener("click", () => requireTermsAcceptance(exportUrlsTxt));
-
-    function openInfoModal(title, htmlBody) {
-      $("infoModalTitle").textContent = title;
-      $("infoModalBody").innerHTML = htmlBody;
-      infoModal.classList.remove("hidden");
+    function getSelected() {
+      const list = episodes.filter((e) => e.selected);
+      if (list.length === 0) {
+        showStatus(currentLang === "el" ? "Επίλεξε τουλάχιστον ένα επεισόδιο." : "Select at least one episode.", "warning");
+        return null;
+      }
+      return list;
     }
-    function closeInfoModal() { infoModal.classList.add("hidden"); }
-    $("btnFooterHow").addEventListener("click", () => openInfoModal(I18N[currentLang].howTitle, I18N[currentLang].howBody));
-    $("btnFooterTerms").addEventListener("click", () => openInfoModal(I18N[currentLang].termsTitle, I18N[currentLang].termsBody));
-    $("btnFooterPrivacy").addEventListener("click", () => openInfoModal(I18N[currentLang].privacyTitle, I18N[currentLang].privacyBody));
-    $("btnCloseInfoModal").addEventListener("click", closeInfoModal);
-    $("btnDismissInfoModal").addEventListener("click", closeInfoModal);
-    infoModal.addEventListener("click", (e) => { if (e.target === infoModal) closeInfoModal(); });
 
-    function openFailureModal(subtitle) {
-      $("failureModalSubtitle").textContent = subtitle || "";
-      failureModal.classList.remove("hidden");
+    document.getElementById("exportTxtBtn").addEventListener("click", () => {
+      const list = getSelected();
+      if (!list) return;
+      exportFile(list.map((e) => e.url).join("\n"), "tondepot_urls.txt", "text/plain");
+    });
+
+    document.getElementById("exportPs1Btn").addEventListener("click", () => {
+      const list = getSelected();
+      if (!list) return;
+      const lines = list.map((e) => `Invoke-WebRequest -Uri "${e.url}" -OutFile "${sanitizeFilename(`${e.index} - ${e.title}`)}.mp3"`);
+      exportFile(lines.join("\n"), "tondepot_download.ps1", "text/plain");
+    });
+
+    document.getElementById("exportPyBtn").addEventListener("click", () => {
+      const list = getSelected();
+      if (!list) return;
+      const py = `import urllib.request\nurls = ${JSON.stringify(list.map((e) => [e.url, sanitizeFilename(`${e.index} - ${e.title}`) + ".mp3"]), null, 2)}\nfor u, f in urls:\n    print("Downloading:", f)\n    urllib.request.urlretrieve(u, f)\n`;
+      exportFile(py, "tondepot_download.py", "text/x-python");
+    });
+
+    loadFeedBtn.addEventListener("click", loadFeed);
+    feedInput.addEventListener("keydown", (e) => { if (e.key === "Enter") loadFeed(); });
+    searchInput.addEventListener("input", renderEpisodes);
+    document.getElementById("pickFolderBtn").addEventListener("click", pickFolder);
+    document.getElementById("startBtn").addEventListener("click", () => downloadEpisodes(false));
+    document.getElementById("retryBtn").addEventListener("click", () => downloadEpisodes(true));
+    document.getElementById("pauseBtn").addEventListener("click", () => {
+      isPaused = true;
+      document.getElementById("pauseBtn").disabled = true;
+      document.getElementById("resumeBtn").disabled = false;
+      showStatus("Σε παύση.", "info");
+    });
+    document.getElementById("resumeBtn").addEventListener("click", () => {
+      isPaused = false;
+      document.getElementById("pauseBtn").disabled = false;
+      document.getElementById("resumeBtn").disabled = true;
+      showStatus("Συνέχιση λήψης...", "info");
+    });
+    document.getElementById("stopBtn").addEventListener("click", () => { stopRequested = true; });
+    document.getElementById("selectAllBtn").addEventListener("click", () => {
+      episodes.forEach((e) => { e.selected = true; });
+      renderEpisodes();
+    });
+    document.getElementById("deselectAllBtn").addEventListener("click", () => {
+      episodes.forEach((e) => { e.selected = false; });
+      renderEpisodes();
+    });
+    document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+      completedSet.clear();
+      failedSet.clear();
+      localStorage.removeItem("tondepot_completed");
+      renderEpisodes();
+      showStatus("Το ιστορικό μηδενίστηκε.", "info");
+    });
+
+    function openInfoModal(type) {
+      const titleEl = document.getElementById("modalTitle");
+      const bodyEl = document.getElementById("modalBody");
+      const modal = document.getElementById("infoModal");
+      const content = {
+        how: ["Πώς δουλεύει", "Επικολλάς ένα RSS feed URL ή όνομα podcast, επιλέγεις τα επεισόδια που θέλεις και τα κατεβάζεις απευθείας ή εξάγεις λίστα σε .ps1 / .py / .txt."],
+        terms: ["Όροι Χρήσης", "Το TonDepot+ διαβάζει μόνο δημόσια RSS feeds και προορίζεται αυστηρά για προσωπική χρήση και offline ακρόαση. Σεβαστείτε τα πνευματικά δικαιώματα των δημιουργών."],
+        privacy: ["Πολιτική Απορρήτου", "Χωρίς cookies, χωρίς trackers, χωρίς analytics. Οι ρυθμίσεις και το ιστορικό σου αποθηκεύονται αποκλειστικά τοπικά στον browser σου (localStorage)."]
+      }[type];
+      titleEl.textContent = content[0];
+      bodyEl.textContent = content[1];
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
     }
-    function closeFailureModal() { failureModal.classList.add("hidden"); }
-    $("btnCloseFailureModal")?.addEventListener("click", closeFailureModal);
-    $("btnModalDismiss")?.addEventListener("click", closeFailureModal);
-    failureModal?.addEventListener("click", (e) => { if (e.target === failureModal) closeFailureModal(); });
-    $("btnModalExportPs1")?.addEventListener("click", exportPowerShellScript);
-    $("btnModalExportPy")?.addEventListener("click", exportPythonScript);
-    $("btnModalExportTxt")?.addEventListener("click", exportUrlsTxt);
 
-    syncFolderState();
-    applyLanguage(currentLang);
+    function closeInfoModal() {
+      const modal = document.getElementById("infoModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    setLanguage(currentLang);
+    updateStats();
   </script>
 </body>
 </html>
