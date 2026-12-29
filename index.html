@@ -80,6 +80,22 @@
       vertical-align: super;
       transform: translateY(-0.18em);
     }
+    /* Subtle pulse on folder button until a directory is selected */
+    @keyframes folderPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        border-color: rgba(251, 113, 133, 0.85);
+      }
+      50% {
+        box-shadow: 0 0 0 7px rgba(244, 63, 94, 0), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        border-color: rgba(244, 63, 94, 0.35);
+      }
+    }
+    .folder-pulse {
+      animation: folderPulse 1.4s ease-in-out infinite;
+      background: rgba(244, 63, 94, 0.16) !important;
+      color: #fecdd3 !important;
+    }
     /* Subtle Dark Custom Scrollbar (Global + Popups) */
     * {
       scrollbar-width: thin;
@@ -243,7 +259,7 @@
         <div class="accordion-inner px-5 pb-5 pt-1 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2.5">
             <div class="flex flex-wrap items-center gap-2">
-              <button id="btnStart" type="button" class="apple-btn apple-btn-primary px-4 py-2 rounded-full text-white text-xs sm:text-sm font-semibold cursor-pointer" data-i18n="start">&#9654; Έναρξη</button>
+              <button id="btnStart" type="button" disabled class="apple-btn apple-btn-primary px-4 py-2 rounded-full disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold cursor-pointer" data-i18n="start">&#9654; Έναρξη</button>
               <button id="btnPause" type="button" disabled class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full disabled:opacity-40 text-slate-200 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="pause">&#10074;&#10074; Παύση</button>
               <button id="btnResume" type="button" disabled class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full disabled:opacity-40 text-slate-200 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="resume">&#9654; Συνέχεια</button>
               <button id="btnStop" type="button" disabled class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full disabled:opacity-40 text-rose-300 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="stop">&#9632; Διακοπή</button>
@@ -265,7 +281,7 @@
               <input id="chkNumberFiles" type="checkbox" checked class="w-4 h-4 rounded accent-rose-500 cursor-pointer" />
               <span data-i18n="numberFiles">Αρίθμηση αρχείων</span>
             </label>
-            <button id="btnPickFolder" type="button" class="apple-btn apple-btn-glass px-3.5 py-1.5 rounded-full text-slate-200 cursor-pointer" data-i18n="pickFolder">&#128193; Επιλογή φακέλου</button>
+            <button id="btnPickFolder" type="button" class="apple-btn apple-btn-glass folder-pulse px-3.5 py-1.5 rounded-full text-slate-200 cursor-pointer" data-i18n="pickFolder">&#128193; Επιλογή φακέλου</button>
             <span id="folderLabel" class="text-emerald-400 font-medium hidden"></span>
             <label class="inline-flex items-center gap-2">
               <span data-i18n="delayLabel">Καθυστέρηση:</span>
@@ -340,19 +356,18 @@
     </div>
   </footer>
 
-  <!-- DISCLAIMER ACCEPTANCE MODAL (before first download/export) -->
+  <!-- DISCLAIMER ACCEPTANCE MODAL (before first download/export, NO X button) -->
   <div id="disclaimerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
     <div class="bg-slate-900 border border-white/10 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-3">
         <h3 class="text-base font-bold text-white" data-i18n="disclaimerTitle">Σημαντική Ενημέρωση &amp; Αποδοχή Όρων</h3>
-        <button id="btnCloseDisclaimerModal" type="button" class="text-slate-400 hover:text-white text-xl leading-none px-1 cursor-pointer">&times;</button>
       </div>
       <div class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2.5" data-i18n-html="disclaimerBody">
         <p>Η εφαρμογή <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> διαβάζει αποκλειστικά δημόσια διαθέσιμα RSS feeds και προορίζεται αυστηρά για <strong>προσωπική χρήση και offline ακρόαση</strong>.</p>
         <p>Όλα τα πνευματικά δικαιώματα (ήχος, τίτλοι, εξώφυλλα) ανήκουν στους αντίστοιχους δημιουργούς. Η εφαρμογή δεν φιλοξενεί ούτε διανέμει αρχεία ήχου.</p>
       </div>
       <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-800">
-        <button id="btnCancelDisclaimer" type="button" class="apple-btn apple-btn-glass px-4 py-2 rounded-full text-slate-300 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="disclaimerCancel">Ακύρωση</button>
+        <button id="btnCancelDisclaimer" type="button" class="apple-btn apple-btn-glass px-4 py-2 rounded-full text-slate-300 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="disclaimerCancel">ΑΚΥΡΟ</button>
         <button id="btnAcceptDisclaimer" type="button" class="apple-btn apple-btn-primary px-5 py-2 rounded-full text-white text-xs sm:text-sm font-semibold cursor-pointer" data-i18n="disclaimerAccept">ΑΠΟΔΟΧΗ</button>
       </div>
     </div>
@@ -468,7 +483,7 @@
         disclaimerBody: `<p>Η εφαρμογή <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> διαβάζει αποκλειστικά δημόσια διαθέσιμα RSS feeds και προορίζεται αυστηρά για <strong>προσωπική χρήση και offline ακρόαση</strong>.</p>
                          <p>Όλα τα πνευματικά δικαιώματα (ήχος, τίτλοι, εξώφυλλα) ανήκουν στους αντίστοιχους δημιουργούς. Η εφαρμογή δεν φιλοξενεί ούτε διανέμει αρχεία ήχου.</p>`,
         disclaimerAccept: "ΑΠΟΔΟΧΗ",
-        disclaimerCancel: "Ακύρωση",
+        disclaimerCancel: "ΑΚΥΡΟ",
         folderModalTitle: "Επιλογή φακέλου λήψης",
         folderModalBody: "Δεν έχεις επιλέξει ακόμα φάκελο αποθήκευσης. Επίλεξε φάκελο για να συνεχίσεις στην αποδοχή όρων και στην έναρξη της λήψης.",
         folderBrowserUnsupported: "Η επιλογή φακέλου δεν υποστηρίζεται σε αυτόν τον browser (χρησιμοποίησε Chrome/Edge ή εξαγωγή script).",
@@ -614,6 +629,23 @@
 
     $("currentYear").textContent = new Date().getFullYear();
 
+    // Sync folder state: pulse button & disable Start until folder is picked
+    function syncFolderState() {
+      const hasFolder = Boolean(dirHandle);
+      const pickBtn = $("btnPickFolder");
+      if (hasFolder) {
+        pickBtn.classList.remove("folder-pulse");
+        $("folderLabel").textContent = dirHandle.name;
+        $("folderLabel").classList.remove("hidden");
+      } else {
+        pickBtn.classList.add("folder-pulse");
+        $("folderLabel").classList.add("hidden");
+      }
+      if (!isRunning) {
+        $("btnStart").disabled = !hasFolder;
+      }
+    }
+
     // Folder picker helper (File System Access API)
     async function pickDownloadFolder() {
       if (!window.showDirectoryPicker) {
@@ -623,8 +655,7 @@
       try {
         const handle = await window.showDirectoryPicker({ mode: "readwrite" });
         dirHandle = handle;
-        $("folderLabel").textContent = dirHandle.name;
-        $("folderLabel").classList.remove("hidden");
+        syncFolderState();
         return dirHandle;
       } catch (err) {
         if (err?.name !== "AbortError") {
@@ -663,12 +694,8 @@
       if (nextAction) nextAction();
     });
 
-    // Disclaimer acceptance gate (called AFTER folder is selected)
+    // Disclaimer acceptance gate (always shown on Start after folder is selected)
     function requireTermsAcceptance(actionFn) {
-      if (localStorage.getItem(STORAGE_KEY_TERMS_ACCEPTED) === "1") {
-        actionFn();
-        return;
-      }
       pendingActionAfterAccept = actionFn;
       disclaimerModal.classList.remove("hidden");
     }
@@ -676,9 +703,7 @@
       disclaimerModal.classList.add("hidden");
       pendingActionAfterAccept = null;
     }
-    $("btnCloseDisclaimerModal").addEventListener("click", closeDisclaimerModal);
     $("btnCancelDisclaimer").addEventListener("click", closeDisclaimerModal);
-    disclaimerModal.addEventListener("click", (e) => { if (e.target === disclaimerModal) closeDisclaimerModal(); });
     $("btnAcceptDisclaimer").addEventListener("click", () => {
       localStorage.setItem(STORAGE_KEY_TERMS_ACCEPTED, "1");
       const fn = pendingActionAfterAccept;
@@ -980,6 +1005,7 @@
       statusBanner.classList.add("hidden");
       $("manualXmlBox").classList.add("hidden");
       updateStats();
+      syncFolderState();
       renderEpisodes();
       revealWorkspaceSequentially();
     }
@@ -1151,7 +1177,7 @@
       }
 
       isRunning = false;
-      $("btnStart").disabled = false;
+      syncFolderState();
       $("btnPause").disabled = true;
       $("btnResume").disabled = true;
       $("btnStop").disabled = true;
@@ -1163,19 +1189,35 @@
       updateStats();
     }
 
+    // Intercept clicks inside Controls accordion when no folder is selected
+    $("accControls").addEventListener("click", (e) => {
+      if (dirHandle) return;
+      const targetBtn = e.target.closest("button");
+      if (!targetBtn || targetBtn.id === "btnPickFolder") return;
+      e.preventDefault();
+      e.stopPropagation();
+      openFolderModal(() => {
+        if (targetBtn.id === "btnStart") {
+          const list = episodes.filter(ep => selectedIds.has(ep.id));
+          if (!list.length) {
+            showBanner(I18N[currentLang].noSelection, "warn");
+            return;
+          }
+          requireTermsAcceptance(() => runQueue(list));
+        }
+      });
+    }, true);
+
     $("btnStart").addEventListener("click", () => {
-      const list = episodes.filter(ep => selectedIds.has(ep.id));
-      if (!list.length) {
-        showBanner(I18N[currentLang].noSelection, "warn");
-        return;
-      }
       const proceedToDisclaimerAndStart = () => {
-        requireTermsAcceptance(() => {
-          runQueue(list);
-        });
+        const list = episodes.filter(ep => selectedIds.has(ep.id));
+        if (!list.length) {
+          showBanner(I18N[currentLang].noSelection, "warn");
+          return;
+        }
+        requireTermsAcceptance(() => runQueue(list));
       };
 
-      // Αν υποστηρίζεται File System Access API και δεν έχει επιλεγεί φάκελος, ζήτησε πρώτα φάκελο
       if (window.showDirectoryPicker && !dirHandle) {
         openFolderModal(proceedToDisclaimerAndStart);
         return;
@@ -1261,6 +1303,7 @@
     $("btnModalExportTxt")?.addEventListener("click", exportUrlsTxt);
 
     // Init
+    syncFolderState();
     applyLanguage(currentLang);
   </script>
 </body>
