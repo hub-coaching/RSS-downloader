@@ -32,7 +32,7 @@
           </div>
           <div>
             <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Podcast RSS – Universal Audio Downloader</h1>
-            <p class="text-xs sm:text-sm text-slate-400">Υποστήριξη RSS 2.0 & Atom • Πολλαπλές μέθοδοι φόρτωσης & λήψης (Browser / PowerShell / Python / URLs)</p>
+            <p class="text-xs sm:text-sm text-slate-400" data-i18n="headerSubtitle">Υποστήριξη RSS 2.0 & Atom • Πολλαπλές μέθοδοι φόρτωσης & λήψης (Browser / PowerShell / Python / URLs)</p>
           </div>
         </div>
 
@@ -85,20 +85,20 @@
     <!-- Manual XML Input Panel -->
     <section id="manualXmlPanel" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <h2 class="text-sm font-semibold text-white">Εναλλακτική Φόρτωση (Χειροκίνητο XML / Atom)</h2>
-        <a id="manualFeedLink" href="#" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-400 hover:text-indigo-300 underline hidden">
+        <h2 class="text-sm font-semibold text-white" data-i18n="manualTitle">Εναλλακτική Φόρτωση (Χειροκίνητο XML / Atom)</h2>
+        <a id="manualFeedLink" href="#" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-400 hover:text-indigo-300 underline hidden" data-i18n="openFeedNewTab">
           Άνοιγμα feed σε νέα καρτέλα &rarr;
         </a>
       </div>
-      <p class="text-xs text-slate-400">
+      <p class="text-xs text-slate-400" data-i18n-html="manualDesc">
         Αν οι CORS proxies αποτύχουν, άνοιξε το feed σε νέα καρτέλα, αποθήκευσέ το (<kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">Ctrl+S</kbd>) και επέλεξέ το εδώ ή κάνε επικόλληση του XML κώδικα.
       </p>
       <div class="flex flex-wrap items-center gap-3">
         <label class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium rounded-xl border border-slate-700 cursor-pointer transition">
-          Επιλογή αρχείου XML
+          <span data-i18n="chooseXmlFile">Επιλογή αρχείου XML</span>
           <input type="file" id="xmlFileInput" accept=".xml,.rss,.atom,text/xml,application/xml" class="hidden" />
         </label>
-        <button id="btnParseManualXml" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl transition cursor-pointer">
+        <button id="btnParseManualXml" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl transition cursor-pointer" data-i18n="parseManualXml">
           Ανάγνωση XML κειμένου
         </button>
       </div>
@@ -108,19 +108,19 @@
     <!-- Stats Row -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-        <div class="text-xs font-medium text-slate-400">Σύνολο Επεισοδίων</div>
+        <div class="text-xs font-medium text-slate-400" data-i18n="statTotalLabel">Σύνολο Επεισοδίων</div>
         <div id="statTotal" class="text-2xl font-bold text-white mt-1">0</div>
       </div>
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-        <div class="text-xs font-medium text-slate-400">Επιλεγμένα</div>
+        <div class="text-xs font-medium text-slate-400" data-i18n="statSelectedLabel">Επιλεγμένα</div>
         <div id="statSelected" class="text-2xl font-bold text-indigo-400 mt-1">0</div>
       </div>
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-        <div class="text-xs font-medium text-slate-400">Ολοκληρωμένα / Απεσταλμένα</div>
+        <div class="text-xs font-medium text-slate-400" data-i18n="statDoneLabel">Ολοκληρωμένα / Απεσταλμένα</div>
         <div id="statDone" class="text-2xl font-bold text-emerald-400 mt-1">0</div>
       </div>
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-        <div class="text-xs font-medium text-slate-400">Αποτυχημένα</div>
+        <div class="text-xs font-medium text-slate-400" data-i18n="statFailedLabel">Αποτυχημένα</div>
         <div id="statFailed" class="text-2xl font-bold text-rose-400 mt-1">0</div>
       </div>
     </section>
@@ -165,12 +165,12 @@
       <div class="flex flex-wrap items-center gap-x-5 gap-y-2.5 pt-3 border-t border-slate-800 text-xs text-slate-300">
         <label class="flex items-center gap-2 cursor-pointer">
           <input type="checkbox" id="chkSkipCompleted" checked class="w-4 h-4 rounded accent-indigo-600" />
-          <span>Παράλειψη ολοκληρωμένων</span>
+          <span data-i18n="skipCompleted">Παράλειψη ολοκληρωμένων</span>
         </label>
 
         <label class="flex items-center gap-2 cursor-pointer" title="Προσθέτει αρίθμηση μπροστά από το όνομα αρχείου (π.χ. 001 - Τίτλος.mp3)">
           <input type="checkbox" id="chkNumberFiles" checked class="w-4 h-4 rounded accent-indigo-600" />
-          <span>Αρίθμηση αρχείων</span>
+          <span data-i18n="numberFiles">Αρίθμηση αρχείων</span>
         </label>
 
         <button id="btnPickFolder" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-indigo-500/40 rounded-lg font-medium transition cursor-pointer flex items-center gap-1.5" title="Απευθείας αποθήκευση σε φάκελο χωρίς παράθυρα επιβεβαίωσης (Chrome/Edge)">
@@ -179,12 +179,12 @@
         <span id="pickedFolderLabel" class="text-emerald-400 font-medium hidden"></span>
 
         <label class="flex items-center gap-2">
-          <span>Καθυστέρηση:</span>
+          <span data-i18n="delayLabel">Καθυστέρηση:</span>
           <select id="selDelay" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-slate-200 focus:outline-none focus:ring-1 focus:ring-indigo-500">
-            <option value="1500">1.5 δευτ.</option>
-            <option value="3000" selected>3 δευτ.</option>
-            <option value="5000">5 δευτ.</option>
-            <option value="8000">8 δευτ.</option>
+            <option value="1500" data-i18n="delay15">1.5 δευτ.</option>
+            <option value="3000" selected data-i18n="delay30">3 δευτ.</option>
+            <option value="5000" data-i18n="delay50">5 δευτ.</option>
+            <option value="8000" data-i18n="delay80">8 δευτ.</option>
           </select>
         </label>
       </div>
@@ -229,14 +229,14 @@
           <svg class="w-12 h-12 mb-3 text-slate-700" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
           </svg>
-          <p class="text-sm font-medium text-slate-400">Δεν έχουν φορτωθεί επεισόδια ακόμα</p>
-          <p class="text-xs text-slate-500 mt-1">Εισήγαγε ένα RSS/Atom URL και πάτησε «Φόρτωση Feed», ή χρησιμοποίησε το «Χειροκίνητο XML».</p>
+          <p class="text-sm font-medium text-slate-400" data-i18n="emptyTitle">Δεν έχουν φορτωθεί επεισόδια ακόμα</p>
+          <p class="text-xs text-slate-500 mt-1" data-i18n="emptySubtitle">Εισήγαγε ένα RSS/Atom URL και πάτησε «Φόρτωση Feed», ή χρησιμοποίησε το «Χειροκίνητο XML».</p>
         </div>
       </div>
     </section>
 
     <!-- Footer Tip -->
-    <footer class="text-xs text-slate-500 text-center pb-2">
+    <footer class="text-xs text-slate-500 text-center pb-2" data-i18n-html="footerTip">
       Tip: Αν ένα server μπλοκάρει το CORS στον browser, τα κουμπιά <strong class="text-slate-300">PowerShell (.ps1)</strong>, <strong class="text-slate-300">Python (.py)</strong> και <strong class="text-slate-300">URLs (.txt)</strong> κατεβάζουν τα αρχεία απευθείας χωρίς περιορισμούς browser.
     </footer>
   </div>
@@ -250,18 +250,18 @@
             !
           </div>
           <div>
-            <h3 class="text-base font-bold text-white">Αποτυχία λήψης στον browser (CORS)</h3>
+            <h3 class="text-base font-bold text-white" data-i18n="modalTitle">Αποτυχία λήψης στον browser (CORS)</h3>
             <p id="failureModalSubtitle" class="text-xs text-rose-300 mt-0.5"></p>
           </div>
         </div>
         <button id="btnCloseFailureModal" class="text-slate-400 hover:text-white text-xl leading-none px-1 cursor-pointer">&times;</button>
       </div>
 
-      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="modalDesc">
         Οι περισσότεροι servers podcasts μπλοκάρουν την απευθείας λήψη MP3 μέσα από browser. Για 100% σίγουρη λήψη χωρίς CORS block, ακολούθησε τα παρακάτω βήματα:
       </p>
 
-      <ol class="text-xs sm:text-sm text-slate-300 space-y-2 list-decimal list-inside bg-slate-950/70 border border-slate-800 rounded-xl p-4">
+      <ol class="text-xs sm:text-sm text-slate-300 space-y-2 list-decimal list-inside bg-slate-950/70 border border-slate-800 rounded-xl p-4" data-i18n-html="modalSteps">
         <li>Πάτησε το κουμπί <strong class="text-indigo-300">«PowerShell (.ps1)»</strong> παρακάτω.</li>
         <li>Κάνε <strong>δεξί κλικ</strong> στο αρχείο <code>download_podcast_episodes.ps1</code>.</li>
         <li>Επίλεξε <strong>«Εκτέλεση με PowerShell»</strong> (ή <em>Run with PowerShell</em>).</li>
@@ -277,7 +277,7 @@
         <button id="btnModalExportTxt" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-medium rounded-xl transition cursor-pointer">
           &#11015; URLs (.txt)
         </button>
-        <button id="btnModalDismiss" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-xs sm:text-sm font-medium rounded-xl transition cursor-pointer">
+        <button id="btnModalDismiss" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-xs sm:text-sm font-medium rounded-xl transition cursor-pointer" data-i18n="modalClose">
           Κλείσιμο
         </button>
       </div>
@@ -295,11 +295,37 @@
     const STORAGE_KEY_LANG = "universal_podcast_dl_lang_v1";
 
     // Προαιρετικά: Βάλε εδώ το URL του δικού σου Cloudflare Worker (π.χ. "https://podcast-proxy.<user>.workers.dev")
-    const WORKER_PROXY_URL = "https://podcast-cors-proxy.hub-sales-consulting.workers.dev";
+    const WORKER_PROXY_URL = "";
+
     const I18N = {
       el: {
+        headerSubtitle: "Υποστήριξη RSS 2.0 & Atom • Πολλαπλές μέθοδοι φόρτωσης & λήψης (Browser / PowerShell / Python / URLs)",
         loadFeed: "Φόρτωση Feed",
         manualXml: "Χειροκίνητο XML",
+        manualTitle: "Εναλλακτική Φόρτωση (Χειροκίνητο XML / Atom)",
+        openFeedNewTab: "Άνοιγμα feed σε νέα καρτέλα →",
+        manualDesc: 'Αν οι CORS proxies αποτύχουν, άνοιξε το feed σε νέα καρτέλα, αποθήκευσέ το (<kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">Ctrl+S</kbd>) και επέλεξέ το εδώ ή κάνε επικόλληση του XML κώδικα.',
+        chooseXmlFile: "Επιλογή αρχείου XML",
+        parseManualXml: "Ανάγνωση XML κειμένου",
+        manualPlaceholder: "Κάνε επικόλληση εδώ το περιεχόμενο του RSS ή Atom XML...",
+        statTotalLabel: "Σύνολο Επεισοδίων",
+        statSelectedLabel: "Επιλεγμένα",
+        statDoneLabel: "Ολοκληρωμένα / Απεσταλμένα",
+        statFailedLabel: "Αποτυχημένα",
+        skipCompleted: "Παράλειψη ολοκληρωμένων",
+        numberFiles: "Αρίθμηση αρχείων",
+        delayLabel: "Καθυστέρηση:",
+        delay15: "1.5 δευτ.",
+        delay30: "3 δευτ.",
+        delay50: "5 δευτ.",
+        delay80: "8 δευτ.",
+        emptyTitle: "Δεν έχουν φορτωθεί επεισόδια ακόμα",
+        emptySubtitle: "Εισήγαγε ένα RSS/Atom URL και πάτησε «Φόρτωση Feed», ή χρησιμοποίησε το «Χειροκίνητο XML».",
+        footerTip: 'Tip: Αν ένα server μπλοκάρει το CORS στον browser, τα κουμπιά <strong class="text-slate-300">PowerShell (.ps1)</strong>, <strong class="text-slate-300">Python (.py)</strong> και <strong class="text-slate-300">URLs (.txt)</strong> κατεβάζουν τα αρχεία απευθείας χωρίς περιορισμούς browser.',
+        modalTitle: "Αποτυχία λήψης στον browser (CORS)",
+        modalDesc: "Οι περισσότεροι servers podcasts μπλοκάρουν την απευθείας λήψη MP3 μέσα από browser. Για 100% σίγουρη λήψη χωρίς CORS block, ακολούθησε τα παρακάτω βήματα:",
+        modalSteps: '<li>Πάτησε το κουμπί <strong class="text-indigo-300">«PowerShell (.ps1)»</strong> παρακάτω.</li><li>Κάνε <strong>δεξί κλικ</strong> στο αρχείο <code>download_podcast_episodes.ps1</code>.</li><li>Επίλεξε <strong>«Εκτέλεση με PowerShell»</strong> (ή <em>Run with PowerShell</em>).</li>',
+        modalClose: "Κλείσιμο",
         placeholderUrl: "Επικόλλησε URL RSS/XML, Apple Podcasts link ή όνομα podcast...",
         placeholderSearch: "Αναζήτηση επεισοδίου...",
         selectAll: "Επιλογή όλων",
@@ -317,8 +343,33 @@
         rateLimitNote: "Όριο ημερήσιων λήψεων (429)"
       },
       en: {
+        headerSubtitle: "Supports RSS 2.0 & Atom • Multiple loading & download methods (Browser / PowerShell / Python / URLs)",
         loadFeed: "Load Feed",
         manualXml: "Manual XML",
+        manualTitle: "Alternative Load (Manual XML / Atom)",
+        openFeedNewTab: "Open feed in new tab →",
+        manualDesc: 'If CORS proxies fail, open the feed in a new tab, save it (<kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">Ctrl+S</kbd>) and select it here, or paste the XML code directly.',
+        chooseXmlFile: "Choose XML file",
+        parseManualXml: "Parse XML text",
+        manualPlaceholder: "Paste the RSS or Atom XML content here...",
+        statTotalLabel: "Total Episodes",
+        statSelectedLabel: "Selected",
+        statDoneLabel: "Completed / Sent",
+        statFailedLabel: "Failed",
+        skipCompleted: "Skip completed",
+        numberFiles: "Number files",
+        delayLabel: "Delay:",
+        delay15: "1.5 sec",
+        delay30: "3 sec",
+        delay50: "5 sec",
+        delay80: "8 sec",
+        emptyTitle: "No episodes loaded yet",
+        emptySubtitle: "Enter an RSS/Atom URL and click “Load Feed”, or use “Manual XML”.",
+        footerTip: 'Tip: If a server blocks CORS in the browser, the <strong class="text-slate-300">PowerShell (.ps1)</strong>, <strong class="text-slate-300">Python (.py)</strong>, and <strong class="text-slate-300">URLs (.txt)</strong> buttons download files directly without browser restrictions.',
+        modalTitle: "Browser download failed (CORS)",
+        modalDesc: "Most podcast servers block direct MP3 downloads inside a browser. For a 100% reliable download without CORS issues, follow these steps:",
+        modalSteps: '<li>Click the <strong class="text-indigo-300">“PowerShell (.ps1)”</strong> button below.</li><li><strong>Right-click</strong> the file <code>download_podcast_episodes.ps1</code>.</li><li>Choose <strong>“Run with PowerShell”</strong>.</li>',
+        modalClose: "Close",
         placeholderUrl: "Paste RSS/XML URL, Apple Podcasts link or podcast name...",
         placeholderSearch: "Search episode...",
         selectAll: "Select all",
@@ -349,8 +400,13 @@
         const key = el.getAttribute("data-i18n");
         if (t[key]) el.textContent = t[key];
       });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.getAttribute("data-i18n-html");
+        if (t[key]) el.innerHTML = t[key];
+      });
       rssUrlInput.placeholder = t.placeholderUrl;
       searchInput.placeholder = t.placeholderSearch;
+      manualXmlTextarea.placeholder = t.manualPlaceholder;
       btnSelectAll.textContent = t.selectAll;
       btnDeselectAll.textContent = t.deselectAll;
       btnClearHistory.textContent = t.clearHistory;
