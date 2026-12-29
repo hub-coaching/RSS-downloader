@@ -358,6 +358,23 @@
     </div>
   </div>
 
+  <!-- FOLDER REQUIRED MODAL (before starting download) -->
+  <div id="folderModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-slate-900 border border-white/10 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <h3 class="text-base font-bold text-white" data-i18n="folderModalTitle">Επιλογή φακέλου λήψης</h3>
+        <button id="btnCloseFolderModal" type="button" class="text-slate-400 hover:text-white text-xl leading-none px-1 cursor-pointer">&times;</button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="folderModalBody">
+        Δεν έχεις επιλέξει ακόμα φάκελο αποθήκευσης. Επίλεξε φάκελο για να συνεχίσεις στην αποδοχή όρων και στην έναρξη της λήψης.
+      </p>
+      <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-800">
+        <button id="btnCancelFolderModal" type="button" class="apple-btn apple-btn-glass px-4 py-2 rounded-full text-slate-300 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="disclaimerCancel">Ακύρωση</button>
+        <button id="btnConfirmPickFolder" type="button" class="apple-btn apple-btn-primary px-5 py-2 rounded-full text-white text-xs sm:text-sm font-semibold cursor-pointer" data-i18n="pickFolder">📁 Επιλογή φακέλου</button>
+      </div>
+    </div>
+  </div>
+
   <!-- INFO MODAL (How it works / Terms / Privacy) -->
   <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
     <div class="bg-slate-900 border border-white/10 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
@@ -452,6 +469,9 @@
                          <p>Όλα τα πνευματικά δικαιώματα (ήχος, τίτλοι, εξώφυλλα) ανήκουν στους αντίστοιχους δημιουργούς. Η εφαρμογή δεν φιλοξενεί ούτε διανέμει αρχεία ήχου.</p>`,
         disclaimerAccept: "ΑΠΟΔΟΧΗ",
         disclaimerCancel: "Ακύρωση",
+        folderModalTitle: "Επιλογή φακέλου λήψης",
+        folderModalBody: "Δεν έχεις επιλέξει ακόμα φάκελο αποθήκευσης. Επίλεξε φάκελο για να συνεχίσεις στην αποδοχή όρων και στην έναρξη της λήψης.",
+        folderBrowserUnsupported: "Η επιλογή φακέλου δεν υποστηρίζεται σε αυτόν τον browser (χρησιμοποίησε Chrome/Edge ή εξαγωγή script).",
         modalTitle: "Αποτυχία λήψης στον browser (CORS)",
         modalDesc: "Οι περισσότεροι servers podcasts μπλοκάρουν την απευθείας λήψη MP3 μέσα από browser. Για 100% σίγουρη λήψη χωρίς CORS block, ακολούθησε τα παρακάτω βήματα:",
         modalSteps: `<li>Πάτησε το κουμπί <strong class="text-rose-300">«PowerShell (.ps1)»</strong> παρακάτω.</li><li>Κάνε <strong>δεξί κλικ</strong> στο αρχείο <code>download_podcast_episodes.ps1</code>.</li><li>Επίλεξε <strong>«Εκτέλεση με PowerShell»</strong> (ή <em>Run with PowerShell</em>).</li>`,
@@ -529,6 +549,9 @@
                          <p>All copyrights (audio, titles, artwork) belong to their respective creators. This application does not host or redistribute audio files.</p>`,
         disclaimerAccept: "ACCEPT",
         disclaimerCancel: "Cancel",
+        folderModalTitle: "Choose download folder",
+        folderModalBody: "No download folder has been selected yet. Choose a folder to continue to the terms acceptance and start downloading.",
+        folderBrowserUnsupported: "Folder picking is not supported in this browser (use Chrome/Edge or export a script).",
         modalTitle: "Browser download failed (CORS)",
         modalDesc: "Most podcast servers block direct MP3 downloads inside a browser. For 100% reliable downloads without CORS blocks, follow these steps:",
         modalSteps: `<li>Click <strong class="text-rose-300">“PowerShell (.ps1)”</strong> below.</li><li><strong>Right-click</strong> <code>download_podcast_episodes.ps1</code>.</li><li>Choose <strong>“Run with PowerShell”</strong>.</li>`,
@@ -586,11 +609,61 @@
     const episodesList = $("episodesList");
     const infoModal = $("infoModal");
     const disclaimerModal = $("disclaimerModal");
+    const folderModal = $("folderModal");
     const failureModal = $("failureModal");
 
     $("currentYear").textContent = new Date().getFullYear();
 
-    // Disclaimer acceptance gate
+    // Folder picker helper (File System Access API)
+    async function pickDownloadFolder() {
+      if (!window.showDirectoryPicker) {
+        showBanner(I18N[currentLang].folderBrowserUnsupported, "warn");
+        return null;
+      }
+      try {
+        const handle = await window.showDirectoryPicker({ mode: "readwrite" });
+        dirHandle = handle;
+        $("folderLabel").textContent = dirHandle.name;
+        $("folderLabel").classList.remove("hidden");
+        return dirHandle;
+      } catch (err) {
+        if (err?.name !== "AbortError") {
+          showBanner(`Folder error: ${err?.message || err}`, "error");
+        }
+        return null;
+      }
+    }
+
+    function openFolderModal(onFolderReady) {
+      pendingActionAfterAccept = onFolderReady || null;
+      folderModal.classList.remove("hidden");
+    }
+    function closeFolderModal() {
+      folderModal.classList.add("hidden");
+    }
+    $("btnCloseFolderModal").addEventListener("click", () => {
+      closeFolderModal();
+      pendingActionAfterAccept = null;
+    });
+    $("btnCancelFolderModal").addEventListener("click", () => {
+      closeFolderModal();
+      pendingActionAfterAccept = null;
+    });
+    folderModal.addEventListener("click", (e) => {
+      if (e.target === folderModal) {
+        closeFolderModal();
+        pendingActionAfterAccept = null;
+      }
+    });
+    $("btnConfirmPickFolder").addEventListener("click", async () => {
+      const nextAction = pendingActionAfterAccept;
+      const handle = await pickDownloadFolder();
+      if (!handle) return;
+      closeFolderModal();
+      if (nextAction) nextAction();
+    });
+
+    // Disclaimer acceptance gate (called AFTER folder is selected)
     function requireTermsAcceptance(actionFn) {
       if (localStorage.getItem(STORAGE_KEY_TERMS_ACCEPTED) === "1") {
         actionFn();
@@ -1001,19 +1074,7 @@
 
     // Folder picker (File System Access API)
     $("btnPickFolder").addEventListener("click", async () => {
-      if (!window.showDirectoryPicker) {
-        showBanner("Direct folder picking is supported in Chrome / Edge.", "warn");
-        return;
-      }
-      try {
-        dirHandle = await window.showDirectoryPicker({ mode: "readwrite" });
-        $("folderLabel").textContent = dirHandle.name;
-        $("folderLabel").classList.remove("hidden");
-      } catch (err) {
-        if (err?.name !== "AbortError") {
-          showBanner(`Folder error: ${err?.message || err}`, "error");
-        }
-      }
+      await pickDownloadFolder();
     });
 
     // Download queue
@@ -1103,10 +1164,23 @@
     }
 
     $("btnStart").addEventListener("click", () => {
-      requireTermsAcceptance(() => {
-        const list = episodes.filter(ep => selectedIds.has(ep.id));
-        runQueue(list);
-      });
+      const list = episodes.filter(ep => selectedIds.has(ep.id));
+      if (!list.length) {
+        showBanner(I18N[currentLang].noSelection, "warn");
+        return;
+      }
+      const proceedToDisclaimerAndStart = () => {
+        requireTermsAcceptance(() => {
+          runQueue(list);
+        });
+      };
+
+      // Αν υποστηρίζεται File System Access API και δεν έχει επιλεγεί φάκελος, ζήτησε πρώτα φάκελο
+      if (window.showDirectoryPicker && !dirHandle) {
+        openFolderModal(proceedToDisclaimerAndStart);
+        return;
+      }
+      proceedToDisclaimerAndStart();
     });
     $("btnRetryFailed").addEventListener("click", () => {
       const list = episodes.filter(ep => episodeStatus.get(ep.id) === "failed");
