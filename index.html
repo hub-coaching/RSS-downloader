@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PodDeck – Universal RSS Audio Downloader</title>
+  <title>TonDepot+ – Universal RSS Audio Downloader</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
     }
     /* Smooth Apple-style Accordion */
     .accordion-content {
@@ -42,6 +42,44 @@
       opacity: 1;
       transform: translateY(0);
     }
+    /* Apple-inspired Tactile Buttons */
+    .apple-btn {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .apple-btn:hover:not(:disabled) {
+      transform: translateY(-0.5px);
+    }
+    .apple-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+    .apple-btn-primary {
+      background: linear-gradient(180deg, #ff453a 0%, #e02e24 100%);
+      box-shadow: 0 6px 20px -4px rgba(239, 68, 68, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+    .apple-btn-primary:hover:not(:disabled) {
+      background: linear-gradient(180deg, #ff5b52 0%, #ea352b 100%);
+    }
+    .apple-btn-glass {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .apple-btn-glass:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    /* Superscript plus with breathing room */
+    .brand-plus {
+      display: inline-block;
+      margin-left: 0.18em;
+      font-size: 0.72em;
+      font-weight: 800;
+      line-height: 1;
+      vertical-align: super;
+      transform: translateY(-0.18em);
+    }
     /* Subtle Dark Custom Scrollbar (Global + Popups) */
     * {
       scrollbar-width: thin;
@@ -59,31 +97,33 @@
       border-radius: 9999px;
     }
     *::-webkit-scrollbar-thumb:hover {
-      background-color: rgba(129, 140, 248, 0.65);
+      background-color: rgba(248, 113, 113, 0.65);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 antialiased selection:bg-rose-500/30 selection:text-rose-100">
 
   <!-- HEADER -->
   <header class="w-full border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-30">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <a href="#" id="logoReset" class="flex items-center gap-3 group">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center shadow-lg shadow-rose-500/25 group-hover:scale-105 transition">
           <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="text-base font-bold tracking-tight text-white">PodDeck</div>
+          <div class="text-base font-bold tracking-tight text-white">
+            <span>TonDepot</span><span class="text-rose-500 brand-plus">+</span>
+          </div>
           <div class="text-[11px] text-slate-400 font-medium" data-i18n="subtitle">Universal RSS Audio Downloader</div>
         </div>
       </a>
 
       <!-- Minimal Language Switch EN | EL -->
-      <div class="inline-flex items-center rounded-full bg-slate-900 border border-slate-800 p-0.5 text-xs font-semibold">
-        <button id="langBtnEn" type="button" class="px-2.5 py-1 rounded-full transition cursor-pointer text-slate-400 hover:text-white">EN</button>
-        <button id="langBtnEl" type="button" class="px-2.5 py-1 rounded-full transition cursor-pointer bg-indigo-600 text-white shadow-sm">EL</button>
+      <div class="inline-flex items-center rounded-full bg-white/[0.06] border border-white/10 p-0.5 text-xs font-semibold backdrop-blur-md">
+        <button id="langBtnEn" type="button" class="apple-btn px-2.5 py-1 rounded-full cursor-pointer text-slate-400 hover:text-white">EN</button>
+        <button id="langBtnEl" type="button" class="apple-btn apple-btn-primary px-2.5 py-1 rounded-full cursor-pointer text-white">EL</button>
       </div>
     </div>
   </header>
@@ -105,27 +145,27 @@
           autocomplete="off"
           data-i18n-placeholder="placeholderUrl"
           placeholder="Επικόλλησε RSS/XML, Apple, Spotify, Pocket Casts, Overcast ή όνομα..."
-          class="flex-1 px-4 py-3.5 rounded-2xl bg-slate-900 border border-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none text-sm text-white placeholder-slate-500 shadow-lg shadow-black/20 transition"
+          class="flex-1 px-4 py-3.5 rounded-full bg-slate-900/90 border border-white/10 focus:border-rose-500/80 focus:ring-2 focus:ring-rose-500/20 outline-none text-sm text-white placeholder-slate-500 shadow-lg shadow-black/20 transition"
         />
         <button
           id="btnLoadFeed"
           type="submit"
-          class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white text-sm font-semibold shadow-lg shadow-indigo-600/25 transition cursor-pointer whitespace-nowrap"
+          class="apple-btn apple-btn-primary px-6 py-3.5 rounded-full text-white text-sm font-semibold cursor-pointer whitespace-nowrap"
           data-i18n="loadFeed"
         >Φόρτωση Feed</button>
       </form>
 
       <div class="text-center mt-4">
-        <button id="btnToggleManualXml" type="button" class="text-xs text-slate-400 hover:text-indigo-400 underline underline-offset-4 transition cursor-pointer" data-i18n="manualXmlLink">
+        <button id="btnToggleManualXml" type="button" class="text-xs text-slate-400 hover:text-rose-400 underline underline-offset-4 transition cursor-pointer" data-i18n="manualXmlLink">
           Έχετε ήδη αρχείο XML;
         </button>
       </div>
 
       <!-- Manual XML Drawer -->
-      <div id="manualXmlBox" class="hidden max-w-2xl mx-auto mt-4 p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
+      <div id="manualXmlBox" class="hidden max-w-2xl mx-auto mt-4 p-4 rounded-2xl bg-slate-900/90 border border-white/10 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-medium text-slate-300" data-i18n="manualXmlTitle">Επικόλληση ή φόρτωση τοπικού αρχείου XML</span>
-          <label class="text-xs text-indigo-400 hover:text-indigo-300 font-medium cursor-pointer">
+          <label class="text-xs text-rose-400 hover:text-rose-300 font-medium cursor-pointer">
             <span data-i18n="uploadXml">Επιλογή αρχείου (.xml)</span>
             <input id="xmlFileInput" type="file" accept=".xml,.rss,.txt" class="hidden" />
           </label>
@@ -134,15 +174,15 @@
           id="manualXmlTextarea"
           rows="5"
           placeholder="<?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>..."
-          class="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-indigo-500 outline-none text-xs font-mono text-slate-200 placeholder-slate-600"
+          class="w-full p-3 rounded-xl bg-slate-950 border border-white/10 focus:border-rose-500 outline-none text-xs font-mono text-slate-200 placeholder-slate-600"
         ></textarea>
         <div class="flex justify-end gap-2">
-          <button id="btnParseManualXml" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition cursor-pointer" data-i18n="parseXml">Ανάλυση XML</button>
+          <button id="btnParseManualXml" type="button" class="apple-btn apple-btn-primary px-4 py-2 rounded-full text-white text-xs font-semibold cursor-pointer" data-i18n="parseXml">Ανάλυση XML</button>
         </div>
       </div>
 
       <!-- Podcast Search Results Picker (when user types a name) -->
-      <div id="searchResultsBox" class="hidden max-w-2xl mx-auto mt-4 p-3 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+      <div id="searchResultsBox" class="hidden max-w-2xl mx-auto mt-4 p-3 rounded-2xl bg-slate-900 border border-white/10 space-y-2">
         <div class="text-xs font-medium text-slate-400 px-2" data-i18n="searchResultsTitle">Επίλεξε podcast από τα αποτελέσματα:</div>
         <div id="searchResultsList" class="divide-y divide-slate-800/80 max-h-64 overflow-y-auto"></div>
       </div>
@@ -155,8 +195,8 @@
     </section>
 
     <!-- FEED HEADER INFO (shows after load) -->
-    <section id="feedMetaCard" class="hidden reveal-section rounded-2xl bg-slate-900/70 border border-slate-800 p-4 flex items-center gap-4">
-      <img id="feedArtwork" src="https://placehold.co/64x64/1e293b/818cf8?text=RSS" onerror="this.src='https://placehold.co/64x64/1e293b/818cf8?text=RSS'" alt="Artwork" class="w-14 h-14 rounded-xl object-cover border border-slate-700/60 shrink-0 bg-slate-800" />
+    <section id="feedMetaCard" class="hidden reveal-section rounded-2xl bg-slate-900/70 border border-white/10 p-4 flex items-center gap-4">
+      <img id="feedArtwork" src="https://placehold.co/64x64/1e293b/f43f5e?text=RSS" onerror="this.src='https://placehold.co/64x64/1e293b/f43f5e?text=RSS'" alt="Artwork" class="w-14 h-14 rounded-xl object-cover border border-white/10 shrink-0 bg-slate-800" />
       <div class="min-w-0 flex-1">
         <h2 id="feedTitle" class="text-sm sm:text-base font-bold text-white truncate"></h2>
         <p id="feedDesc" class="text-xs text-slate-400 line-clamp-2 mt-0.5"></p>
@@ -164,27 +204,27 @@
     </section>
 
     <!-- ACCORDION 1: STATS -->
-    <section id="accStats" class="hidden reveal-section accordion-item rounded-2xl bg-slate-900/70 border border-slate-800 overflow-hidden">
-      <button type="button" data-accordion-toggle="accStats" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-slate-800/40 transition cursor-pointer">
+    <section id="accStats" class="hidden reveal-section accordion-item rounded-2xl bg-slate-900/70 border border-white/10 overflow-hidden">
+      <button type="button" data-accordion-toggle="accStats" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-white/[0.03] transition cursor-pointer">
         <span class="text-xs sm:text-sm font-semibold text-slate-200" data-i18n="accStatsTitle">1. Σύνοψη Επεισοδίων</span>
         <svg class="accordion-chevron w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
       </button>
       <div class="accordion-content">
         <div class="accordion-inner px-5 pb-5 pt-1">
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="rounded-xl bg-slate-950/70 border border-slate-800/80 p-3.5">
+            <div class="rounded-xl bg-slate-950/70 border border-white/10 p-3.5">
               <div class="text-[11px] text-slate-400" data-i18n="statTotal">Σύνολο Επεισοδίων</div>
               <div id="statTotal" class="text-2xl font-bold text-white mt-1">0</div>
             </div>
-            <div class="rounded-xl bg-slate-950/70 border border-slate-800/80 p-3.5">
+            <div class="rounded-xl bg-slate-950/70 border border-white/10 p-3.5">
               <div class="text-[11px] text-slate-400" data-i18n="statSelected">Επιλεγμένα</div>
-              <div id="statSelected" class="text-2xl font-bold text-indigo-400 mt-1">0</div>
+              <div id="statSelected" class="text-2xl font-bold text-rose-400 mt-1">0</div>
             </div>
-            <div class="rounded-xl bg-slate-950/70 border border-slate-800/80 p-3.5">
+            <div class="rounded-xl bg-slate-950/70 border border-white/10 p-3.5">
               <div class="text-[11px] text-slate-400" data-i18n="statDone">Ολοκληρωμένα</div>
               <div id="statDone" class="text-2xl font-bold text-emerald-400 mt-1">0</div>
             </div>
-            <div class="rounded-xl bg-slate-950/70 border border-slate-800/80 p-3.5">
+            <div class="rounded-xl bg-slate-950/70 border border-white/10 p-3.5">
               <div class="text-[11px] text-slate-400" data-i18n="statFailed">Αποτυχημένα</div>
               <div id="statFailed" class="text-2xl font-bold text-rose-400 mt-1">0</div>
             </div>
@@ -194,8 +234,8 @@
     </section>
 
     <!-- ACCORDION 2: DOWNLOAD OPTIONS -->
-    <section id="accControls" class="hidden reveal-section accordion-item rounded-2xl bg-slate-900/70 border border-slate-800 overflow-hidden">
-      <button type="button" data-accordion-toggle="accControls" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-slate-800/40 transition cursor-pointer">
+    <section id="accControls" class="hidden reveal-section accordion-item rounded-2xl bg-slate-900/70 border border-white/10 overflow-hidden">
+      <button type="button" data-accordion-toggle="accControls" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-white/[0.03] transition cursor-pointer">
         <span class="text-xs sm:text-sm font-semibold text-slate-200" data-i18n="accControlsTitle">2. Επιλογές Λήψης & Εξαγωγής</span>
         <svg class="accordion-chevron w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
       </button>
@@ -203,33 +243,33 @@
         <div class="accordion-inner px-5 pb-5 pt-1 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2.5">
             <div class="flex flex-wrap items-center gap-2">
-              <button id="btnStart" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition cursor-pointer" data-i18n="start">&#9654; Έναρξη</button>
-              <button id="btnPause" type="button" disabled class="px-3.5 py-2 rounded-xl bg-amber-600/80 hover:bg-amber-500 disabled:opacity-40 text-white text-xs sm:text-sm font-medium transition cursor-pointer" data-i18n="pause">&#10074;&#10074; Παύση</button>
-              <button id="btnResume" type="button" disabled class="px-3.5 py-2 rounded-xl bg-sky-600/80 hover:bg-sky-500 disabled:opacity-40 text-white text-xs sm:text-sm font-medium transition cursor-pointer" data-i18n="resume">&#9654; Συνέχεια</button>
-              <button id="btnStop" type="button" disabled class="px-3.5 py-2 rounded-xl bg-rose-600/80 hover:bg-rose-500 disabled:opacity-40 text-white text-xs sm:text-sm font-medium transition cursor-pointer" data-i18n="stop">&#9632; Διακοπή</button>
-              <button id="btnRetryFailed" type="button" disabled class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 border border-slate-700 text-xs sm:text-sm font-medium transition cursor-pointer" data-i18n="retryFailed">&#8635; Επανάληψη αποτυχημένων</button>
+              <button id="btnStart" type="button" class="apple-btn apple-btn-primary px-4 py-2 rounded-full text-white text-xs sm:text-sm font-semibold cursor-pointer" data-i18n="start">&#9654; Έναρξη</button>
+              <button id="btnPause" type="button" disabled class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full disabled:opacity-40 text-slate-200 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="pause">&#10074;&#10074; Παύση</button>
+              <button id="btnResume" type="button" disabled class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full disabled:opacity-40 text-slate-200 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="resume">&#9654; Συνέχεια</button>
+              <button id="btnStop" type="button" disabled class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full disabled:opacity-40 text-rose-300 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="stop">&#9632; Διακοπή</button>
+              <button id="btnRetryFailed" type="button" disabled class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full disabled:opacity-40 text-slate-200 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="retryFailed">&#8635; Επανάληψη αποτυχημένων</button>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <button id="btnExportPs1" type="button" class="px-3 py-2 rounded-xl bg-indigo-600/90 hover:bg-indigo-500 text-white text-xs font-semibold transition cursor-pointer">&#11015; PowerShell (.ps1)</button>
-              <button id="btnExportPy" type="button" class="px-3 py-2 rounded-xl bg-sky-600/90 hover:bg-sky-500 text-white text-xs font-semibold transition cursor-pointer">&#11015; Python (.py)</button>
-              <button id="btnExportTxt" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition cursor-pointer">&#11015; URLs (.txt)</button>
+              <button id="btnExportPs1" type="button" class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full text-rose-300 text-xs font-semibold cursor-pointer">&#11015; PowerShell (.ps1)</button>
+              <button id="btnExportPy" type="button" class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full text-slate-200 text-xs font-semibold cursor-pointer">&#11015; Python (.py)</button>
+              <button id="btnExportTxt" type="button" class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full text-slate-300 text-xs font-medium cursor-pointer">&#11015; URLs (.txt)</button>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs text-slate-300">
             <label class="inline-flex items-center gap-2 cursor-pointer">
-              <input id="chkSkipDone" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-500 cursor-pointer" />
+              <input id="chkSkipDone" type="checkbox" checked class="w-4 h-4 rounded accent-rose-500 cursor-pointer" />
               <span data-i18n="skipDone">Παράλειψη ολοκληρωμένων</span>
             </label>
             <label class="inline-flex items-center gap-2 cursor-pointer">
-              <input id="chkNumberFiles" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-500 cursor-pointer" />
+              <input id="chkNumberFiles" type="checkbox" checked class="w-4 h-4 rounded accent-rose-500 cursor-pointer" />
               <span data-i18n="numberFiles">Αρίθμηση αρχείων</span>
             </label>
-            <button id="btnPickFolder" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition cursor-pointer" data-i18n="pickFolder">&#128193; Επιλογή φακέλου</button>
+            <button id="btnPickFolder" type="button" class="apple-btn apple-btn-glass px-3.5 py-1.5 rounded-full text-slate-200 cursor-pointer" data-i18n="pickFolder">&#128193; Επιλογή φακέλου</button>
             <span id="folderLabel" class="text-emerald-400 font-medium hidden"></span>
             <label class="inline-flex items-center gap-2">
               <span data-i18n="delayLabel">Καθυστέρηση:</span>
-              <select id="selDelay" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-200 outline-none">
+              <select id="selDelay" class="bg-slate-950 border border-white/10 rounded-full px-3 py-1 text-xs text-slate-200 outline-none">
                 <option value="0">0s</option>
                 <option value="1000">1s</option>
                 <option value="3000" selected>3s</option>
@@ -243,8 +283,8 @@
               <span id="progressText" data-i18n="ready">Έτοιμο.</span>
               <span id="progressPct">0%</span>
             </div>
-            <div class="w-full h-2 rounded-full bg-slate-950 overflow-hidden border border-slate-800">
-              <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 w-0 transition-all duration-300"></div>
+            <div class="w-full h-2 rounded-full bg-slate-950 overflow-hidden border border-white/10">
+              <div id="progressBar" class="h-full bg-gradient-to-r from-rose-500 to-red-400 w-0 transition-all duration-300"></div>
             </div>
           </div>
         </div>
@@ -252,8 +292,8 @@
     </section>
 
     <!-- ACCORDION 3: EPISODES LIST -->
-    <section id="accEpisodes" class="hidden reveal-section accordion-item rounded-2xl bg-slate-900/70 border border-slate-800 overflow-hidden">
-      <button type="button" data-accordion-toggle="accEpisodes" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-slate-800/40 transition cursor-pointer">
+    <section id="accEpisodes" class="hidden reveal-section accordion-item rounded-2xl bg-slate-900/70 border border-white/10 overflow-hidden">
+      <button type="button" data-accordion-toggle="accEpisodes" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-white/[0.03] transition cursor-pointer">
         <span class="text-xs sm:text-sm font-semibold text-slate-200" data-i18n="accEpisodesTitle">3. Λίστα Επεισοδίων</span>
         <svg class="accordion-chevron w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
       </button>
@@ -265,16 +305,16 @@
               type="text"
               data-i18n-placeholder="placeholderSearch"
               placeholder="Αναζήτηση επεισοδίου..."
-              class="flex-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 focus:border-indigo-500 outline-none text-xs sm:text-sm text-white placeholder-slate-500"
+              class="flex-1 px-4 py-2 rounded-full bg-slate-950 border border-white/10 focus:border-rose-500 outline-none text-xs sm:text-sm text-white placeholder-slate-500"
             />
             <div class="flex flex-wrap gap-2">
-              <button id="btnSelectAll" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition cursor-pointer" data-i18n="selectAll">Επιλογή όλων</button>
-              <button id="btnDeselectAll" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition cursor-pointer" data-i18n="deselectAll">Αποεπιλογή όλων</button>
-              <button id="btnClearHistory" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-rose-300 text-xs font-medium transition cursor-pointer" data-i18n="clearHistory">Μηδενισμός ιστορικού</button>
+              <button id="btnSelectAll" type="button" class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full text-slate-200 text-xs font-medium cursor-pointer" data-i18n="selectAll">Επιλογή όλων</button>
+              <button id="btnDeselectAll" type="button" class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full text-slate-200 text-xs font-medium cursor-pointer" data-i18n="deselectAll">Αποεπιλογή όλων</button>
+              <button id="btnClearHistory" type="button" class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full text-rose-300 text-xs font-medium cursor-pointer" data-i18n="clearHistory">Μηδενισμός ιστορικού</button>
             </div>
           </div>
 
-          <div id="episodesList" class="divide-y divide-slate-800/80 max-h-[520px] overflow-y-auto rounded-xl border border-slate-800/80 bg-slate-950/50"></div>
+          <div id="episodesList" class="divide-y divide-slate-800/80 max-h-[520px] overflow-y-auto rounded-xl border border-white/10 bg-slate-950/50"></div>
         </div>
       </div>
     </section>
@@ -285,56 +325,56 @@
   <footer class="w-full border-t border-slate-800/80 mt-auto">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 py-7 text-center text-xs text-slate-400">
       <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
-        <button id="btnFooterHow" type="button" class="hover:text-indigo-400 transition cursor-pointer" data-i18n="footerHow">Πώς δουλεύει</button>
+        <button id="btnFooterHow" type="button" class="hover:text-rose-400 transition cursor-pointer" data-i18n="footerHow">Πώς δουλεύει</button>
         <span class="text-slate-700">·</span>
-        <button id="btnFooterTerms" type="button" class="hover:text-indigo-400 transition cursor-pointer" data-i18n="footerTerms">Όροι Χρήσης</button>
+        <button id="btnFooterTerms" type="button" class="hover:text-rose-400 transition cursor-pointer" data-i18n="footerTerms">Όροι Χρήσης</button>
         <span class="text-slate-700">·</span>
-        <button id="btnFooterPrivacy" type="button" class="hover:text-indigo-400 transition cursor-pointer" data-i18n="footerPrivacy">Πολιτική Απορρήτου</button>
+        <button id="btnFooterPrivacy" type="button" class="hover:text-rose-400 transition cursor-pointer" data-i18n="footerPrivacy">Πολιτική Απορρήτου</button>
       </div>
       <div class="text-slate-400 mt-5">
-        © <span id="currentYear"></span> · <span class="text-slate-200 font-medium">PodDeck</span> · Made with ❤️ in Switzerland, CH
+        © <span id="currentYear"></span> · <span class="text-slate-200 font-medium">TonDepot<span class="text-rose-500 brand-plus">+</span></span> · Made with ❤️ in Switzerland, CH
       </div>
       <div class="text-[11px] text-slate-500 mt-2">
-        Powered by: <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-indigo-400 font-medium underline underline-offset-2 transition">HUB | Sales &amp; Consulting</a>
+        Powered by: <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-rose-400 font-medium underline underline-offset-2 transition">HUB | Sales &amp; Consulting</a>
       </div>
     </div>
   </footer>
 
   <!-- DISCLAIMER ACCEPTANCE MODAL (before first download/export) -->
   <div id="disclaimerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+    <div class="bg-slate-900 border border-white/10 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-3">
         <h3 class="text-base font-bold text-white" data-i18n="disclaimerTitle">Σημαντική Ενημέρωση &amp; Αποδοχή Όρων</h3>
         <button id="btnCloseDisclaimerModal" type="button" class="text-slate-400 hover:text-white text-xl leading-none px-1 cursor-pointer">&times;</button>
       </div>
       <div class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2.5" data-i18n-html="disclaimerBody">
-        <p>Η εφαρμογή <strong>PodDeck</strong> διαβάζει αποκλειστικά δημόσια διαθέσιμα RSS feeds και προορίζεται αυστηρά για <strong>προσωπική χρήση και offline ακρόαση</strong>.</p>
+        <p>Η εφαρμογή <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> διαβάζει αποκλειστικά δημόσια διαθέσιμα RSS feeds και προορίζεται αυστηρά για <strong>προσωπική χρήση και offline ακρόαση</strong>.</p>
         <p>Όλα τα πνευματικά δικαιώματα (ήχος, τίτλοι, εξώφυλλα) ανήκουν στους αντίστοιχους δημιουργούς. Η εφαρμογή δεν φιλοξενεί ούτε διανέμει αρχεία ήχου.</p>
       </div>
       <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-800">
-        <button id="btnCancelDisclaimer" type="button" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm font-medium rounded-xl transition cursor-pointer" data-i18n="disclaimerCancel">Ακύρωση</button>
-        <button id="btnAcceptDisclaimer" type="button" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-lg shadow-indigo-600/25 transition cursor-pointer" data-i18n="disclaimerAccept">ΑΠΟΔΟΧΗ</button>
+        <button id="btnCancelDisclaimer" type="button" class="apple-btn apple-btn-glass px-4 py-2 rounded-full text-slate-300 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="disclaimerCancel">Ακύρωση</button>
+        <button id="btnAcceptDisclaimer" type="button" class="apple-btn apple-btn-primary px-5 py-2 rounded-full text-white text-xs sm:text-sm font-semibold cursor-pointer" data-i18n="disclaimerAccept">ΑΠΟΔΟΧΗ</button>
       </div>
     </div>
   </div>
 
   <!-- INFO MODAL (How it works / Terms / Privacy) -->
   <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+    <div class="bg-slate-900 border border-white/10 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-3">
         <h3 id="infoModalTitle" class="text-base font-bold text-white"></h3>
         <button id="btnCloseInfoModal" type="button" class="text-slate-400 hover:text-white text-xl leading-none px-1 cursor-pointer">&times;</button>
       </div>
       <div id="infoModalBody" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2.5 max-h-[60vh] overflow-y-auto pr-2"></div>
       <div class="flex justify-end pt-2 border-t border-slate-800">
-        <button id="btnDismissInfoModal" type="button" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium rounded-xl transition cursor-pointer" data-i18n="modalClose">Κλείσιμο</button>
+        <button id="btnDismissInfoModal" type="button" class="apple-btn apple-btn-glass px-4 py-2 rounded-full text-slate-200 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="modalClose">Κλείσιμο</button>
       </div>
     </div>
   </div>
 
   <!-- FAILURE / CORS MODAL -->
   <div id="failureModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+    <div class="bg-slate-900 border border-white/10 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
           <h3 class="text-base font-bold text-white" data-i18n="modalTitle">Αποτυχία λήψης στον browser (CORS)</h3>
@@ -346,26 +386,26 @@
         Οι περισσότεροι servers podcasts μπλοκάρουν την απευθείας λήψη MP3 μέσα από browser. Για 100% σίγουρη λήψη χωρίς CORS block, ακολούθησε τα παρακάτω βήματα:
       </p>
       <ol class="list-decimal list-inside text-xs sm:text-sm text-slate-300 space-y-1.5" data-i18n-html="modalSteps">
-        <li>Πάτησε το κουμπί <strong class="text-indigo-300">«PowerShell (.ps1)»</strong> παρακάτω.</li>
+        <li>Πάτησε το κουμπί <strong class="text-rose-300">«PowerShell (.ps1)»</strong> παρακάτω.</li>
         <li>Κάνε <strong>δεξί κλικ</strong> στο αρχείο <code>download_podcast_episodes.ps1</code>.</li>
         <li>Επίλεξε <strong>«Εκτέλεση με PowerShell»</strong> (ή <em>Run with PowerShell</em>).</li>
       </ol>
       <div class="flex flex-wrap items-center gap-2 pt-1">
-        <button id="btnModalExportPs1" type="button" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold rounded-xl transition cursor-pointer">&#11015; PowerShell (.ps1)</button>
-        <button id="btnModalExportPy" type="button" class="px-3.5 py-2 bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold rounded-xl transition cursor-pointer">&#11015; Python (.py)</button>
-        <button id="btnModalExportTxt" type="button" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-medium rounded-xl transition cursor-pointer">&#11015; URLs (.txt)</button>
+        <button id="btnModalExportPs1" type="button" class="apple-btn apple-btn-primary px-4 py-2 rounded-full text-white text-xs sm:text-sm font-semibold cursor-pointer">&#11015; PowerShell (.ps1)</button>
+        <button id="btnModalExportPy" type="button" class="apple-btn apple-btn-glass px-4 py-2 rounded-full text-slate-200 text-xs sm:text-sm font-semibold cursor-pointer">&#11015; Python (.py)</button>
+        <button id="btnModalExportTxt" type="button" class="apple-btn apple-btn-glass px-4 py-2 rounded-full text-slate-300 text-xs sm:text-sm font-medium cursor-pointer">&#11015; URLs (.txt)</button>
       </div>
       <div class="flex justify-end pt-2 border-t border-slate-800">
-        <button id="btnModalDismiss" type="button" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-xs sm:text-sm font-medium rounded-xl transition cursor-pointer" data-i18n="modalClose">Κλείσιμο</button>
+        <button id="btnModalDismiss" type="button" class="apple-btn apple-btn-glass px-4 py-2 rounded-full text-slate-400 hover:text-white text-xs sm:text-sm font-medium cursor-pointer" data-i18n="modalClose">Κλείσιμο</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY_DONE = "universal_podcast_dl_done_v1";
-    const STORAGE_KEY_URL  = "universal_podcast_dl_url_v1";
-    const STORAGE_KEY_LANG = "universal_podcast_dl_lang_v1";
-    const STORAGE_KEY_TERMS_ACCEPTED = "poddeck_terms_accepted_v1";
+    const STORAGE_KEY_DONE = "tondepot_dl_done_v1";
+    const STORAGE_KEY_URL  = "tondepot_dl_url_v1";
+    const STORAGE_KEY_LANG = "tondepot_dl_lang_v1";
+    const STORAGE_KEY_TERMS_ACCEPTED = "tondepot_terms_accepted_v1";
 
     // Cloudflare Worker URL (CORS Proxy)
     const WORKER_PROXY_URL = "https://podcast-cors-proxy.hub-sales-consulting.workers.dev";
@@ -408,13 +448,13 @@
         footerPrivacy: "Πολιτική Απορρήτου",
         modalClose: "Κλείσιμο",
         disclaimerTitle: "Σημαντική Ενημέρωση & Αποδοχή Όρων",
-        disclaimerBody: `<p>Η εφαρμογή <strong>PodDeck</strong> διαβάζει αποκλειστικά δημόσια διαθέσιμα RSS feeds και προορίζεται αυστηρά για <strong>προσωπική χρήση και offline ακρόαση</strong>.</p>
+        disclaimerBody: `<p>Η εφαρμογή <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> διαβάζει αποκλειστικά δημόσια διαθέσιμα RSS feeds και προορίζεται αυστηρά για <strong>προσωπική χρήση και offline ακρόαση</strong>.</p>
                          <p>Όλα τα πνευματικά δικαιώματα (ήχος, τίτλοι, εξώφυλλα) ανήκουν στους αντίστοιχους δημιουργούς. Η εφαρμογή δεν φιλοξενεί ούτε διανέμει αρχεία ήχου.</p>`,
         disclaimerAccept: "ΑΠΟΔΟΧΗ",
         disclaimerCancel: "Ακύρωση",
         modalTitle: "Αποτυχία λήψης στον browser (CORS)",
         modalDesc: "Οι περισσότεροι servers podcasts μπλοκάρουν την απευθείας λήψη MP3 μέσα από browser. Για 100% σίγουρη λήψη χωρίς CORS block, ακολούθησε τα παρακάτω βήματα:",
-        modalSteps: `<li>Πάτησε το κουμπί <strong class="text-indigo-300">«PowerShell (.ps1)»</strong> παρακάτω.</li><li>Κάνε <strong>δεξί κλικ</strong> στο αρχείο <code>download_podcast_episodes.ps1</code>.</li><li>Επίλεξε <strong>«Εκτέλεση με PowerShell»</strong> (ή <em>Run with PowerShell</em>).</li>`,
+        modalSteps: `<li>Πάτησε το κουμπί <strong class="text-rose-300">«PowerShell (.ps1)»</strong> παρακάτω.</li><li>Κάνε <strong>δεξί κλικ</strong> στο αρχείο <code>download_podcast_episodes.ps1</code>.</li><li>Επίλεξε <strong>«Εκτέλεση με PowerShell»</strong> (ή <em>Run with PowerShell</em>).</li>`,
         stPending: "Σε αναμονή",
         stDownloading: "Λήψη...",
         stDone: "Ολοκληρώθηκε",
@@ -427,8 +467,8 @@
         stoppedMsg: "Η ουρά λήψεων διακόπηκε.",
         doneAllMsg: "Ολοκληρώθηκε!",
         historyCleared: "Το ιστορικό λήψεων μηδενίστηκε.",
-        howTitle: "Πώς δουλεύει το PodDeck",
-        howBody: `<p>Το <strong>PodDeck</strong> υποστηρίζει <strong>RSS 2.0 & Atom</strong> feeds και πολλαπλές μεθόδους φόρτωσης & λήψης:</p>
+        howTitle: "Πώς δουλεύει το TonDepot+",
+        howBody: `<p>Το <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> υποστηρίζει <strong>RSS 2.0 & Atom</strong> feeds και πολλαπλές μεθόδους φόρτωσης & λήψης:</p>
                   <ul class="list-disc list-inside space-y-1">
                     <li><strong>Αναζήτηση / URL:</strong> Δώσε απευθείας RSS link, Apple Podcasts, Spotify, Pocket Casts, Overcast URL ή απλώς το όνομα του podcast.</li>
                     <li><strong>Browser Download:</strong> Απευθείας λήψη στον υπολογιστή σου μέσω ασφαλούς Cloudflare Worker proxy.</li>
@@ -436,17 +476,17 @@
                     <li><strong>URLs (.txt):</strong> Λίστα links για download managers όπως Motrix, JDownloader ή aria2c.</li>
                   </ul>`,
         termsTitle: "Όροι Χρήσης",
-        termsBody: `<p><strong>1. Φύση &amp; Σκοπός της Υπηρεσίας</strong><br/>Η εφαρμογή <strong>PodDeck</strong>, η οποία παρέχεται από την <em>HUB | Sales &amp; Consulting</em>, αποτελεί ένα τεχνικό εργαλείο που διαβάζει αποκλειστικά δημόσια διαθέσιμα RSS/Atom feeds. Προορίζεται αυστηρά για <strong>προσωπική, μη εμπορική χρήση και offline ακρόαση</strong>.</p>
-                    <p><strong>2. Πνευματικά Δικαιώματα (Copyright)</strong><br/>Όλα τα πνευματικά δικαιώματα (ηχητικά αρχεία, τίτλοι, περιγραφές, εξώφυλλα) ανήκουν αποκλειστικά στους αντίστοιχους δημιουργούς και εκδότες. Το PodDeck <strong>δεν φιλοξενεί, δεν αποθηκεύει, δεν τροποποιεί και δεν αναδιανέμει</strong> αρχεία ήχου.</p>
+        termsBody: `<p><strong>1. Φύση &amp; Σκοπός της Υπηρεσίας</strong><br/>Η εφαρμογή <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong>, η οποία παρέχεται από την <em>HUB | Sales &amp; Consulting</em>, αποτελεί ένα τεχνικό εργαλείο που διαβάζει αποκλειστικά δημόσια διαθέσιμα RSS/Atom feeds. Προορίζεται αυστηρά για <strong>προσωπική, μη εμπορική χρήση και offline ακρόαση</strong>.</p>
+                    <p><strong>2. Πνευματικά Δικαιώματα (Copyright)</strong><br/>Όλα τα πνευματικά δικαιώματα (ηχητικά αρχεία, τίτλοι, περιγραφές, εξώφυλλα) ανήκουν αποκλειστικά στους αντίστοιχους δημιουργούς και εκδότες. Το TonDepot+ <strong>δεν φιλοξενεί, δεν αποθηκεύει, δεν τροποποιεί και δεν αναδιανέμει</strong> αρχεία ήχου.</p>
                     <p><strong>3. Ευθύνη Χρήστη</strong><br/>Ο χρήστης φέρει την αποκλειστική ευθύνη να διασφαλίζει ότι η χρήση και η λήψη οποιουδήποτε περιεχομένου συμμορφώνεται με την ισχύουσα νομοθεσία και τους όρους χρήσης του εκάστοτε δημιουργού ή πλατφόρμας.</p>
                     <p><strong>4. Περιορισμός Ευθύνης</strong><br/>Η εφαρμογή παρέχεται «ως έχει» (<em>as is</em>) χωρίς καμία ρητή ή σιωπηρή εγγύηση ως προς τη διαθεσιμότητα, την ακρίβεια ή τη συνέχεια λειτουργίας τρίτων RSS feeds, servers ή δικτυακών υπηρεσιών.</p>
                     <p><strong>5. Εφαρμοστέο Δίκαιο</strong><br/>Οι παρόντες όροι διέπονται από το Ελβετικό Δίκαιο (Switzerland, CH).</p>`,
         privacyTitle: "Πολιτική Απορρήτου",
-        privacyBody: `<p><strong>1. Μηδενική Συλλογή Προσωπικών Δεδομένων</strong><br/>Το <strong>PodDeck</strong> σέβεται απόλυτα την ιδιωτικότητά σας. Δεν απαιτεί δημιουργία λογαριασμού και <strong>δεν χρησιμοποιεί cookies παρακολούθησης, trackers ή εργαλεία analytics</strong>.</p>
+        privacyBody: `<p><strong>1. Μηδενική Συλλογή Προσωπικών Δεδομένων</strong><br/>Το <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> σέβεται απόλυτα την ιδιωτικότητά σας. Δεν απαιτεί δημιουργία λογαριασμού και <strong>δεν χρησιμοποιεί cookies παρακολούθησης, trackers ή εργαλεία analytics</strong>.</p>
                       <p><strong>2. Τοπική Αποθήκευση (Local Storage)</strong><br/>Οι προτιμήσεις σας (επιλεγμένη γλώσσα, τελευταίο RSS feed, αποδοχή όρων και ιστορικό ολοκληρωμένων λήψεων) αποθηκεύονται <strong>αποκλειστικά τοπικά</strong> στον browser σας (<code>localStorage</code>) και δεν μεταδίδονται σε κανέναν διακομιστή μας.</p>
                       <p><strong>3. Τεχνική Διαμεσολάβηση (CORS Proxy)</strong><br/>Για την παράκαμψη των τεχνικών περιορισμών CORS των browsers, τα αιτήματα προς δημόσια RSS feeds και αρχεία ήχου διέρχονται μέσω Cloudflare Worker proxy. Η διαμεσολάβηση αυτή πραγματοποιείται αποκλειστικά για την τεχνική εκτέλεση του αιτήματος και δεν τηρείται ιστορικό περιεχομένου ή προσωπικό προφίλ χρηστών.</p>
                       <p><strong>4. Υπηρεσίες Τρίτων</strong><br/>Κατά την αναζήτηση podcast ή την ανάγνωση links από Spotify / Apple Podcasts / Pocket Casts / Overcast, ο browser σας επικοινωνεί απευθείας με τα αντίστοιχα δημόσια APIs ή σελίδες, τα οποία διέπονται από τις δικές τους πολιτικές απορρήτου.</p>
-                      <p><strong>5. Επικοινωνία</strong><br/>Για οποιαδήποτε ερώτηση σχετικά με τους Όρους ή το Απόρρητο, μπορείτε να επισκεφθείτε τη σελίδα <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="text-indigo-400 underline">www.hubsales.ch</a>.</p>`
+                      <p><strong>5. Επικοινωνία</strong><br/>Για οποιαδήποτε ερώτηση σχετικά με τους Όρους ή το Απόρρητο, μπορείτε να επισκεφθείτε τη σελίδα <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="text-rose-400 underline">www.hubsales.ch</a>.</p>`
       },
       en: {
         subtitle: "Universal RSS Audio Downloader",
@@ -485,13 +525,13 @@
         footerPrivacy: "Privacy Policy",
         modalClose: "Close",
         disclaimerTitle: "Important Notice & Acceptance of Terms",
-        disclaimerBody: `<p><strong>PodDeck</strong> exclusively reads publicly available RSS feeds and is intended strictly for <strong>personal use and offline listening</strong>.</p>
+        disclaimerBody: `<p><strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> exclusively reads publicly available RSS feeds and is intended strictly for <strong>personal use and offline listening</strong>.</p>
                          <p>All copyrights (audio, titles, artwork) belong to their respective creators. This application does not host or redistribute audio files.</p>`,
         disclaimerAccept: "ACCEPT",
         disclaimerCancel: "Cancel",
         modalTitle: "Browser download failed (CORS)",
         modalDesc: "Most podcast servers block direct MP3 downloads inside a browser. For 100% reliable downloads without CORS blocks, follow these steps:",
-        modalSteps: `<li>Click <strong class="text-indigo-300">“PowerShell (.ps1)”</strong> below.</li><li><strong>Right-click</strong> <code>download_podcast_episodes.ps1</code>.</li><li>Choose <strong>“Run with PowerShell”</strong>.</li>`,
+        modalSteps: `<li>Click <strong class="text-rose-300">“PowerShell (.ps1)”</strong> below.</li><li><strong>Right-click</strong> <code>download_podcast_episodes.ps1</code>.</li><li>Choose <strong>“Run with PowerShell”</strong>.</li>`,
         stPending: "Pending",
         stDownloading: "Downloading...",
         stDone: "Completed",
@@ -504,8 +544,8 @@
         stoppedMsg: "Download queue stopped.",
         doneAllMsg: "Finished!",
         historyCleared: "Download history cleared.",
-        howTitle: "How PodDeck Works",
-        howBody: `<p><strong>PodDeck</strong> supports <strong>RSS 2.0 & Atom</strong> feeds with multiple loading & download methods:</p>
+        howTitle: "How TonDepot+ Works",
+        howBody: `<p><strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> supports <strong>RSS 2.0 & Atom</strong> feeds with multiple loading & download methods:</p>
                   <ul class="list-disc list-inside space-y-1">
                     <li><strong>Search / URL:</strong> Paste a direct RSS URL, Apple Podcasts, Spotify, Pocket Casts, Overcast link, or simply search by name.</li>
                     <li><strong>Browser Download:</strong> Direct download to your folder via a secure Cloudflare Worker proxy.</li>
@@ -513,17 +553,17 @@
                     <li><strong>URLs (.txt):</strong> Plain link list for download managers like Motrix, JDownloader, or aria2c.</li>
                   </ul>`,
         termsTitle: "Terms of Use",
-        termsBody: `<p><strong>1. Nature &amp; Purpose of the Service</strong><br/><strong>PodDeck</strong>, provided by <em>HUB | Sales &amp; Consulting</em>, is a technical utility that reads publicly available RSS/Atom feeds. It is intended strictly for <strong>personal, non-commercial use and offline listening</strong>.</p>
-                    <p><strong>2. Intellectual Property (Copyright)</strong><br/>All copyrights (audio files, titles, descriptions, artwork) belong solely to their respective creators and publishers. PodDeck <strong>does not host, store, modify, or redistribute</strong> audio files.</p>
+        termsBody: `<p><strong>1. Nature &amp; Purpose of the Service</strong><br/><strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong>, provided by <em>HUB | Sales &amp; Consulting</em>, is a technical utility that reads publicly available RSS/Atom feeds. It is intended strictly for <strong>personal, non-commercial use and offline listening</strong>.</p>
+                    <p><strong>2. Intellectual Property (Copyright)</strong><br/>All copyrights (audio files, titles, descriptions, artwork) belong solely to their respective creators and publishers. TonDepot+ <strong>does not host, store, modify, or redistribute</strong> audio files.</p>
                     <p><strong>3. User Responsibility</strong><br/>Users are solely responsible for ensuring that their use and downloading of any content complies with applicable laws and the terms of service of the respective creator or platform.</p>
                     <p><strong>4. Limitation of Liability</strong><br/>The application is provided “as is” without any express or implied warranty regarding the availability, accuracy, or continuity of third-party RSS feeds, servers, or network services.</p>
                     <p><strong>5. Governing Law</strong><br/>These terms are governed by the laws of Switzerland (CH).</p>`,
         privacyTitle: "Privacy Policy",
-        privacyBody: `<p><strong>1. Zero Personal Data Collection</strong><br/><strong>PodDeck</strong> respects your privacy. It requires no user account and <strong>uses no tracking cookies, trackers, or analytics tools</strong>.</p>
+        privacyBody: `<p><strong>1. Zero Personal Data Collection</strong><br/><strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> respects your privacy. It requires no user account and <strong>uses no tracking cookies, trackers, or analytics tools</strong>.</p>
                       <p><strong>2. Local Storage</strong><br/>Your preferences (language, last RSS feed, terms acceptance, and completed download history) are stored <strong>locally only</strong> in your browser (<code>localStorage</code>) and are never sent to our servers.</p>
                       <p><strong>3. Technical Proxy (CORS Proxy)</strong><br/>To bypass browser CORS restrictions, requests to public RSS feeds and audio files are routed through a Cloudflare Worker proxy solely for technical fulfillment without storing user profiles or content logs.</p>
                       <p><strong>4. Third-Party Services</strong><br/>When searching podcasts or resolving Spotify / Apple Podcasts / Pocket Casts / Overcast links, your browser communicates directly with their public APIs or pages, governed by their respective privacy policies.</p>
-                      <p><strong>5. Contact</strong><br/>For any questions regarding these Terms or Privacy Policy, please visit <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="text-indigo-400 underline">www.hubsales.ch</a>.</p>`
+                      <p><strong>5. Contact</strong><br/>For any questions regarding these Terms or Privacy Policy, please visit <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="text-rose-400 underline">www.hubsales.ch</a>.</p>`
       }
     };
 
@@ -534,7 +574,7 @@
     let episodeStatus = new Map();
     let isRunning = false, isPaused = false, shouldStop = false;
     let dirHandle = null;
-    let currentFeedTitle = "podcast";
+    let currentFeedTitle = "TonDepot";
     let pendingActionAfterAccept = null;
 
     // DOM Refs
@@ -580,8 +620,8 @@
       document.documentElement.lang = lang;
       const t = I18N[lang];
 
-      $("langBtnEl").className = `px-2.5 py-1 rounded-full transition cursor-pointer ${lang === "el" ? "bg-indigo-600 text-white shadow-sm" : "text-slate-400 hover:text-white"}`;
-      $("langBtnEn").className = `px-2.5 py-1 rounded-full transition cursor-pointer ${lang === "en" ? "bg-indigo-600 text-white shadow-sm" : "text-slate-400 hover:text-white"}`;
+      $("langBtnEl").className = `apple-btn px-2.5 py-1 rounded-full cursor-pointer ${lang === "el" ? "apple-btn-primary text-white" : "text-slate-400 hover:text-white"}`;
+      $("langBtnEn").className = `apple-btn px-2.5 py-1 rounded-full cursor-pointer ${lang === "en" ? "apple-btn-primary text-white" : "text-slate-400 hover:text-white"}`;
 
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
@@ -604,7 +644,7 @@
     // Banner helper
     function showBanner(msg, type = "info") {
       const styles = {
-        info: "bg-slate-900 border-slate-700 text-slate-200",
+        info: "bg-slate-900 border-white/10 text-slate-200",
         success: "bg-emerald-950/60 border-emerald-700/60 text-emerald-200",
         warn: "bg-amber-950/60 border-amber-700/60 text-amber-200",
         error: "bg-rose-950/60 border-rose-700/60 text-rose-200",
@@ -727,7 +767,6 @@
         const html = await res.text();
         const doc = new DOMParser().parseFromString(html, "text/html");
 
-        // Try direct RSS <link rel="alternate" type="application/rss+xml">
         const rssLink = doc.querySelector('link[type="application/rss+xml"], link[type="application/atom+xml"]');
         if (rssLink?.getAttribute("href")) {
           const feedUrl = rssLink.getAttribute("href");
@@ -736,7 +775,6 @@
           return;
         }
 
-        // Fallback: extract podcast title and search via iTunes API
         let title = doc.querySelector('meta[property="og:title"]')?.getAttribute("content") || doc.title || "";
         title = title.replace(/\s*[—|-]\s*(Overcast|Pocket Casts).*$/i, "").trim();
         if (!title) throw new Error("Could not extract RSS feed or title from page.");
@@ -794,7 +832,7 @@
           btn.type = "button";
           btn.className = "w-full flex items-center gap-3 p-2.5 hover:bg-slate-800/70 transition text-left cursor-pointer";
           btn.innerHTML = `
-            <img src="${item.artworkUrl60 || 'https://placehold.co/48x48/1e293b/818cf8?text=RSS'}" class="w-10 h-10 rounded-lg object-cover shrink-0 bg-slate-800" />
+            <img src="${item.artworkUrl60 || 'https://placehold.co/48x48/1e293b/f43f5e?text=RSS'}" class="w-10 h-10 rounded-lg object-cover shrink-0 bg-slate-800" />
             <div class="min-w-0 flex-1">
               <div class="text-xs sm:text-sm font-semibold text-white truncate">${escapeHtml(item.collectionName || "")}</div>
               <div class="text-[11px] text-slate-400 truncate">${escapeHtml(item.artistName || "")}</div>
@@ -838,7 +876,7 @@
       const desc = (channel.querySelector("description, subtitle")?.textContent || "").replace(/<[^>]+>/g, "").trim();
       const img = channel.querySelector("image url")?.textContent?.trim() ||
                   channel.querySelector("image")?.getAttribute("href") ||
-                  "https://placehold.co/64x64/1e293b/818cf8?text=RSS";
+                  "https://placehold.co/64x64/1e293b/f43f5e?text=RSS";
 
       $("feedTitle").textContent = currentFeedTitle;
       $("feedDesc").textContent = desc;
@@ -907,7 +945,7 @@
       const t = I18N[currentLang];
       const badgeMap = {
         pending: ["bg-slate-800 text-slate-300", t.stPending],
-        downloading: ["bg-indigo-600/30 text-indigo-300", t.stDownloading],
+        downloading: ["bg-rose-600/30 text-rose-300", t.stDownloading],
         done: ["bg-emerald-600/20 text-emerald-300", t.stDone],
         failed: ["bg-rose-600/20 text-rose-300", t.stFailed],
         skipped: ["bg-amber-600/20 text-amber-300", t.stSkipped],
@@ -922,7 +960,7 @@
           const row = document.createElement("div");
           row.className = "flex items-center gap-3 px-3.5 py-2.5 hover:bg-slate-900/80 transition";
           row.innerHTML = `
-            <input type="checkbox" ${selectedIds.has(ep.id) ? "checked" : ""} class="w-4 h-4 rounded accent-indigo-500 cursor-pointer shrink-0" />
+            <input type="checkbox" ${selectedIds.has(ep.id) ? "checked" : ""} class="w-4 h-4 rounded accent-rose-500 cursor-pointer shrink-0" />
             <div class="min-w-0 flex-1">
               <div class="text-xs sm:text-sm font-medium text-slate-100 truncate">
                 <span class="text-slate-500 mr-1">#${ep.index}</span>${escapeHtml(ep.title)}
