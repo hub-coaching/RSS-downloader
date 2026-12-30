@@ -53,13 +53,46 @@
       darkMode: 'class',
     };
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b302e965737f4ac5be0ccb78e6400d76"}'></script>
   <!-- End Cloudflare Web Analytics -->
   <style>
+    /* Local Inter Fonts (self-hosted in ./fonts/) */
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('./fonts/inter-400.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url('./fonts/inter-500.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url('./fonts/inter-600.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url('./fonts/inter-700.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 800;
+      font-display: swap;
+      src: url('./fonts/inter-800.woff2') format('woff2');
+    }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
     }
@@ -479,7 +512,7 @@
         <span class="text-slate-600 select-none">·</span>
         <button id="btnFooterPrivacy" type="button" class="hover:text-rose-400 transition cursor-pointer" data-i18n="footerPrivacy">Πολιτική Απορρήτου</button>
         <span class="text-slate-600 select-none">·</span>
-        <button id="btnFooterImpressum" type="button" class="hover:text-rose-400 transition cursor-pointer" data-i18n="footerImpressum">Impressum</button>
+        <button id="btnFooterImpressum" type="button" class="hover:text-rose-400 transition cursor-pointer" data-i18n="footerImpressum">Αποτύπωμα</button>
       </div>
       <div class="text-slate-300 mt-8">
         © <span id="currentYear"></span> · <span class="text-white font-semibold">TonDepot<span class="text-rose-500 brand-plus">+</span></span> / <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="hover:text-rose-400 font-medium transition">HUB | Sales &amp; Consulting</a> / All Rights Reserved.
@@ -626,7 +659,7 @@
         footerHow: "Τρόπος Λειτουργίας",
         footerTerms: "Όροι Χρήσης",
         footerPrivacy: "Πολιτική Απορρήτου",
-        footerImpressum: "Impressum",
+        footerImpressum: "Αποτύπωμα",
         modalClose: "Κλείσιμο",
         disclaimerTitle: "Σημαντική Ενημέρωση & Αποδοχή Όρων",
         disclaimerBody: `<p>Η εφαρμογή <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> διαβάζει αποκλειστικά δημόσια διαθέσιμα RSS feeds και προορίζεται αυστηρά για <strong>προσωπική χρήση και offline ακρόαση</strong>.</p>
@@ -676,16 +709,18 @@
                     <p><strong>3. Υποχρεώσεις &amp; Ευθύνη Χρήστη</strong><br/>Απαγορεύεται οποιαδήποτε εμπορική εκμετάλλευση, δημόσια αναπαραγωγή ή αναδιανομή περιεχομένου που αποκτήθηκε μέσω του εργαλείου χωρίς την άδεια του δημιουργού. Ο χρήστης φέρει την αποκλειστική ευθύνη να διασφαλίζει ότι η χρήση της εφαρμογής συμμορφώνεται με τη νομοθεσία της χώρας του και τους όρους χρήσης του εκάστοτε παρόχου περιεχομένου.</p>
                     <p><strong>4. Περιορισμός Ευθύνης</strong><br/>Η εφαρμογή παρέχεται δωρεάν «ως έχει» (<em>as is</em>), χωρίς καμία ρητή ή σιωπηρή εγγύηση ως προς τη διαθεσιμότητα, την ακρίβεια ή τη συνέχεια λειτουργίας τρίτων RSS feeds, servers ή δικτυακών υπηρεσιών.</p>
                     <p><strong>5. Εφαρμοστέο Δίκαιο &amp; Δικαιοδοσία</strong><br/>Οι παρόντες όροι διέπονται από το <strong>Ελβετικό Δίκαιο</strong> (Switzerland, CH). Αρμόδια για τυχόν διαφορές είναι τα δικαστήρια της Ελβετίας (Καντόνι Zug).</p>
-                    <p class="text-[11px] opacity-75">Τελευταία ενημέρωση: Δεκέμβριος 2026</p>`,
+                    <p class="text-[11px] opacity-75 pt-3">Τελευταία ενημέρωση: Δεκέμβριος 2026</p>`,
         privacyTitle: "Πολιτική Απορρήτου",
         privacyBody: `<p><strong>1. Μηδενική Συλλογή Προσωπικών Δεδομένων (nFADP / FADP)</strong><br/>Ως υπηρεσία με έδρα την Ελβετία, το <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> συμμορφώνεται πλήρως με τον Ελβετικό Ομοσπονδιακό Νόμο περί Προστασίας Δεδομένων (<strong>nFADP / FADP — SR 235.1</strong>). Σεβόμενοι την ιδιωτικότητά σας και τα πνευματικά δικαιώματα, δεν συλλέγουμε, δεν αποθηκεύουμε και δεν επεξεργαζόμαστε κανένα προσωπικό δεδομένο. Δεν απαιτείται λογαριασμός και δεν χρησιμοποιούμε cookies παρακολούθησης, trackers ή εργαλεία analytics.</p>
                       <p><strong>2. GDPR &amp; CCPA/CPRA (EU/EEA, UK &amp; California)</strong><br/>Η υπηρεσία δεν πραγματοποιεί εμπορική πώληση ή διαμοιρασμό προσωπικών δεδομένων (no sale/sharing) και δεν εκτελεί διαφημιστικό profiling. Τα ανώνυμα συγκεντρωτικά στατιστικά (Cloudflare Web Analytics &amp; μετρητές χωρίς IP/cookies) βασίζονται σε έννομο συμφέρον ασφάλειας και αξιοπιστίας (GDPR Art. 6(1)(f)).</p>
                       <p><strong>3. Τοπική Αποθήκευση (Local Storage)</strong><br/>Οι ρυθμίσεις σας (γλώσσα, θέμα Dark/Light, αποδοχή όρων και ιστορικό ολοκληρωμένων λήψεων) αποθηκεύονται αποκλειστικά τοπικά στον browser σας (<code>localStorage</code>). Τα δεδομένα αυτά δεν φεύγουν ποτέ από τη συσκευή σας και μπορείτε να τα διαγράψετε ανά πάσα στιγμή.</p>
-                      <p><strong>4. Τεχνική Διαμεσολάβηση &amp; Υπηρεσίες Τρίτων</strong><br/>Τα αιτήματα RSS/audio διέρχονται μέσω Cloudflare Worker proxy μόνο για τεχνική εκτέλεση χωρίς αποθήκευση περιεχομένου ή προφίλ. Η διαμεσολάβηση γίνεται αποκλειστικά στη μνήμη για την τεχνική εκτέλεση του αιτήματος: δεν τηρούνται αρχεία καταγραφής περιεχομένου (content logs), ούτε ιστορικό χρήσης ή προσωπικά προφίλ χρηστών. Κατά την αναζήτηση podcast ή την ανάγνωση συνδέσμων από (Apple, Spotify, Pocket Casts, Overcast) ο browser σας επικοινωνεί απευθείας με τα αντίστοιχα δημόσια APIs ή σελίδες, τα οποία διέπονται από τις δικές τους πολιτικές απορρήτου.</p>`,
-        impressumTitle: "Impressum",
+                      <p><strong>4. Τεχνική Διαμεσολάβηση &amp; Υπηρεσίες Τρίτων</strong><br/>Τα αιτήματα RSS/audio διέρχονται μέσω Cloudflare Worker proxy μόνο για τεχνική εκτέλεση χωρίς αποθήκευση περιεχομένου ή προφίλ. Η διαμεσολάβηση γίνεται αποκλειστικά στη μνήμη για την τεχνική εκτέλεση του αιτήματος: δεν τηρούνται αρχεία καταγραφής περιεχομένου (content logs), ούτε ιστορικό χρήσης ή προσωπικά προφίλ χρηστών. Κατά την αναζήτηση podcast ή την ανάγνωση συνδέσμων από (Apple, Spotify, Pocket Casts, Overcast) ο browser σας επικοινωνεί απευθείας με τα αντίστοιχα δημόσια APIs ή σελίδες, τα οποία διέπονται από τις δικές τους πολιτικές απορρήτου.</p>
+                      <p class="text-[11px] opacity-75 pt-3">Τελευταία ενημέρωση: Δεκέμβριος 2026</p>`,
+        impressumTitle: "Αποτύπωμα",
         impressumBody: `<p><strong>Πάροχος Υπηρεσίας / Υπεύθυνος Περιεχομένου</strong><br/>HUB | Sales &amp; Consulting<br/>Ελβετία (Switzerland, CH) — Καντόνι Zug</p>
                         <p><strong>Ιστότοπος &amp; Επικοινωνία</strong><br/>Εφαρμογή: <a href="https://tondepot.hubsales.ch/" target="_blank" rel="noopener noreferrer" class="text-rose-400 underline">https://tondepot.hubsales.ch/</a><br/>Εταιρικός ιστότοπος: <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="text-rose-400 underline">https://www.hubsales.ch</a></p>
-                        <p><strong>Δήλωση Περιεχομένου</strong><br/>Το TonDepot+ είναι τεχνικό εργαλείο ανάγνωσης δημόσιων RSS feeds. Δεν φιλοξενεί ούτε αναδιανέμει αρχεία ήχου και δεν συλλέγει προσωπικά δεδομένα.</p>`
+                        <p><strong>Δήλωση Περιεχομένου</strong><br/>Το TonDepot+ είναι τεχνικό εργαλείο ανάγνωσης δημόσιων RSS feeds. Δεν φιλοξενεί ούτε αναδιανέμει αρχεία ήχου και δεν συλλέγει προσωπικά δεδομένα.</p>
+                        <p class="text-[11px] opacity-75 pt-3">Τελευταία ενημέρωση: Δεκέμβριος 2026</p>`
       },
       en: {
         subtitle: "Universal RSS Audio Downloader",
@@ -772,16 +807,18 @@
                     <p><strong>3. User Obligations &amp; Responsibility</strong><br/>Any commercial exploitation, public performance, or redistribution of content obtained via this tool without the creator's permission is prohibited. Users are solely responsible for ensuring compliance with applicable local laws and the terms of the respective content provider.</p>
                     <p><strong>4. Limitation of Liability</strong><br/>The application is provided free of charge “as is,” without any express or implied warranty regarding the availability, accuracy, or continuity of third-party RSS feeds, servers, or network services.</p>
                     <p><strong>5. Governing Law &amp; Jurisdiction</strong><br/>These terms are governed by the <strong>laws of Switzerland</strong> (CH). Any disputes shall be subject to the exclusive jurisdiction of the courts of Switzerland (Canton of Zug).</p>
-                    <p class="text-[11px] opacity-75">Last updated: December 2026</p>`,
+                    <p class="text-[11px] opacity-75 pt-3">Last updated: December 2026</p>`,
         privacyTitle: "Privacy Policy",
         privacyBody: `<p><strong>1. Zero Personal Data Collection (nFADP / FADP)</strong><br/>As a Switzerland-based service, <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> fully complies with the Swiss Federal Act on Data Protection (<strong>nFADP / FADP — SR 235.1</strong>). Respecting both your privacy and copyright law, we do not collect, store, or process any personal data. No user account is required, and we use no tracking cookies, trackers, or analytics tools.</p>
                       <p><strong>2. GDPR &amp; CCPA/CPRA (EU/EEA, UK &amp; California)</strong><br/>This service does not sell or share personal data (no sale/sharing) and performs no advertising profiling. Anonymous aggregate statistics (Cloudflare Web Analytics &amp; IP/cookie-free counters) are based on legitimate interest in security and reliability (GDPR Art. 6(1)(f)).</p>
                       <p><strong>3. Local Storage</strong><br/>Your preferences (language, Dark/Light theme, terms acceptance, and completed download history) are stored exclusively locally in your browser (<code>localStorage</code>). This data never leaves your device and can be cleared at any time.</p>
-                      <p><strong>4. Technical Relay &amp; Third-Party Services</strong><br/>RSS/audio requests pass through a Cloudflare Worker proxy solely for technical execution without storing content or profiles. This relay operates strictly in memory for request fulfillment: no content logs, usage histories, or user profiles are retained. When searching podcasts or resolving links from (Apple, Spotify, Pocket Casts, Overcast), your browser communicates directly with their respective public APIs or pages, governed by their own privacy policies.</p>`,
+                      <p><strong>4. Technical Relay &amp; Third-Party Services</strong><br/>RSS/audio requests pass through a Cloudflare Worker proxy solely for technical execution without storing content or profiles. This relay operates strictly in memory for request fulfillment: no content logs, usage histories, or user profiles are retained. When searching podcasts or resolving links from (Apple, Spotify, Pocket Casts, Overcast), your browser communicates directly with their respective public APIs or pages, governed by their own privacy policies.</p>
+                      <p class="text-[11px] opacity-75 pt-3">Last updated: December 2026</p>`,
         impressumTitle: "Impressum",
         impressumBody: `<p><strong>Service Provider / Content Responsible</strong><br/>HUB | Sales &amp; Consulting<br/>Switzerland (CH) — Canton of Zug</p>
                         <p><strong>Website &amp; Contact</strong><br/>Application: <a href="https://tondepot.hubsales.ch/" target="_blank" rel="noopener noreferrer" class="text-rose-400 underline">https://tondepot.hubsales.ch/</a><br/>Corporate website: <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="text-rose-400 underline">https://www.hubsales.ch</a></p>
-                        <p><strong>Content Statement</strong><br/>TonDepot+ is a technical tool for reading public RSS feeds. It does not host or redistribute audio files and collects no personal data.</p>`
+                        <p><strong>Content Statement</strong><br/>TonDepot+ is a technical tool for reading public RSS feeds. It does not host or redistribute audio files and collects no personal data.</p>
+                        <p class="text-[11px] opacity-75 pt-3">Last updated: December 2026</p>`
       }
     };
 
