@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="el">
+<html lang="el" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,8 +11,15 @@
   <meta property="og:title" content="TonDepot+ | Κατέβασμα Podcast & RSS Audio Downloader" />
   <meta property="og:description" content="Εργαλείο μαζικής λήψης επεισοδίων podcast από δημόσια RSS feeds για προσωπική offline ακρόαση." />
   <meta property="og:url" content="https://tondepot.hubsales.ch/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f43f5e'/%3E%3Cstop offset='100%25' stop-color='%23dc2626'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' d='M16 20a28 28 0 0 1 28 28M16 32a16 16 0 0 1 16 16'/%3E%3Ccircle cx='19' cy='45' r='4.5' fill='%23fff'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' d='M48 26v22m0 0-8-8m8 8 8-8'/%3E%3C/svg%3E" />
+  <!-- Favicon from GitHub repository -->
+  <link rel="icon" type="image/svg+xml" href="./tondepot_favicon.svg" />
+  <link rel="alternate icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f43f5e'/%3E%3Cstop offset='100%25' stop-color='%23dc2626'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' d='M16 20a28 28 0 0 1 28 28M16 32a16 16 0 0 1 16 16'/%3E%3Ccircle cx='19' cy='45' r='4.5' fill='%23fff'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' d='M48 26v22m0 0-8-8m8 8 8-8'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    };
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -70,11 +77,19 @@
       background: linear-gradient(180deg, #ff5b52 0%, #ea352b 100%);
     }
     .apple-btn-glass {
+      background: rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+    }
+    .dark .apple-btn-glass {
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     .apple-btn-glass:hover:not(:disabled) {
+      background: rgba(15, 23, 42, 0.12);
+      border-color: rgba(15, 23, 42, 0.2);
+    }
+    .dark .apple-btn-glass:hover:not(:disabled) {
       background: rgba(255, 255, 255, 0.13);
       border-color: rgba(255, 255, 255, 0.2);
     }
@@ -102,9 +117,12 @@
     .folder-pulse {
       animation: folderPulse 1.4s ease-in-out infinite;
       background: rgba(244, 63, 94, 0.16) !important;
+      color: #e11d48 !important;
+    }
+    .dark .folder-pulse {
       color: #fecdd3 !important;
     }
-    /* Subtle Dark Custom Scrollbar (Global + Popups) */
+    /* Subtle Custom Scrollbar (Global + Popups) */
     * {
       scrollbar-width: thin;
       scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
@@ -123,12 +141,63 @@
     *::-webkit-scrollbar-thumb:hover {
       background-color: rgba(248, 113, 113, 0.65);
     }
+    /* Light Mode friendly overrides for slate surfaces */
+    html:not(.dark) body {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    html:not(.dark) header {
+      background-color: rgba(255, 255, 255, 0.85);
+      border-color: #e2e8f0;
+    }
+    html:not(.dark) .text-white {
+      color: #0f172a;
+    }
+    html:not(.dark) .text-slate-100,
+    html:not(.dark) .text-slate-200 {
+      color: #1e293b;
+    }
+    html:not(.dark) .text-slate-300 {
+      color: #334155;
+    }
+    html:not(.dark) .text-slate-400 {
+      color: #475569;
+    }
+    html:not(.dark) .bg-slate-900,
+    html:not(.dark) .bg-slate-900\/90,
+    html:not(.dark) .bg-slate-900\/70 {
+      background-color: #ffffff;
+    }
+    html:not(.dark) .bg-slate-950,
+    html:not(.dark) .bg-slate-950\/70,
+    html:not(.dark) .bg-slate-950\/50 {
+      background-color: #f1f5f9;
+    }
+    html:not(.dark) .border-white\/10,
+    html:not(.dark) .border-slate-800,
+    html:not(.dark) .border-slate-800\/80 {
+      border-color: #e2e8f0;
+    }
+    html:not(.dark) .divide-slate-800\/80 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #e2e8f0;
+    }
+    html:not(.dark) .apple-btn-primary,
+    html:not(.dark) .apple-btn-primary.text-white {
+      color: #ffffff !important;
+    }
+    html:not(.dark) .bg-rose-500.text-white,
+    html:not(.dark) .from-rose-500 .text-white {
+      color: #ffffff !important;
+    }
+    html:not(.dark) .bg-slate-800 {
+      background-color: #e2e8f0;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 antialiased selection:bg-rose-500/30 selection:text-rose-100">
+<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 antialiased selection:bg-rose-500/30 selection:text-rose-100 transition-colors duration-300">
 
   <!-- HEADER -->
-  <header class="w-full border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-30">
+  <header class="w-full border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-30 transition-colors duration-300">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <a href="#" id="logoReset" class="flex items-center gap-3 group">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center shadow-lg shadow-rose-500/25 group-hover:scale-105 transition">
@@ -149,10 +218,32 @@
         </div>
       </a>
 
-      <!-- Minimal Language Switch EN | EL -->
-      <div class="inline-flex items-center rounded-full bg-white/[0.06] border border-white/10 p-0.5 text-xs font-semibold backdrop-blur-md">
-        <button id="langBtnEn" type="button" class="apple-btn px-2.5 py-1 rounded-full cursor-pointer text-slate-400 hover:text-white">EN</button>
-        <button id="langBtnEl" type="button" class="apple-btn apple-btn-primary px-2.5 py-1 rounded-full cursor-pointer text-white">EL</button>
+      <!-- Right controls: 2-state Theme Button + Language Switch EN | EL -->
+      <div class="flex items-center gap-2.5">
+        <!-- 2-State Dark/Light Button (NOT a switch) -->
+        <button
+          id="btnThemeToggle"
+          type="button"
+          aria-label="Toggle Dark/Light Mode"
+          title="Dark / Light Mode"
+          class="apple-btn w-7 h-7 rounded-lg border-[1.5px] border-white bg-neutral-800 text-white flex items-center justify-center cursor-pointer transition-colors"
+        >
+          <!-- Sun icon (shown in Dark Mode) -->
+          <svg id="iconSun" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+          </svg>
+          <!-- Moon icon (shown in Light Mode) -->
+          <svg id="iconMoon" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
+        <!-- Minimal Language Switch EN | EL -->
+        <div class="inline-flex items-center rounded-full bg-white/[0.06] border border-white/10 p-0.5 text-xs font-semibold backdrop-blur-md">
+          <button id="langBtnEn" type="button" class="apple-btn px-2.5 py-1 rounded-full cursor-pointer text-slate-400 hover:text-white">EN</button>
+          <button id="langBtnEl" type="button" class="apple-btn apple-btn-primary px-2.5 py-1 rounded-full cursor-pointer text-white">EL</button>
+        </div>
       </div>
     </div>
   </header>
@@ -174,7 +265,7 @@
           autocomplete="off"
           data-i18n-placeholder="placeholderUrl"
           placeholder="Επικόλλησε RSS/XML, Apple, Spotify, Pocket Casts, Overcast ή όνομα..."
-          class="flex-1 px-4 py-3.5 rounded-full bg-slate-900/90 border border-white/10 focus:border-rose-500/80 focus:ring-2 focus:ring-rose-500/20 outline-none text-sm text-white placeholder-slate-500 shadow-lg shadow-black/20 transition"
+          class="flex-1 px-4 py-3.5 rounded-full bg-slate-900/90 border border-white/10 focus:border-rose-500/80 focus:ring-2 focus:ring-rose-500/20 outline-none text-sm text-white placeholder-slate-500 shadow-lg shadow-black/10 transition"
         />
         <button
           id="btnLoadFeed"
@@ -216,7 +307,7 @@
         <div id="searchResultsList" class="divide-y divide-slate-800/80 max-h-64 overflow-y-auto"></div>
       </div>
 
-      <!-- Status / Toast Banner -->
+      <!-- Status Banner (kept hidden as inline fallback; primary feedback is Toast bottom-right) -->
       <div id="statusBanner" class="hidden max-w-2xl mx-auto mt-4 px-4 py-3 rounded-2xl border text-xs sm:text-sm flex items-center justify-between gap-3">
         <span id="statusBannerText"></span>
         <button id="btnCloseBanner" type="button" class="opacity-70 hover:opacity-100 text-lg leading-none cursor-pointer">&times;</button>
@@ -247,15 +338,15 @@
             </div>
             <div class="rounded-xl bg-slate-950/70 border border-white/10 p-3.5">
               <div class="text-[11px] text-slate-400" data-i18n="statSelected">Επιλεγμένα</div>
-              <div id="statSelected" class="text-2xl font-bold text-rose-400 mt-1">0</div>
+              <div id="statSelected" class="text-2xl font-bold text-rose-500 mt-1">0</div>
             </div>
             <div class="rounded-xl bg-slate-950/70 border border-white/10 p-3.5">
               <div class="text-[11px] text-slate-400" data-i18n="statDone">Ολοκληρωμένα</div>
-              <div id="statDone" class="text-2xl font-bold text-emerald-400 mt-1">0</div>
+              <div id="statDone" class="text-2xl font-bold text-emerald-500 mt-1">0</div>
             </div>
             <div class="rounded-xl bg-slate-950/70 border border-white/10 p-3.5">
               <div class="text-[11px] text-slate-400" data-i18n="statFailed">Αποτυχημένα</div>
-              <div id="statFailed" class="text-2xl font-bold text-rose-400 mt-1">0</div>
+              <div id="statFailed" class="text-2xl font-bold text-rose-500 mt-1">0</div>
             </div>
           </div>
         </div>
@@ -275,11 +366,11 @@
               <button id="btnStart" type="button" disabled class="apple-btn apple-btn-primary px-4 py-2 rounded-full disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold cursor-pointer" data-i18n="start">&#9654; Έναρξη</button>
               <button id="btnPause" type="button" disabled class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full disabled:opacity-40 text-slate-200 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="pause">&#10074;&#10074; Παύση</button>
               <button id="btnResume" type="button" disabled class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full disabled:opacity-40 text-slate-200 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="resume">&#9654; Συνέχεια</button>
-              <button id="btnStop" type="button" disabled class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full disabled:opacity-40 text-rose-300 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="stop">&#9632; Διακοπή</button>
+              <button id="btnStop" type="button" disabled class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full disabled:opacity-40 text-rose-500 dark:text-rose-300 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="stop">&#9632; Διακοπή</button>
               <button id="btnRetryFailed" type="button" disabled class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full disabled:opacity-40 text-slate-200 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="retryFailed">&#8635; Επανάληψη αποτυχημένων</button>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <button id="btnExportPs1" type="button" class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full text-rose-300 text-xs font-semibold cursor-pointer">&#11015; PowerShell (.ps1)</button>
+              <button id="btnExportPs1" type="button" class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full text-rose-500 dark:text-rose-300 text-xs font-semibold cursor-pointer">&#11015; PowerShell (.ps1)</button>
               <button id="btnExportPy" type="button" class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full text-slate-200 text-xs font-semibold cursor-pointer">&#11015; Python (.py)</button>
               <button id="btnExportTxt" type="button" class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full text-slate-300 text-xs font-medium cursor-pointer">&#11015; URLs (.txt)</button>
             </div>
@@ -295,7 +386,7 @@
               <span data-i18n="numberFiles">Αρίθμηση αρχείων</span>
             </label>
             <button id="btnPickFolder" type="button" class="apple-btn apple-btn-glass folder-pulse px-3.5 py-1.5 rounded-full text-slate-200 cursor-pointer" data-i18n="pickFolder">&#128193; Επιλογή φακέλου</button>
-            <span id="folderLabel" class="text-emerald-400 font-medium hidden"></span>
+            <span id="folderLabel" class="text-emerald-500 font-medium hidden"></span>
             <label class="inline-flex items-center gap-2">
               <span data-i18n="delayLabel">Καθυστέρηση:</span>
               <select id="selDelay" class="bg-slate-950 border border-white/10 rounded-full px-3 py-1 text-xs text-slate-200 outline-none">
@@ -339,7 +430,7 @@
             <div class="flex flex-wrap gap-2">
               <button id="btnSelectAll" type="button" class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full text-slate-200 text-xs font-medium cursor-pointer" data-i18n="selectAll">Επιλογή όλων</button>
               <button id="btnDeselectAll" type="button" class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full text-slate-200 text-xs font-medium cursor-pointer" data-i18n="deselectAll">Αποεπιλογή όλων</button>
-              <button id="btnClearHistory" type="button" class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full text-rose-300 text-xs font-medium cursor-pointer" data-i18n="clearHistory">Μηδενισμός ιστορικού</button>
+              <button id="btnClearHistory" type="button" class="apple-btn apple-btn-glass px-3.5 py-2 rounded-full text-rose-500 dark:text-rose-300 text-xs font-medium cursor-pointer" data-i18n="clearHistory">Μηδενισμός ιστορικού</button>
             </div>
           </div>
 
@@ -361,18 +452,15 @@
         <button id="btnFooterPrivacy" type="button" class="hover:text-rose-400 transition cursor-pointer" data-i18n="footerPrivacy">Πολιτική Απορρήτου</button>
       </div>
       <div class="text-slate-300 mt-8">
-        © <span id="currentYear"></span> · <span class="text-white font-semibold">TonDepot<span class="text-rose-500 brand-plus">+</span></span>
+        © <span id="currentYear"></span> · <span class="text-white font-semibold">TonDepot<span class="text-rose-500 brand-plus">+</span></span> / <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="hover:text-rose-400 font-medium transition">HUB | Sales &amp; Consulting</a> / All Rights Reserved.
       </div>
       <div class="text-slate-400 mt-3.5">
         Made with ❤️ in Switzerland, CH
       </div>
-      <div class="text-[11px] text-slate-500 mt-4">
-        Powered by: <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-rose-400 font-medium underline underline-offset-2 transition">HUB | Sales &amp; Consulting</a>
-      </div>
     </div>
   </footer>
 
-  <!-- DISCLAIMER ACCEPTANCE MODAL (before first download/export, NO X button) -->
+  <!-- DISCLAIMER ACCEPTANCE MODAL (before download/export, NO X button) -->
   <div id="disclaimerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
     <div class="bg-slate-900 border border-white/10 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-3">
@@ -426,7 +514,7 @@
       <div class="flex items-start justify-between gap-3">
         <div>
           <h3 class="text-base font-bold text-white" data-i18n="modalTitle">Αποτυχία λήψης στον browser (CORS)</h3>
-          <p id="failureModalSubtitle" class="text-xs text-rose-300 mt-1"></p>
+          <p id="failureModalSubtitle" class="text-xs text-rose-400 mt-1"></p>
         </div>
         <button id="btnCloseFailureModal" type="button" class="text-slate-400 hover:text-white text-xl leading-none px-1 cursor-pointer">&times;</button>
       </div>
@@ -434,7 +522,7 @@
         Οι περισσότεροι servers podcasts μπλοκάρουν την απευθείας λήψη MP3 μέσα από browser. Για 100% σίγουρη λήψη χωρίς CORS block, ακολούθησε τα παρακάτω βήματα:
       </p>
       <ol class="list-decimal list-inside text-xs sm:text-sm text-slate-300 space-y-1.5" data-i18n-html="modalSteps">
-        <li>Πάτησε το κουμπί <strong class="text-rose-300">«PowerShell (.ps1)»</strong> παρακάτω.</li>
+        <li>Πάτησε το κουμπί <strong class="text-rose-400">«PowerShell (.ps1)»</strong> παρακάτω.</li>
         <li>Κάνε <strong>δεξί κλικ</strong> στο αρχείο <code>download_podcast_episodes.ps1</code>.</li>
         <li>Επίλεξε <strong>«Εκτέλεση με PowerShell»</strong> (ή <em>Run with PowerShell</em>).</li>
       </ol>
@@ -449,13 +537,17 @@
     </div>
   </div>
 
+  <!-- TOAST / BUBBLE CONTAINER (bottom-right) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 pointer-events-none max-w-sm w-[calc(100%-2.5rem)] sm:w-auto"></div>
+
   <script>
-    const STORAGE_KEY_DONE = "tondepot_dl_done_v1";
-    const STORAGE_KEY_URL  = "tondepot_dl_url_v1";
-    const STORAGE_KEY_LANG = "tondepot_dl_lang_v1";
+    const STORAGE_KEY_DONE  = "tondepot_dl_done_v1";
+    const STORAGE_KEY_URL   = "tondepot_dl_url_v1";
+    const STORAGE_KEY_LANG  = "tondepot_dl_lang_v1";
+    const STORAGE_KEY_THEME = "tondepot_dl_theme_v1";
     const STORAGE_KEY_TERMS_ACCEPTED = "tondepot_terms_accepted_v1";
 
-    // Cloudflare Worker URL (CORS Proxy)
+    // Cloudflare Worker URL (CORS Proxy) — ΕΠΙΒΕΒΑΙΩΜΕΝΟ
     const WORKER_PROXY_URL = "https://tondepot-cors-proxy.hub-sales-consulting.workers.dev";
 
     const I18N = {
@@ -505,7 +597,7 @@
         folderBrowserUnsupported: "Η επιλογή φακέλου δεν υποστηρίζεται σε αυτόν τον browser (χρησιμοποίησε Chrome/Edge ή εξαγωγή script).",
         modalTitle: "Αποτυχία λήψης στον browser (CORS)",
         modalDesc: "Οι περισσότεροι servers podcasts μπλοκάρουν την απευθείας λήψη MP3 μέσα από browser. Για 100% σίγουρη λήψη χωρίς CORS block, ακολούθησε τα παρακάτω βήματα:",
-        modalSteps: `<li>Πάτησε το κουμπί <strong class="text-rose-300">«PowerShell (.ps1)»</strong> παρακάτω.</li><li>Κάνε <strong>δεξί κλικ</strong> στο αρχείο <code>download_podcast_episodes.ps1</code>.</li><li>Επίλεξε <strong>«Εκτέλεση με PowerShell»</strong> (ή <em>Run with PowerShell</em>).</li>`,
+        modalSteps: `<li>Πάτησε το κουμπί <strong class="text-rose-400">«PowerShell (.ps1)»</strong> παρακάτω.</li><li>Κάνε <strong>δεξί κλικ</strong> στο αρχείο <code>download_podcast_episodes.ps1</code>.</li><li>Επίλεξε <strong>«Εκτέλεση με PowerShell»</strong> (ή <em>Run with PowerShell</em>).</li>`,
         stPending: "Σε αναμονή",
         stDownloading: "Λήψη...",
         stDone: "Ολοκληρώθηκε",
@@ -585,7 +677,7 @@
         folderBrowserUnsupported: "Folder picking is not supported in this browser (use Chrome/Edge or export a script).",
         modalTitle: "Browser download failed (CORS)",
         modalDesc: "Most podcast servers block direct MP3 downloads inside a browser. For 100% reliable downloads without CORS blocks, follow these steps:",
-        modalSteps: `<li>Click <strong class="text-rose-300">“PowerShell (.ps1)”</strong> below.</li><li><strong>Right-click</strong> <code>download_podcast_episodes.ps1</code>.</li><li>Choose <strong>“Run with PowerShell”</strong>.</li>`,
+        modalSteps: `<li>Click <strong class="text-rose-400">“PowerShell (.ps1)”</strong> below.</li><li><strong>Right-click</strong> <code>download_podcast_episodes.ps1</code>.</li><li>Choose <strong>“Run with PowerShell”</strong>.</li>`,
         stPending: "Pending",
         stDownloading: "Downloading...",
         stDone: "Completed",
@@ -622,6 +714,7 @@
     };
 
     let currentLang = localStorage.getItem(STORAGE_KEY_LANG) || "el";
+    let currentTheme = localStorage.getItem(STORAGE_KEY_THEME) || "dark";
     let episodes = [];
     let selectedIds = new Set();
     let doneIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_DONE) || "[]"));
@@ -644,6 +737,72 @@
     const failureModal = $("failureModal");
 
     $("currentYear").textContent = new Date().getFullYear();
+
+    // --- 2-State Theme Toggle (NOT a switch) ---
+    function applyTheme(theme) {
+      currentTheme = theme;
+      localStorage.setItem(STORAGE_KEY_THEME, theme);
+      const htmlEl = document.documentElement;
+      const btn = $("btnThemeToggle");
+      const iconSun = $("iconSun");
+      const iconMoon = $("iconMoon");
+
+      if (theme === "dark") {
+        htmlEl.classList.add("dark");
+        // Dark Mode style: dark square, crisp white border, white sun icon
+        btn.className = "apple-btn w-7 h-7 rounded-lg border-[1.5px] border-white bg-neutral-800 text-white flex items-center justify-center cursor-pointer transition-colors";
+        iconSun.classList.remove("hidden");
+        iconMoon.classList.add("hidden");
+        btn.title = currentLang === "el" ? "Εναλλαγή σε φωτεινό θέμα" : "Switch to Light Mode";
+      } else {
+        htmlEl.classList.remove("dark");
+        // Light Mode style: light square, crisp dark border, dark moon icon
+        btn.className = "apple-btn w-7 h-7 rounded-lg border-[1.5px] border-neutral-900 bg-neutral-100 text-neutral-900 flex items-center justify-center cursor-pointer transition-colors";
+        iconSun.classList.add("hidden");
+        iconMoon.classList.remove("hidden");
+        btn.title = currentLang === "el" ? "Εναλλαγή σε σκοτεινό θέμα" : "Switch to Dark Mode";
+      }
+    }
+
+    $("btnThemeToggle").addEventListener("click", () => {
+      applyTheme(currentTheme === "dark" ? "light" : "dark");
+    });
+
+    // --- Toast / Bubble Notifications (bottom-right, smooth fade-in/out) ---
+    function showToast(msg, type = "info", duration = 3500) {
+      const container = $("toastContainer");
+      if (!container || !msg) return;
+
+      const styles = {
+        info: "border-slate-300 dark:border-white/15 bg-white/95 dark:bg-slate-900/95 text-slate-900 dark:text-slate-100",
+        success: "border-emerald-500/50 bg-emerald-950/95 text-emerald-100",
+        warn: "border-amber-500/50 bg-amber-950/95 text-amber-100",
+        error: "border-rose-500/50 bg-rose-950/95 text-rose-100",
+      };
+
+      const toast = document.createElement("div");
+      toast.className = `pointer-events-auto rounded-2xl border px-4 py-3 text-xs sm:text-sm font-medium shadow-2xl backdrop-blur-md transition-all duration-300 opacity-0 translate-y-3 flex items-center justify-between gap-3 ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span>${escapeHtml(msg)}</span><button type="button" class="opacity-70 hover:opacity-100 text-base leading-none cursor-pointer">&times;</button>`;
+
+      const removeToast = () => {
+        toast.classList.add("opacity-0", "translate-y-3");
+        setTimeout(() => toast.remove(), 300);
+      };
+
+      toast.querySelector("button").addEventListener("click", removeToast);
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("opacity-0", "translate-y-3");
+      });
+
+      setTimeout(removeToast, duration);
+    }
+
+    function showBanner(msg, type = "info") {
+      showToast(msg, type);
+    }
+    $("btnCloseBanner").addEventListener("click", () => statusBanner.classList.add("hidden"));
 
     function syncFolderState() {
       const hasFolder = Boolean(dirHandle);
@@ -750,18 +909,6 @@
 
     $("langBtnEl").addEventListener("click", () => applyLanguage("el"));
     $("langBtnEn").addEventListener("click", () => applyLanguage("en"));
-
-    function showBanner(msg, type = "info") {
-      const styles = {
-        info: "bg-slate-900 border-white/10 text-slate-200",
-        success: "bg-emerald-950/60 border-emerald-700/60 text-emerald-200",
-        warn: "bg-amber-950/60 border-amber-700/60 text-amber-200",
-        error: "bg-rose-950/60 border-rose-700/60 text-rose-200",
-      };
-      statusBanner.className = `max-w-2xl mx-auto mt-4 px-4 py-3 rounded-2xl border text-xs sm:text-sm flex items-center justify-between gap-3 ${styles[type] || styles.info}`;
-      statusBannerText.textContent = msg;
-    }
-    $("btnCloseBanner").addEventListener("click", () => statusBanner.classList.add("hidden"));
 
     document.querySelectorAll("[data-accordion-toggle]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1048,10 +1195,10 @@
       const t = I18N[currentLang];
       const badgeMap = {
         pending: ["bg-slate-800 text-slate-300", t.stPending],
-        downloading: ["bg-rose-600/30 text-rose-300", t.stDownloading],
-        done: ["bg-emerald-600/20 text-emerald-300", t.stDone],
-        failed: ["bg-rose-600/20 text-rose-300", t.stFailed],
-        skipped: ["bg-amber-600/20 text-amber-300", t.stSkipped],
+        downloading: ["bg-rose-600/30 text-rose-400", t.stDownloading],
+        done: ["bg-emerald-600/20 text-emerald-500", t.stDone],
+        failed: ["bg-rose-600/20 text-rose-500", t.stFailed],
+        skipped: ["bg-amber-600/20 text-amber-500", t.stSkipped],
       };
 
       episodesList.innerHTML = "";
@@ -1185,6 +1332,7 @@
       $("btnStop").disabled = true;
       $("progressText").textContent = shouldStop ? I18N[currentLang].stoppedMsg : I18N[currentLang].doneAllMsg;
       if (shouldStop) showBanner(I18N[currentLang].stoppedMsg, "warn");
+      else showBanner(I18N[currentLang].doneAllMsg, "success");
       if (failedCount > 0) {
         openFailureModal(`${failedCount} failed${lastErrorMsg ? ` (${lastErrorMsg})` : ""}`);
       }
@@ -1302,6 +1450,7 @@
     $("btnModalExportTxt")?.addEventListener("click", exportUrlsTxt);
 
     syncFolderState();
+    applyTheme(currentTheme);
     applyLanguage(currentLang);
   </script>
 </body>
