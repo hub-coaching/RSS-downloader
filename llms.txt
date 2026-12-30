@@ -1,0 +1,17 @@
+# TonDepot+
+
+> Universal RSS Audio & Podcast Downloader — free, privacy-first web utility for personal offline listening.
+
+## About
+TonDepot+ (https://tondepot.hubsales.ch/) is a lightweight, bilingual (English / Greek) single-page web application developed by HUB | Sales & Consulting (Switzerland). It reads publicly available RSS 2.0 and Atom podcast feeds and helps users batch-download episodes directly in the browser or export ready-to-run download scripts.
+
+## Key Capabilities
+- **Direct RSS / Atom / XML Parsing:** Paste any public feed URL or upload a local `.xml` file.
+- **Multi-Source Podcast Lookup:** Supports Apple Podcasts links, Spotify Show links, Pocket Casts, Overcast, or plain-text podcast name search.
+- **Batch Browser Downloads:** Uses the File System Access API (Chrome / Edge) with pause, resume, stop, retry failed, and skip-completed history.
+- **Script Exporters:** Generates safe PowerShell (`.ps1`), Python (`.py`), and plain URL list (`.txt`) files for external download managers (Motrix, JDownloader, aria2c).
+- **Privacy-First:** No accounts, no tracking cookies, no analytics. Preferences and completed download history are stored strictly in the user's browser `localStorage`.
+
+## Links
+- Web App: https://tondepot.hubsales.ch/
+- Publisher: https://www.hubsales.ch
