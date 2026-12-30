@@ -56,6 +56,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b302e965737f4ac5be0ccb78e6400d76"}'></script>
+  <!-- End Cloudflare Web Analytics -->
   <style>
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
@@ -155,24 +158,31 @@
     .dark .folder-pulse {
       color: #fecdd3 !important;
     }
-    /* Subtle Custom Scrollbar (Global + Popups) */
+    /* Branded Custom Scrollbar (Global + Popups, Light & Dark aware) */
     * {
       scrollbar-width: thin;
-      scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
+      scrollbar-color: rgba(244, 63, 94, 0.55) rgba(15, 23, 42, 0.05);
+    }
+    .dark * {
+      scrollbar-color: rgba(244, 63, 94, 0.55) rgba(255, 255, 255, 0.04);
     }
     *::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
     *::-webkit-scrollbar-track {
-      background: transparent;
+      background: rgba(15, 23, 42, 0.05);
+      border-radius: 9999px;
+    }
+    .dark *::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
     }
     *::-webkit-scrollbar-thumb {
-      background-color: rgba(100, 116, 139, 0.45);
+      background: linear-gradient(180deg, rgba(244, 63, 94, 0.65), rgba(225, 29, 72, 0.55));
       border-radius: 9999px;
     }
     *::-webkit-scrollbar-thumb:hover {
-      background-color: rgba(248, 113, 113, 0.65);
+      background: linear-gradient(180deg, rgba(244, 63, 94, 0.9), rgba(225, 29, 72, 0.85));
     }
     /* Light Mode friendly overrides for slate surfaces */
     html:not(.dark) body {
@@ -571,6 +581,17 @@
     // Cloudflare Worker URL (CORS Proxy)
     const WORKER_PROXY_URL = "https://tondepot-cors-proxy.hub-sales-consulting.workers.dev";
 
+    // Privacy-first ανώνυμος μετρητής χρήσης (χωρίς cookies, IP ή feed URLs)
+    function trackEvent(eventName) {
+      if (!WORKER_PROXY_URL) return;
+      try {
+        const endpoint = `${WORKER_PROXY_URL.replace(/\/$/, "")}/event?name=${encodeURIComponent(eventName)}`;
+        fetch(endpoint, { method: "POST", keepalive: true }).catch(() => {});
+      } catch {
+        // Σιωπηλή αποτυχία ώστε να μην επηρεάζεται ποτέ η εμπειρία χρήστη
+      }
+    }
+
     const I18N = {
       el: {
         subtitle: "Universal RSS Audio Downloader",
@@ -610,7 +631,7 @@
         modalClose: "Κλείσιμο",
         disclaimerTitle: "Σημαντική Ενημέρωση & Αποδοχή Όρων",
         disclaimerBody: `<p>Η εφαρμογή <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> διαβάζει αποκλειστικά δημόσια διαθέσιμα RSS feeds και προορίζεται αυστηρά για <strong>προσωπική χρήση και offline ακρόαση</strong>.</p>
-                         <p>Όλα τα πνευματικά δικαιώματα (ήχος, τίτλοι, εξώφυλλα) ανήκουν στους αντίστοιχους δημιουργούς. Η εφαρμογή δεν φιλοξενεί ούτε διανέμει αρχεία ήχου.</p>`,
+                         <p>Σεβόμαστε απόλυτα τα πνευματικά δικαιώματα (ήχος, τίτλοι, εξώφυλλα), τα οποία ανήκουν στους αντίστοιχους δημιουργούς. Η εφαρμογή δεν φιλοξενεί ούτε διανέμει αρχεία ήχου και δεν συλλέγει προσωπικά δεδομένα.</p>`,
         disclaimerAccept: "ΑΠΟΔΟΧΗ",
         disclaimerCancel: "ΑΚΥΡΟ",
         folderModalTitle: "Επιλογή φακέλου λήψης",
@@ -642,25 +663,28 @@
         errPrefixFeed: "Σφάλμα feed",
         errPrefixFolder: "Σφάλμα φακέλου",
         howTitle: "Πώς δουλεύει το TonDepot+",
-        howBody: `<p>Το <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> υποστηρίζει <strong>RSS 2.0 & Atom</strong> feeds και πολλαπλές μεθόδους φόρτωσης & λήψης:</p>
-                  <ul class="list-disc list-inside space-y-1">
-                    <li><strong>Αναζήτηση / URL:</strong> Δώσε απευθείας RSS link, Apple Podcasts, Spotify, Pocket Casts, Overcast URL ή απλώς το όνομα του podcast.</li>
-                    <li><strong>Browser Download:</strong> Απευθείας λήψη στον υπολογιστή σου μέσω ασφαλούς Cloudflare Worker proxy.</li>
-                    <li><strong>PowerShell (.ps1) / Python (.py):</strong> Εξαγωγή script για 100% αξιόπιστη μαζική λήψη εκτός browser.</li>
-                    <li><strong>URLs (.txt):</strong> Λίστα links για download managers όπως Motrix, JDownloader ή aria2c.</li>
-                  </ul>`,
+        howBody: `<p>Το <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> είναι ένα ελαφρύ, δωρεάν εργαλείο με σεβασμό στην ιδιωτικότητα και τα πνευματικά δικαιώματα. Διαβάζει <strong>αποκλειστικά δημόσια RSS 2.0 &amp; Atom feeds</strong> και σας βοηθά να αποθηκεύετε επεισόδια στον υπολογιστή σας για <strong>προσωπική offline ακρόαση</strong>.</p>
+                  <ul class="list-disc list-inside space-y-1.5">
+                    <li><strong>Αναζήτηση / URL:</strong> Επικολλήστε ένα απευθείας RSS link, Apple Podcasts, Spotify Show, Pocket Casts, Overcast URL, ή απλώς το όνομα του podcast (ή ανεβάστε τοπικό αρχείο <code>.xml</code>).</li>
+                    <li><strong>Browser Download (Chrome / Edge):</strong> Επιλέξτε φάκελο στον υπολογιστή σας και κατεβάστε τα επεισόδια μαζικά με παύση, συνέχεια, διακοπή και παράλειψη ολοκληρωμένων.</li>
+                    <li><strong>PowerShell (.ps1) / Python (.py):</strong> Εξάγετε έτοιμο script για 100% αξιόπιστη μαζική λήψη εκτός browser (ιδανικό αν κάποιος server μπλοκάρει CORS).</li>
+                    <li><strong>URLs (.txt):</strong> Λίστα συνδέσμων για εξωτερικούς download managers (π.χ. Motrix, JDownloader 2, <code>aria2c</code>).</li>
+                  </ul>
+                  <p class="text-[11px] opacity-80 pt-1"><strong>Σημείωση:</strong> Το TonDepot+ δεν φιλοξενεί, δεν μετατρέπει και δεν αναδιανέμει περιεχόμενο — επεξεργάζεται μόνο δημόσιους συνδέσμους RSS που δίνει ο ίδιος ο χρήστης.</p>`,
         termsTitle: "Όροι Χρήσης",
-        termsBody: `<p><strong>1. Φύση &amp; Σκοπός της Υπηρεσίας</strong><br/>Η εφαρμογή <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong>, η οποία παρέχεται από την <em>HUB | Sales &amp; Consulting</em>, αποτελεί ένα τεχνικό εργαλείο που διαβάζει αποκλειστικά δημόσια διαθέσιμα RSS/Atom feeds. Προορίζεται αυστηρά για <strong>προσωπική, μη εμπορική χρήση και offline ακρόαση</strong>.</p>
-                    <p><strong>2. Πνευματικά Δικαιώματα (Copyright)</strong><br/>Όλα τα πνευματικά δικαιώματα (ηχητικά αρχεία, τίτλοι, περιγραφές, εξώφυλλα) ανήκουν αποκλειστικά στους αντίστοιχους δημιουργούς και εκδότες. Το TonDepot+ <strong>δεν φιλοξενεί, δεν αποθηκεύει, δεν τροποποιεί και δεν αναδιανέμει</strong> αρχεία ήχου.</p>
-                    <p><strong>3. Ευθύνη Χρήστη</strong><br/>Ο χρήστης φέρει την αποκλειστική ευθύνη να διασφαλίζει ότι η χρήση και η λήψη οποιουδήποτε περιεχομένου συμμορφώνεται με την ισχύουσα νομοθεσία και τους όρους χρήσης του εκάστοτε δημιουργού ή πλατφόρμας.</p>
-                    <p><strong>4. Περιορισμός Ευθύνης</strong><br/>Η εφαρμογή παρέχεται «ως έχει» (<em>as is</em>) χωρίς καμία ρητή ή σιωπηρή εγγύηση ως προς τη διαθεσιμότητα, την ακρίβεια ή τη συνέχεια λειτουργίας τρίτων RSS feeds, servers ή δικτυακών υπηρεσιών.</p>
-                    <p><strong>5. Εφαρμοστέο Δίκαιο</strong><br/>Οι παρόντες όροι διέπονται από το Ελβετικό Δίκαιο (Switzerland, CH).</p>`,
+        termsBody: `<p><strong>1. Φύση &amp; Σκοπός της Υπηρεσίας</strong><br/>Η εφαρμογή <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong>, που αναπτύχθηκε από την <em>HUB | Sales &amp; Consulting</em> (Ελβετία), αποτελεί ένα τεχνικό εργαλείο ανάγνωσης αποκλειστικά <strong>δημόσια διαθέσιμων</strong> RSS/Atom feeds. Προορίζεται αυστηρά για <strong>προσωπική, μη εμπορική χρήση και offline ακρόαση</strong>.</p>
+                    <p><strong>2. Σεβασμός Πνευματικών Δικαιωμάτων (Swiss CopA / URG)</strong><br/>Σεβόμαστε απόλυτα τα πνευματικά δικαιώματα των δημιουργών, εκδοτών και πλατφορμών, σύμφωνα με τον Ελβετικό Νόμο περί Πνευματικής Ιδιοκτησίας (<em>CopA / URG</em>) και το διεθνές δίκαιο. Όλα τα δικαιώματα (ηχητικά αρχεία, τίτλοι, περιγραφές, εξώφυλλα) ανήκουν αποκλειστικά στους νόμιμους κατόχους τους. Το TonDepot+ <strong>δεν φιλοξενεί, δεν αποθηκεύει σε διακομιστές, δεν τροποποιεί και δεν αναδιανέμει</strong> κανένα αρχείο ήχου. Επιπλέον, για τον λόγο αυτό, η εφαρμογή λειτουργεί τοπικά στον browser σας και <strong>δεν συλλέγει προσωπικά δεδομένα</strong> των χρηστών.</p>
+                    <p><strong>3. Υποχρεώσεις &amp; Ευθύνη Χρήστη</strong><br/>Απαγορεύεται οποιαδήποτε εμπορική εκμετάλλευση, δημόσια αναπαραγωγή ή αναδιανομή περιεχομένου που αποκτήθηκε μέσω του εργαλείου χωρίς την άδεια του δημιουργού. Ο χρήστης φέρει την αποκλειστική ευθύνη να διασφαλίζει ότι η χρήση της εφαρμογής συμμορφώνεται με τη νομοθεσία της χώρας του και τους όρους χρήσης του εκάστοτε παρόχου περιεχομένου.</p>
+                    <p><strong>4. Περιορισμός Ευθύνης</strong><br/>Η εφαρμογή παρέχεται δωρεάν «ως έχει» (<em>as is</em>), χωρίς καμία ρητή ή σιωπηρή εγγύηση ως προς τη διαθεσιμότητα, την ακρίβεια ή τη συνέχεια λειτουργίας τρίτων RSS feeds, servers ή δικτυακών υπηρεσιών.</p>
+                    <p><strong>5. Εφαρμοστέο Δίκαιο &amp; Δικαιοδοσία</strong><br/>Οι παρόντες όροι διέπονται από το <strong>Ελβετικό Δίκαιο</strong> (Switzerland, CH). Αρμόδια για τυχόν διαφορές είναι τα δικαστήρια της Ελβετίας (Καντόνι Zug).</p>
+                    <p class="text-[11px] opacity-75">Τελευταία ενημέρωση: Δεκέμβριος 2026</p>`,
         privacyTitle: "Πολιτική Απορρήτου",
-        privacyBody: `<p><strong>1. Μηδενική Συλλογή Προσωπικών Δεδομένων</strong><br/>Το <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> σέβεται απόλυτα την ιδιωτικότητά σας. Δεν απαιτεί δημιουργία λογαριασμού και <strong>δεν χρησιμοποιεί cookies παρακολούθησης, trackers ή εργαλεία analytics</strong>.</p>
-                      <p><strong>2. Τοπική Αποθήκευση (Local Storage)</strong><br/>Οι προτιμήσεις σας (επιλεγμένη γλώσσα, αποδοχή όρων και ιστορικό ολοκληρωμένων λήψεων) αποθηκεύονται <strong>αποκλειστικά τοπικά</strong> στον browser σας (<code>localStorage</code>) και δεν μεταδίδονται σε κανέναν διακομιστή μας.</p>
-                      <p><strong>3. Τεχνική Διαμεσολάβηση (CORS Proxy)</strong><br/>Για την παράκαμψη των τεχνικών περιορισμών CORS των browsers, τα αιτήματα προς δημόσια RSS feeds και αρχεία ήχου διέρχονται μέσω Cloudflare Worker proxy. Η διαμεσολάβηση αυτή πραγματοποιείται αποκλειστικά για την τεχνική εκτέλεση του αιτήματος και δεν τηρείται ιστορικό περιεχομένου ή προσωπικό προφίλ χρηστών.</p>
-                      <p><strong>4. Υπηρεσίες Τρίτων</strong><br/>Κατά την αναζήτηση podcast ή την ανάγνωση links από Spotify / Apple Podcasts / Pocket Casts / Overcast, ο browser σας επικοινωνεί απευθείας με τα αντίστοιχα δημόσια APIs ή σελίδες, τα οποία διέπονται από τις δικές τους πολιτικές απορρήτου.</p>
-                      <p><strong>5. Επικοινωνία</strong><br/>Για οποιαδήποτε ερώτηση σχετικά με τους Όρους ή το Απόρρητο, μπορείτε να επισκεφθείτε τη σελίδα <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="text-rose-400 underline">www.hubsales.ch</a>.</p>`
+        privacyBody: `<p><strong>1. Μηδενική Συλλογή Προσωπικών Δεδομένων (nFADP / FADP)</strong><br/>Ως υπηρεσία με έδρα την Ελβετία, το <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> συμμορφώνεται πλήρως με τον Ελβετικό Ομοσπονδιακό Νόμο περί Προστασίας Δεδομένων (<strong>nFADP / FADP — SR 235.1</strong>). Σεβόμενοι την ιδιωτικότητά σας και τα πνευματικά δικαιώματα, <strong>δεν συλλέγουμε, δεν αποθηκεύουμε και δεν επεξεργαζόμαστε κανένα προσωπικό δεδομένο</strong>. Δεν απαιτείται λογαριασμός και <strong>δεν χρησιμοποιούμε cookies παρακολούθησης, trackers ή εργαλεία analytics</strong>.</p>
+                      <p><strong>2. Τοπική Αποθήκευση (Local Storage)</strong><br/>Οι ρυθμίσεις σας (γλώσσα, θέμα Dark/Light, αποδοχή όρων και ιστορικό ολοκληρωμένων λήψεων) αποθηκεύονται <strong>αποκλειστικά τοπικά</strong> στον browser σας (<code>localStorage</code>). Τα δεδομένα αυτά δεν φεύγουν ποτέ από τη συσκευή σας και μπορείτε να τα διαγράψετε ανά πάσα στιγμή.</p>
+                      <p><strong>3. Τεχνική Διαμεσολάβηση (CORS Proxy)</strong><br/>Για την παράκαμψη των τεχνικών περιορισμών CORS των browsers, τα αιτήματα προς δημόσια RSS feeds και αρχεία ήχου διέρχονται μέσω Cloudflare Worker proxy. Η διαμεσολάβηση γίνεται <strong>αποκλειστικά στη μνήμη για την τεχνική εκτέλεση του αιτήματος</strong>: δεν τηρούνται αρχεία καταγραφής περιεχομένου (content logs), ούτε ιστορικό χρήσης ή προσωπικά προφίλ χρηστών.</p>
+                      <p><strong>4. Υπηρεσίες Τρίτων</strong><br/>Κατά την αναζήτηση podcast ή την ανάγνωση συνδέσμων από Spotify, Apple Podcasts, Pocket Casts ή Overcast, ο browser σας επικοινωνεί απευθείας με τα αντίστοιχα δημόσια APIs ή σελίδες, τα οποία διέπονται από τις δικές τους πολιτικές απορρήτου.</p>
+                      <p><strong>5. Επικοινωνία</strong><br/>Για οποιαδήποτε ερώτηση σχετικά με τους Όρους Χρήσης, τα πνευματικά δικαιώματα ή την προστασία δεδομένων, επικοινωνήστε μαζί μας μέσω <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="text-rose-400 underline">www.hubsales.ch</a>.</p>
+                      <p class="text-[11px] opacity-75">Τελευταία ενημέρωση: Δεκέμβριος 2026</p>`
       },
       en: {
         subtitle: "Universal RSS Audio Downloader",
@@ -700,7 +724,7 @@
         modalClose: "Close",
         disclaimerTitle: "Important Notice & Acceptance of Terms",
         disclaimerBody: `<p><strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> exclusively reads publicly available RSS feeds and is intended strictly for <strong>personal use and offline listening</strong>.</p>
-                         <p>All copyrights (audio, titles, artwork) belong to their respective creators. This application does not host or redistribute audio files.</p>`,
+                         <p>We strictly respect all copyrights (audio, titles, artwork), which belong to their respective creators. This app does not host or redistribute audio files and collects zero personal data.</p>`,
         disclaimerAccept: "ACCEPT",
         disclaimerCancel: "Cancel",
         folderModalTitle: "Choose download folder",
@@ -732,25 +756,28 @@
         errPrefixFeed: "Feed error",
         errPrefixFolder: "Folder error",
         howTitle: "How TonDepot+ Works",
-        howBody: `<p><strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> supports <strong>RSS 2.0 & Atom</strong> feeds with multiple loading & download methods:</p>
-                  <ul class="list-disc list-inside space-y-1">
-                    <li><strong>Search / URL:</strong> Paste a direct RSS URL, Apple Podcasts, Spotify, Pocket Casts, Overcast link, or simply search by name.</li>
-                    <li><strong>Browser Download:</strong> Direct download to your folder via a secure Cloudflare Worker proxy.</li>
-                    <li><strong>PowerShell (.ps1) / Python (.py):</strong> Export a ready-to-run script for reliable batch downloads.</li>
-                    <li><strong>URLs (.txt):</strong> Plain link list for download managers like Motrix, JDownloader, or aria2c.</li>
-                  </ul>`,
+        howBody: `<p><strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> is a lightweight, free utility built with respect for privacy and copyright. It reads <strong>only public RSS 2.0 &amp; Atom feeds</strong> and helps you save episodes locally for <strong>personal offline listening</strong>.</p>
+                  <ul class="list-disc list-inside space-y-1.5">
+                    <li><strong>Search / URL:</strong> Paste a direct RSS URL, Apple Podcasts, Spotify Show, Pocket Casts, or Overcast link, search by name, or upload a local <code>.xml</code> file.</li>
+                    <li><strong>Browser Download (Chrome / Edge):</strong> Pick a local folder and batch-download episodes with pause, resume, stop, and skip-completed history.</li>
+                    <li><strong>PowerShell (.ps1) / Python (.py):</strong> Export a ready-to-run script for 100% reliable batch downloads outside the browser (ideal if a server blocks CORS).</li>
+                    <li><strong>URLs (.txt):</strong> Plain link list for external download managers (e.g. Motrix, JDownloader 2, <code>aria2c</code>).</li>
+                  </ul>
+                  <p class="text-[11px] opacity-80 pt-1"><strong>Note:</strong> TonDepot+ does not host, convert, or redistribute content — it solely processes public RSS links provided by the user.</p>`,
         termsTitle: "Terms of Use",
-        termsBody: `<p><strong>1. Nature &amp; Purpose of the Service</strong><br/><strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong>, provided by <em>HUB | Sales &amp; Consulting</em>, is a technical utility that reads publicly available RSS/Atom feeds. It is intended strictly for <strong>personal, non-commercial use and offline listening</strong>.</p>
-                    <p><strong>2. Intellectual Property (Copyright)</strong><br/>All copyrights (audio files, titles, descriptions, artwork) belong solely to their respective creators and publishers. TonDepot+ <strong>does not host, store, modify, or redistribute</strong> audio files.</p>
-                    <p><strong>3. User Responsibility</strong><br/>Users are solely responsible for ensuring that their use and downloading of any content complies with applicable laws and the terms of service of the respective creator or platform.</p>
-                    <p><strong>4. Limitation of Liability</strong><br/>The application is provided “as is” without any express or implied warranty regarding the availability, accuracy, or continuity of third-party RSS feeds, servers, or network services.</p>
-                    <p><strong>5. Governing Law</strong><br/>These terms are governed by the laws of Switzerland (CH).</p>`,
+        termsBody: `<p><strong>1. Nature &amp; Purpose of the Service</strong><br/><strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong>, developed by <em>HUB | Sales &amp; Consulting</em> (Switzerland), is a technical utility that reads exclusively <strong>publicly available</strong> RSS/Atom feeds. It is intended strictly for <strong>personal, non-commercial use and offline listening</strong>.</p>
+                    <p><strong>2. Respect for Intellectual Property (Swiss CopA / URG)</strong><br/>We strictly respect the copyrights of creators, publishers, and platforms in accordance with the Swiss Federal Act on Copyright and Related Rights (<em>CopA / URG</em>) and international law. All rights (audio files, titles, descriptions, artwork) belong solely to their rightful owners. TonDepot+ <strong>does not host, store on servers, modify, or redistribute</strong> any audio files. Furthermore, for this reason, the application operates locally in your browser and <strong>collects no personal user data</strong>.</p>
+                    <p><strong>3. User Responsibility</strong><br/>Any commercial exploitation, public performance, or redistribution of content obtained via this tool without the creator's permission is prohibited. Users are solely responsible for ensuring compliance with applicable local laws and the terms of the respective content provider.</p>
+                    <p><strong>4. Limitation of Liability</strong><br/>The application is provided free of charge “as is,” without any express or implied warranty regarding the availability, accuracy, or continuity of third-party RSS feeds, servers, or network services.</p>
+                    <p><strong>5. Governing Law &amp; Jurisdiction</strong><br/>These terms are governed by the <strong>laws of Switzerland</strong> (CH). Any disputes shall be subject to the exclusive jurisdiction of the courts of Switzerland (Canton of Zug).</p>
+                    <p class="text-[11px] opacity-75">Last updated: December 2026</p>`,
         privacyTitle: "Privacy Policy",
-        privacyBody: `<p><strong>1. Zero Personal Data Collection</strong><br/><strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> respects your privacy. It requires no user account and <strong>uses no tracking cookies, trackers, or analytics tools</strong>.</p>
-                      <p><strong>2. Local Storage</strong><br/>Your preferences (language, terms acceptance, and completed download history) are stored <strong>locally only</strong> in your browser (<code>localStorage</code>) and are never sent to our servers.</p>
-                      <p><strong>3. Technical Proxy (CORS Proxy)</strong><br/>To bypass browser CORS restrictions, requests to public RSS feeds and audio files are routed through a Cloudflare Worker proxy solely for technical fulfillment without storing user profiles or content logs.</p>
-                      <p><strong>4. Third-Party Services</strong><br/>When searching podcasts or resolving Spotify / Apple Podcasts / Pocket Casts / Overcast links, your browser communicates directly with their public APIs or pages, governed by their respective privacy policies.</p>
-                      <p><strong>5. Contact</strong><br/>For any questions regarding these Terms or Privacy Policy, please visit <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="text-rose-400 underline">www.hubsales.ch</a>.</p>`
+        privacyBody: `<p><strong>1. Zero Personal Data Collection (nFADP / FADP)</strong><br/>As a Switzerland-based service, <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> fully complies with the Swiss Federal Act on Data Protection (<strong>nFADP / FADP — SR 235.1</strong>). Respecting both your privacy and copyright law, <strong>we do not collect, store, or process any personal data</strong>. No user account is required, and <strong>we use no tracking cookies, trackers, or analytics tools</strong>.</p>
+                      <p><strong>2. Local Storage</strong><br/>Your preferences (language, Dark/Light theme, terms acceptance, and completed download history) are stored <strong>locally only</strong> in your browser (<code>localStorage</code>). This data never leaves your device and can be cleared at any time.</p>
+                      <p><strong>3. Technical Proxy (CORS Proxy)</strong><br/>To bypass browser CORS restrictions, requests to public RSS feeds and audio files are routed through a Cloudflare Worker proxy. This relay operates <strong>solely in memory for technical fulfillment</strong>: no content logs, usage histories, or user profiles are retained.</p>
+                      <p><strong>4. Third-Party Services</strong><br/>When searching podcasts or resolving Spotify, Apple Podcasts, Pocket Casts, or Overcast links, your browser communicates directly with their public APIs or pages, governed by their respective privacy policies.</p>
+                      <p><strong>5. Contact</strong><br/>For any questions regarding these Terms of Use, copyright, or data protection, please contact us via <a href="https://www.hubsales.ch" target="_blank" rel="noopener noreferrer" class="text-rose-400 underline">www.hubsales.ch</a>.</p>
+                      <p class="text-[11px] opacity-75">Last updated: December 2026</p>`
       }
     };
 
@@ -1133,6 +1160,7 @@
       try {
         const res = await fetchWithProxy(url);
         const xmlText = await res.text();
+        trackEvent("load_feed");
         parseAndLoadXml(xmlText);
       } catch (err) {
         showToast(`${I18N[currentLang].errPrefixFeed}: ${err.message || err}`, "error");
@@ -1288,6 +1316,7 @@
         showToast(I18N[currentLang].noSelection, "warn");
         return;
       }
+      trackEvent("start_download");
       isRunning = true; isPaused = false; shouldStop = false;
       $("btnStart").disabled = true;
       $("btnPause").disabled = false;
@@ -1369,7 +1398,6 @@
       updateStats();
     }
 
-    // Single-source folder gate for playback/retry controls
     $("accControls").addEventListener("click", (e) => {
       if (!window.showDirectoryPicker || dirHandle) return;
       const targetBtn = e.target.closest("button");
@@ -1425,6 +1453,7 @@
       return sel.length ? sel : episodes;
     }
     function exportPowerShellScript() {
+      trackEvent("export_ps1");
       const list = getSelectedOrAll();
       const folder = escapeScriptString(sanitizeFilename(currentFeedTitle));
       const lines = [
@@ -1435,6 +1464,7 @@
       downloadTextFile("download_podcast_episodes.ps1", lines.join("\r\n"));
     }
     function exportPythonScript() {
+      trackEvent("export_py");
       const list = getSelectedOrAll();
       const folder = JSON.stringify(sanitizeFilename(currentFeedTitle));
       const items = list.map(ep => `    (${JSON.stringify(ep.audioUrl)}, ${JSON.stringify(getFilename(ep))}),`).join("\n");
@@ -1442,6 +1472,7 @@
       downloadTextFile("download_podcast_episodes.py", py);
     }
     function exportUrlsTxt() {
+      trackEvent("export_txt");
       downloadTextFile("podcast_urls.txt", getSelectedOrAll().map(ep => ep.audioUrl).join("\n"));
     }
 
