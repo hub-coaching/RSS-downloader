@@ -47,12 +47,8 @@
   <!-- Favicon from GitHub repository -->
   <link rel="icon" type="image/svg+xml" href="./tondepot_favicon.svg" />
   <link rel="shortcut icon" href="./tondepot_favicon.svg" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-    };
-  </script>
+  <!-- Local compiled Tailwind CSS -->
+  <link rel="stylesheet" href="./styles.css" />
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b302e965737f4ac5be0ccb78e6400d76"}'></script>
   <!-- End Cloudflare Web Analytics -->
@@ -306,8 +302,7 @@
     html:not(.dark) .apple-btn-primary.text-white {
       color: #ffffff !important;
     }
-    html:not(.dark) .bg-rose-500.text-white,
-    html:not(.dark) .from-rose-500 .text-white {
+    html:not(.dark) .bg-rose-500.text-white {
       color: #ffffff !important;
     }
     html:not(.dark) .bg-slate-800 {
@@ -422,7 +417,7 @@
 
     <!-- FEED HEADER INFO -->
     <section id="feedMetaCard" class="hidden reveal-section rounded-2xl bg-slate-900/70 border border-white/10 p-4 flex items-center gap-4">
-      <img id="feedArtwork" src="https://placehold.co/64x64/1e293b/f43f5e?text=RSS" onerror="this.src='https://placehold.co/64x64/1e293b/f43f5e?text=RSS'" alt="Artwork" class="w-14 h-14 rounded-xl object-cover border border-white/10 shrink-0 bg-slate-800" />
+      <img id="feedArtwork" src="./tondepot_favicon.svg" onerror="this.onerror=null;this.src='./tondepot_favicon.svg';" alt="Artwork" class="w-14 h-14 rounded-xl object-cover border border-white/10 shrink-0 bg-slate-800" />
       <div class="min-w-0 flex-1">
         <h2 id="feedTitle" class="text-sm sm:text-base font-bold text-white truncate"></h2>
         <p id="feedDesc" class="text-xs text-slate-400 line-clamp-2 mt-0.5"></p>
@@ -596,7 +591,7 @@
         Δεν έχεις επιλέξει ακόμα φάκελο αποθήκευσης. Επίλεξε φάκελο για να συνεχίσεις στην αποδοχή όρων και στην έναρξη της λήψης.
       </p>
       <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-800">
-        <button id="btnCancelFolderModal" type="button" class="apple-btn apple-btn-glass px-4 py-2 rounded-full text-slate-300 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="disclaimerCancel">Ακύρωση</button>
+        <button id="btnCancelFolderModal" type="button" class="apple-btn apple-btn-glass px-4 py-2 rounded-full text-slate-300 text-xs sm:text-sm font-medium cursor-pointer" data-i18n="disclaimerCancel">ΑΚΥΡΟ</button>
         <button id="btnConfirmPickFolder" type="button" class="apple-btn apple-btn-primary px-5 py-2 rounded-full text-white text-xs sm:text-sm font-semibold cursor-pointer" data-i18n="pickFolder">📁 Επιλογή φακέλου</button>
       </div>
     </div>
@@ -756,7 +751,7 @@
                     <p><strong>5. Εφαρμοστέο Δίκαιο &amp; Δικαιοδοσία</strong><br/>Οι παρόντες όροι διέπονται από το <strong>Ελβετικό Δίκαιο</strong> (Switzerland, CH). Αρμόδια για τυχόν διαφορές είναι τα δικαστήρια της Ελβετίας (Καντόνι Zug).</p>
                     <p class="text-[11px] opacity-75 pt-3">Τελευταία ενημέρωση: Δεκέμβριος 2026</p>`,
         privacyTitle: "Πολιτική Απορρήτου",
-        privacyBody: `<p><strong>1. Μηδενική Συλλογή Προσωπικών Δεδομένων (nFADP / FADP)</strong><br/>Ως υπηρεσία με έδρα την Ελβετία, το <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> συμμορφώνεται πλήρως με τον Ελβετικό Ομοσπονδιακό Νόμο περί Προστασίας Δεδομένων (<strong>nFADP / FADP — SR 235.1</strong>). Σεβόμενοι την ιδιωτικότητά σας και τα πνευματικά δικαιώματα, δεν συλλέγουμε, δεν αποθηκεύουμε και δεν επεξεργαζόμαστε κανένα προσωπικό δεδομένο. Δεν απαιτείται λογαριασμός και δεν χρησιμοποιούμε cookies παρακολούθησης, trackers ή εργαλεία analytics.</p>
+        privacyBody: `<p><strong>1. Μηδενική Συλλογή Προσωπικών Δεδομένων (nFADP / FADP)</strong><br/>Ως υπηρεσία με έδρα την Ελβετία, το <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> συμμορφώνεται πλήρως με τον Ελβετικό Ομοσπονδιακό Νόμο περί Προστασίας Δεδομένων (<strong>nFADP / FADP — SR 235.1</strong>). Σεβόμενοι την ιδιωτικότητά σας και τα πνευματικά δικαιώματα, δεν συλλέγουμε, δεν αποθηκεύουμε και δεν επεξεργαζόμαστε κανένα προσωπικό δεδομένο. Δεν απαιτείται λογαριασμός και δεν χρησιμοποιούμε cookies παρακολούθησης, trackers ή εργαλεία analytics τρίτων / παρακολούθησης.</p>
                       <p><strong>2. GDPR &amp; CCPA/CPRA (EU/EEA, UK &amp; California)</strong><br/>Η υπηρεσία δεν πραγματοποιεί εμπορική πώληση ή διαμοιρασμό προσωπικών δεδομένων (no sale/sharing) και δεν εκτελεί διαφημιστικό profiling. Τα ανώνυμα συγκεντρωτικά στατιστικά (Cloudflare Web Analytics &amp; μετρητές χωρίς IP/cookies) βασίζονται σε έννομο συμφέρον ασφάλειας και αξιοπιστίας (GDPR Art. 6(1)(f)).</p>
                       <p><strong>3. Τοπική Αποθήκευση (Local Storage)</strong><br/>Οι ρυθμίσεις σας (γλώσσα, θέμα Dark/Light, αποδοχή όρων και ιστορικό ολοκληρωμένων λήψεων) αποθηκεύονται αποκλειστικά τοπικά στον browser σας (<code>localStorage</code>). Τα δεδομένα αυτά δεν φεύγουν ποτέ από τη συσκευή σας και μπορείτε να τα διαγράψετε ανά πάσα στιγμή.</p>
                       <p><strong>4. Τεχνική Διαμεσολάβηση &amp; Υπηρεσίες Τρίτων</strong><br/>Τα αιτήματα RSS/audio διέρχονται μέσω Cloudflare Worker proxy μόνο για τεχνική εκτέλεση χωρίς αποθήκευση περιεχομένου ή προφίλ. Η διαμεσολάβηση γίνεται αποκλειστικά στη μνήμη για την τεχνική εκτέλεση του αιτήματος: δεν τηρούνται αρχεία καταγραφής περιεχομένου (content logs), ούτε ιστορικό χρήσης ή προσωπικά προφίλ χρηστών. Κατά την αναζήτηση podcast ή την ανάγνωση συνδέσμων από (Apple, Spotify, Pocket Casts, Overcast) ο browser σας επικοινωνεί απευθείας με τα αντίστοιχα δημόσια APIs ή σελίδες, τα οποία διέπονται από τις δικές τους πολιτικές απορρήτου.</p>
@@ -808,7 +803,7 @@
         disclaimerBody: `<p><strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> exclusively reads publicly available RSS feeds and is intended strictly for <strong>personal use and offline listening</strong>.</p>
                          <p>We strictly respect all copyrights (audio, titles, artwork), which belong to their respective creators. This app does not host or redistribute audio files and collects zero personal data.</p>`,
         disclaimerAccept: "ACCEPT",
-        disclaimerCancel: "Cancel",
+        disclaimerCancel: "CANCEL",
         folderModalTitle: "Choose download folder",
         folderModalBody: "No download folder has been selected yet. Choose a folder to continue to the terms acceptance and start downloading.",
         folderBrowserUnsupported: "Folder picking is not supported in this browser (use Chrome/Edge or export a script).",
@@ -854,7 +849,7 @@
                     <p><strong>5. Governing Law &amp; Jurisdiction</strong><br/>These terms are governed by the <strong>laws of Switzerland</strong> (CH). Any disputes shall be subject to the exclusive jurisdiction of the courts of Switzerland (Canton of Zug).</p>
                     <p class="text-[11px] opacity-75 pt-3">Last updated: December 2026</p>`,
         privacyTitle: "Privacy Policy",
-        privacyBody: `<p><strong>1. Zero Personal Data Collection (nFADP / FADP)</strong><br/>As a Switzerland-based service, <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> fully complies with the Swiss Federal Act on Data Protection (<strong>nFADP / FADP — SR 235.1</strong>). Respecting both your privacy and copyright law, we do not collect, store, or process any personal data. No user account is required, and we use no tracking cookies, trackers, or analytics tools.</p>
+        privacyBody: `<p><strong>1. Zero Personal Data Collection (nFADP / FADP)</strong><br/>As a Switzerland-based service, <strong>TonDepot<span class="text-rose-500 brand-plus">+</span></strong> fully complies with the Swiss Federal Act on Data Protection (<strong>nFADP / FADP — SR 235.1</strong>). Respecting both your privacy and copyright law, we do not collect, store, or process any personal data. No user account is required, and we use no tracking cookies, trackers, or third-party tracking analytics tools.</p>
                       <p><strong>2. GDPR &amp; CCPA/CPRA (EU/EEA, UK &amp; California)</strong><br/>This service does not sell or share personal data (no sale/sharing) and performs no advertising profiling. Anonymous aggregate statistics (Cloudflare Web Analytics &amp; IP/cookie-free counters) are based on legitimate interest in security and reliability (GDPR Art. 6(1)(f)).</p>
                       <p><strong>3. Local Storage</strong><br/>Your preferences (language, Dark/Light theme, terms acceptance, and completed download history) are stored exclusively locally in your browser (<code>localStorage</code>). This data never leaves your device and can be cleared at any time.</p>
                       <p><strong>4. Technical Relay &amp; Third-Party Services</strong><br/>RSS/audio requests pass through a Cloudflare Worker proxy solely for technical execution without storing content or profiles. This relay operates strictly in memory for request fulfillment: no content logs, usage histories, or user profiles are retained. When searching podcasts or resolving links from (Apple, Spotify, Pocket Casts, Overcast), your browser communicates directly with their respective public APIs or pages, governed by their own privacy policies.</p>
@@ -1222,7 +1217,7 @@
           btn.type = "button";
           btn.className = "w-full flex items-center gap-3 p-2.5 hover:bg-slate-800/70 transition text-left cursor-pointer";
           btn.innerHTML = `
-            <img src="${item.artworkUrl60 || 'https://placehold.co/48x48/1e293b/f43f5e?text=RSS'}" class="w-10 h-10 rounded-lg object-cover shrink-0 bg-slate-800" />
+            <img src="${item.artworkUrl60 || './tondepot_favicon.svg'}" onerror="this.onerror=null;this.src='./tondepot_favicon.svg';" class="w-10 h-10 rounded-lg object-cover shrink-0 bg-slate-800" />
             <div class="min-w-0 flex-1">
               <div class="text-xs sm:text-sm font-semibold text-white truncate">${escapeHtml(item.collectionName || "")}</div>
               <div class="text-[11px] text-slate-400 truncate">${escapeHtml(item.artistName || "")}</div>
@@ -1266,7 +1261,7 @@
       const desc = (channel.querySelector("description, subtitle")?.textContent || "").replace(/<[^>]+>/g, "").trim();
       const img = channel.querySelector("image url")?.textContent?.trim() ||
                   channel.querySelector("image")?.getAttribute("href") ||
-                  "https://placehold.co/64x64/1e293b/f43f5e?text=RSS";
+                  "./tondepot_favicon.svg";
 
       $("feedTitle").textContent = currentFeedTitle;
       $("feedDesc").textContent = desc;
@@ -1305,8 +1300,12 @@
       return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
+    // PowerShell double-quoted string escaping (backtick escape)
     function escapeScriptString(s) {
-      return String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/`/g, "``");
+      return String(s)
+        .replace(/`/g, "``")
+        .replace(/"/g, '`"')
+        .replace(/\$/g, "`$");
     }
 
     function sanitizeFilename(name) {
@@ -1545,7 +1544,7 @@
       const lines = [
         `$out = Join-Path (Get-Location) "${folder}"`,
         `New-Item -ItemType Directory -Force -Path $out | Out-Null`,
-        ...list.map(ep => `Invoke-WebRequest -Uri "${escapeScriptString(ep.audioUrl)}" -OutFile (Join-Path $out "${escapeScriptString(getFilename(ep))}")`)
+        ...list.map(ep => `Invoke-WebRequest -Uri "${escapeScriptString(ep.audioUrl)}" -OutFile (Join-Path $out "${escapeScriptString(getFilename(ep))}") -UseBasicParsing`)
       ];
       downloadTextFile("download_podcast_episodes.ps1", lines.join("\r\n"));
     }
@@ -1585,12 +1584,12 @@
       failureModal.classList.remove("hidden");
     }
     function closeFailureModal() { failureModal.classList.add("hidden"); }
-    $("btnCloseFailureModal")?.addEventListener("click", closeFailureModal);
-    $("btnModalDismiss")?.addEventListener("click", closeFailureModal);
-    failureModal?.addEventListener("click", (e) => { if (e.target === failureModal) closeFailureModal(); });
-    $("btnModalExportPs1")?.addEventListener("click", exportPowerShellScript);
-    $("btnModalExportPy")?.addEventListener("click", exportPythonScript);
-    $("btnModalExportTxt")?.addEventListener("click", exportUrlsTxt);
+    $("btnCloseFailureModal").addEventListener("click", closeFailureModal);
+    $("btnModalDismiss").addEventListener("click", closeFailureModal);
+    failureModal.addEventListener("click", (e) => { if (e.target === failureModal) closeFailureModal(); });
+    $("btnModalExportPs1").addEventListener("click", exportPowerShellScript);
+    $("btnModalExportPy").addEventListener("click", exportPythonScript);
+    $("btnModalExportTxt").addEventListener("click", exportUrlsTxt);
 
     syncFolderState();
     applyTheme(currentTheme);
